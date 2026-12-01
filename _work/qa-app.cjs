@@ -61,7 +61,7 @@ async function test(name,fn){try{await fn();results.push({name,pass:true});}catc
     assert.equal(originals.length,81);assert.equal(originalSources.length,4);assert.equal(originals.reduce((n,s)=>n+s.blocks.length,0),997);
     assert.equal(nodes('.chapter-card').length,D.chapters.length);assert.equal(doc.getElementById('section-count').textContent,String(S.length));assert.equal(doc.getElementById('source-count').textContent,'4 files');
     for(const c of D.chapters)assert.ok(main().textContent.includes(c.title));
-    assert.ok(main().textContent.includes('Algebra, connected.'));assert.ok(main().textContent.includes('Algebra I + II')||main().textContent.includes('ALGEBRA I + II'));
+    assert.ok(main().textContent.includes('Graduate Algebra'));assert.ok(main().textContent.includes('Algebra I + II')||main().textContent.includes('ALGEBRA I + II'));
   });
   await test('every section route renders source-aware articles',async()=>{
     for(const s of S){

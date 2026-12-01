@@ -1,0 +1,168 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+
+\begin{document}
+
+\title{대수학 2 HW 1}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+\begin{problem}{1}
+    Let $\mathcal{C}$ be a category. An object $x$ of $\mathcal{C}$ is called \emph{initial} if for every object $y$ of $\mathcal{C}$ there is a unique morphism from $x$ to $y$. Show that if $x_1$, $x_2$ are two initial objects then they are isomorphic. Also show that the isomorphism is unique.
+\end{problem}
+\begin{proof}[Solution]
+    Let $x_1$, $x_2$ be two initial objects in $\mathcal{C}$. Then there exists a unique $\alpha\in\mathrm{Hom}_\mathcal{C}(x_1,x_2)$ and a unique $\beta\in\mathrm{Hom}_\mathcal{C}(x_2,x_1)$. Then, note that \begin{align*}
+        \alpha\circ \beta \in \mathrm{Hom}_\mathcal{C}(x_2,x_2) = \{\mathbf{1}_{x_2}\},\quad \beta\circ \alpha \in \mathrm{Hom}_\mathcal{C}(x_1,x_1) = \{\mathbf{1}_{x_1}\}.
+    \end{align*}
+    Therefore $\alpha$ is a unique isomorphism from $x_1$ to $x_2$ and $\beta$ is a unique isomorphism from $x_2$ to $x_1$. Indeed $x_1$ and $x_2$ are isomorphic.
+\end{proof}
+
+
+\begin{problem}{2}
+    What is the initial object in $\mathbf{Sets}$, the category of all sets? What is the final object?
+\end{problem}
+\begin{proof}
+    In $\mathbf{Sets}$, the morphisms between sets $A$ and $B$ are the functions from $A$ to $B$. If a set $S$ is nonempty, we have two morphisms $f$, $g$ from $S$ to $\{\emptyset, \{\emptyset\}\}$:
+    \begin{align*}
+        f(x) \equiv \emptyset,\quad g(x) \equiv \{\emptyset\}.
+    \end{align*}
+    It is clear that there only exists a trivial morphism between $\emptyset$ to any sets. Hence $\emptyset$ is the only initial object in $\mathbf{Sets}$.\\
+    If a set $S$ contains two different elements $a$ and $b$, then $\mathrm{Hom}_\mathbf{Sets}(S,S)$ contains
+    \begin{align*}
+        f(x) \equiv a,\quad g(x) \equiv b,
+    \end{align*}
+    so $S$ is not a final object. $\emptyset$ is not a final object, as there is no map from a singleton to $\emptyset$. Every set $S$ with one element $s$ is a final object, as for every set $T$ (including the empty set),
+    \begin{align*}
+        \mathrm{Hom}_\mathbf{Sets}(T,S) = \{f(x) \equiv s\}.
+    \end{align*}
+\end{proof}
+
+
+\clearpage
+\begin{problem}{3}
+    Exhibit a category which does not have an initial object.
+\end{problem}
+\begin{proof}
+    Consider a category $\mathcal{C}$ with $Ob(\mathcal{C}) = \{\R\}$ and
+    \begin{align*}
+        \mathrm{Hom}_{\mathcal{C}}(\R,\R) = \{f:\R\rightarrow \R\}.
+    \end{align*}
+    It forms a sub-category of $\mathbf{Sets}$, and as $\mathrm{Hom}_{\mathcal{C}}(\R,\R)$ contains more than one element, $\R$ is not an initial object.
+\end{proof}
+
+
+\begin{problem}{4}
+    In $\mathbf{Groups}$, the category of all groups (and homomorphisms), is there an initial object? What about a final object?
+\end{problem}
+\begin{proof}
+    If a group $G$ is not trivial, there exists two morphisms from $G$ to itself;
+    \begin{align*}
+        \phi(x) = x,\quad \psi(x) = 1.
+    \end{align*}
+    Therefore every nontrivial group is neither an initial object nor a final object. It is clear that a trivial group $\{1\}$ is an initial object and a final object.
+\end{proof}
+
+
+\begin{problem}{5}
+    In $\mathbf{Rings}$, the category of unital rings and unital ring homomorphisms, show that $f:\Z\rightarrow\Q$ satisfies the cancellation property.
+\end{problem}
+\begin{proof}
+    First we check the left cancellation law. Let $R$ be a ring and let $g_1,g_2:R\rightarrow \Z$ be homomorphisms satisfying $f\circ g_1 = f\circ g_2$. Then $g_1=g_2$, as $f$ is an injective mapping. \\
+    Next we check the right cancellation law. Let $R$ be a ring and let $h_1,h_2:\Q\rightarrow R$ be homomorphisms satisfying $h_1\circ f = h_2\circ f$. Then for all $n\in\Z$, $h_1(n)=h_2(n)$. For $n\ne 0$ we obtain
+    \begin{align*}
+        h_1(n) \cdot h_1\left(\frac{1}{n}\right)  = h_1(1) = 1_R = h_2(n) \cdot h_2\left(\frac{1}{n}\right).
+    \end{align*}
+    As $h_1(n)=h_2(n)$ and every element in a ring has at most one multiplicative inverse, we obtain
+    \begin{align*}
+         h_1\left(\frac{1}{n}\right) =  h_2\left(\frac{1}{n}\right).
+    \end{align*}
+    Moreover, note that for arbitrary $\frac{m}{n}\in\Q$ with $n\in \N$ and $m\in\Z$,
+    \begin{align*}
+        h_1\left(\frac{m}{n}\right) = h_1(m) \cdot h_1\left(\frac{1}{n}\right) = h_2(m)\cdot h_2\left(\frac{1}{n}\right) = h_2\left(\frac{m}{n}\right).
+    \end{align*}
+    Therefore we conclude that $h_1=h_2$.
+\end{proof}
+
+
+\clearpage
+\begin{problem}{6}
+    Let $\mathcal{C}$ be a category. An object $x$ of $\mathcal{C}$ is called \emph{final} if for every object $y$ of $\mathcal{C}$ there is a unique morphism from $y$ to $x$. Show that a terminal object $x$ is an initial object in $\mathcal{C}^\mathrm{op}$.
+\end{problem}
+\begin{proof}
+    If $x$ is a terminal object in $\mathcal{C}$, then for all $y\in Ob(\mathcal{C}) = Ob(\mathcal{C}^\mathrm{op})$,
+    \begin{align*}
+        \mathrm{Hom}_{\mathcal{C}}(y,x) = \mathrm{Hom}_{\mathcal{C}^\mathrm{op}}(x,y)
+    \end{align*}
+    is a singleton. Therefore $x$ is an initial object in $\mathcal{C}^\mathrm{op}$.
+\end{proof}
+
+
+\begin{problem}{7}
+    Let $\mathcal{C}$ be the category consisting of exactly two objects $x$, $y$ and three morphisms; the identities $\mathbf{1}_x$, $\mathbf{1}_y$ and $f\in\mathrm{Hom}(x,y)$. How many functors from $\mathcal{C}$ to itself are there? How many up to natural equivalences?
+\end{problem}
+\begin{proof}
+    If a functor $F:\mathcal{C}\rightarrow\mathcal{C}$ maps both $x$ and $y$ to $x$, then $F(\mathbf{1}_x) = F(\mathbf{1}_y)=F(f) = \mathbf{1}_x$. Hence there exists one such functor. Similarly, there exists one functor $F$ such that $F(x) = F(y) = y$. If $F(x)=x$ and $F(y) = y$, then $F$ maps every morphism to itself. There does not exist any functor $F$ such that $F(x)=y$ and $F(y)=x$, as $\mathrm{Hom}(x,y) = \{f\}$ but $\mathrm{Hom}(y,x) = \emptyset$. These three functors are also distinct up to natural isomorphism. Their object maps differ, and the only isomorphisms in $\mathcal C$ are identities.
+\end{proof}
+
+
+\begin{problem}{8}
+    Let $\mathcal{C}$ be a locally small category and $x$ a fixed object. Show that $y\mapsto\mathrm{Hom}(y,x)$ defines a functor from $\mathcal{C}^\mathrm{op}$ into $\mathbf{Sets}$.
+\end{problem}
+\begin{proof}
+    As $\mathrm{Hom}(y,x)$ are sets, the mapping $F:y\mapsto \mathrm{Hom}(y,x)$ maps $Ob(\mathcal{C}^\mathrm{op})$ into $Ob(\mathbf{Sets})$. Now we consider the mapping
+    \begin{align*}
+        F:\mathrm{Hom}_{\mathcal{C}^\mathrm{op}}(y,z)\rightarrow \mathrm{Hom}_\mathbf{Sets}(\mathrm{Hom}(y,x),\mathrm{Hom}(z,x)).
+    \end{align*}
+    For arbitrary $f^\mathrm{op}\in\mathrm{Hom}_{\mathcal{C}^\mathrm{op}}(y,z)$, there exists a corresponding morphism $f\in\mathrm{Hom}_{\mathcal{C}}(z,y)$. For $g\in\mathrm{Hom}(y,x)$, let
+    \begin{align*}
+        F(f^\mathrm{op})(g) = g\circ f.
+    \end{align*}
+    Indeed $g\circ f$ is a morphism from $z$ to $x$. Note that for all $y\in Ob(\mathcal{C}^\mathrm{op})$,
+    \begin{align*}
+        F(\mathbf{1}_y)(g) = g\circ \mathbf{1}_y = g,\quad g\in\mathrm{Hom}(y,x).
+    \end{align*}
+    Also, for arbitrary (composable) morphisms $\phi_1$ and $\phi_2$,
+    \begin{align*}
+        F(\phi_1\circ \phi_2)(g) = g\circ (\phi_1\circ \phi_2)^\mathrm{op} = g\circ \phi_2^\mathrm{op} \circ \phi_1^\mathrm{op} = (F(\phi_1)\circ F(\phi_2))(g).
+    \end{align*}
+    Therefore $F$ is a functor from $\mathcal{C}^\mathrm{op}$ into $\mathbf{Sets}$.
+\end{proof}
+
+
+
+\end{document}

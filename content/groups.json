@@ -1,7 +1,7 @@
 [
   {
     "id": "s01",
-    "summary": "We begin with monoids: algebraic structures whose operation is associative and has an identity. The free monoid of strings illustrates how universal properties describe algebraic objects.",
+    "summary": "Finite words in an alphabet form a monoid under concatenation. Assigning a monoid element to each letter determines the value of every word, including the empty word.",
     "keyPoints": [
       "The operation of a monoid $S$ satisfies $(xy)z=x(yz)$ and has an identity $e$ such that $ex=x=xe$ for every $x$.",
       "A monoid is commutative if $xy=yx$ for every $x,y\\in S$. In additive notation, its identity is written as $0$.",
@@ -24,7 +24,7 @@
   },
   {
     "id": "s02",
-    "summary": "A monoid is a group when every element has an inverse. Permutation groups, general linear groups, cyclic groups, and direct products provide basic examples and motivate the subgroup criterion.",
+    "summary": "In a group, the equation $xy=1$ determines $y$ uniquely as the inverse of $x$. This gives a short test for subgroups and explains why the invertible linear maps and the $n$th roots of unity form groups.",
     "keyPoints": [
       "Every element $g$ of a group $G$ has an inverse satisfying $gg^{-1}=g^{-1}g=1$.",
       "A nonempty subset $H\\subseteq G$ is a subgroup if $xy^{-1}\\in H$ for every $x,y\\in H$.",
@@ -48,7 +48,7 @@
   },
   {
     "id": "s03",
-    "summary": "Maps that preserve the operation express relationships between groups. The kernel connects injectivity with normal subgroups, while an isomorphism identifies groups with the same algebraic structure.",
+    "summary": "The kernel of a group homomorphism records which elements map to the identity. For the affine matrices with bottom row $(0,1)$, the determinant map has the translations as its kernel.",
     "keyPoints": [
       "A monoid homomorphism $f:G\\to G'$ satisfies $f(1)=1$ and $f(xy)=f(x)f(y)$.",
       "A homomorphism with an inverse homomorphism is an isomorphism. Every bijective group homomorphism is an isomorphism.",
@@ -70,7 +70,7 @@
   },
   {
     "id": "s04",
-    "summary": "The cosets of a subgroup partition the group, giving the index and Lagrange's theorem. Conjugation and normality allow us to define quotient groups and establish the universal property of the quotient map.",
+    "summary": "Left cosets partition $G$ into sets of size $|H|$. If $H$ is normal, multiplication of representatives descends to the cosets, and any homomorphism killing $H$ descends to the quotient.",
     "keyPoints": [
       "The left cosets $gH$ of $H\\le G$ partition $G$. For a finite group, $|G|=(G:H)|H|$.",
       "A subgroup $H$ is normal if and only if $gH=Hg$ for every $g\\in G$. Every subgroup of index $2$ is normal.",
@@ -93,7 +93,7 @@
   },
   {
     "id": "s05",
-    "summary": "A group action interprets group elements as permutations of a set. Left multiplication, conjugation, and actions on coset spaces reveal group structure through its action on other sets.",
+    "summary": "Left multiplication on $G/H$ gives a permutation action even when $H$ is not normal. An element fixes every coset exactly when it lies in every conjugate of $H$.",
     "keyPoints": [
       "An action of $G$ on $X$ is a homomorphism $G\\to\\mathrm{Perm}(X)$, or equivalently a function $G\\times X\\to X$ satisfying $1x=x$ and $(gh)x=g(hx)$.",
       "The rule $g\\cdot x=gxg^{-1}$ defines the conjugation action of $G$ on itself, while $g\\cdot H=gHg^{-1}$ defines an action on the set of subgroups.",
@@ -117,7 +117,7 @@
   },
   {
     "id": "s06",
-    "summary": "Orbits and stabilizers give two ways to analyze a set with a group action. The identification of transitive actions with coset spaces describes the basic structure of every group action.",
+    "summary": "Choosing a point $x$ identifies its orbit with the left cosets of its stabilizer. For conjugation on $\\mathrm{GL}_2(\\mathbb F_2)$ the three orbits have sizes $1$, $3$, and $2$.",
     "keyPoints": [
       "The orbit of $x\\in X$ is $Gx=\\{gx:g\\in G\\}$, and its stabilizer is $G_x=\\{g\\in G:gx=x\\}$.",
       "If a nonempty $G$-set $X$ is transitive, the map $gG_x\\mapsto gx$ is an isomorphism of $G$-sets from $G/G_x$ to $X$.",
@@ -141,7 +141,7 @@
   },
   {
     "id": "s07",
-    "summary": "The correspondence between orbits and stabilizers becomes a counting formula. In particular, the equation obtained from a group acting on itself by conjugation is a starting point for the Sylow theorems and the structure theory of finite groups.",
+    "summary": "In the conjugation action, a central element has a singleton orbit and the class of $x$ has size $[G:C_G(x)]$. Summing these sizes gives the class equation.",
     "keyPoints": [
       "The size of the orbit of $x$ equals the index of its stabilizer: $|Gx|=(G:G_x)$.",
       "Choosing one representative $x_i$ from each orbit gives $X=\\bigsqcup_iGx_i$ and $|X|=\\sum_i(G:G_{x_i})$.",
@@ -163,7 +163,7 @@
   },
   {
     "id": "s08",
-    "summary": "Sylow subgroups capture the part of a finite group's order corresponding to a power of one prime. The orbit decomposition formula and the center establish the existence of Sylow subgroups in every finite group.",
+    "summary": "If a proper centralizer contains the full $p$-part of $|G|$, induction gives a Sylow subgroup there. Otherwise the class equation forces $p$ to divide the order of the center, and induction proceeds through a central quotient of order $|G|/p$.",
     "keyPoints": [
       "A finite group $G$ is a $p$-group if its order is a power of the prime $p$. A $p$-subgroup $P$ is a Sylow $p$-subgroup if its index $(G:P)$ is relatively prime to $p$.",
       "If $A$ is a finite abelian group and $p\\mid|A|$, then $A$ contains a subgroup of order $p$.",
@@ -186,7 +186,7 @@
   },
   {
     "id": "s09",
-    "summary": "Normalizers help describe the relationships among Sylow subgroups. Fixed points of group actions show that every $p$-subgroup lies in a Sylow subgroup and that any two Sylow subgroups for the same prime are conjugate.",
+    "summary": "If $H\\le G$ is a $p$-subgroup, its action on the cosets of a Sylow subgroup $P$ has a fixed point because $p\\nmid[G:P]$. A fixed coset $gP$ gives $H\\le gPg^{-1}$.",
     "keyPoints": [
       "The normalizer of a subgroup $M$ is $N_G(M)=\\{g\\in G:gMg^{-1}=M\\}$.",
       "For a Sylow $p$-subgroup $P$ of a finite group $G$ and any $p$-subgroup $H$, there is a $g\\in G$ such that $H\\le gPg^{-1}$.",
@@ -208,11 +208,11 @@
   },
   {
     "id": "s10",
-    "summary": "The action on the set of Sylow subgroups restricts their possible number. Combining congruence and divisibility conditions provides an efficient way to detect normal subgroups in small finite groups.",
+    "summary": "Conjugation by a Sylow $p$-subgroup fixes exactly one Sylow $p$-subgroup, itself. Every other orbit has size divisible by $p$, giving the congruence $n_p\\equiv1\\pmod p$.",
     "keyPoints": [
       "The number $n_p$ of Sylow $p$-subgroups of a finite group $G$ satisfies $n_p\\equiv1\\pmod p$.",
-      "Counting the conjugates of a Sylow $p$-subgroup $P$ gives $n_p=(G:N_G(P))$, so $n_p$ divides $|G|$.",
-      "The existence, containment, conjugacy, and counting results for Sylow subgroups are collectively called the Sylow theorems."
+      "Counting conjugates gives $n_p=[G:N_G(P)]$. Because $P\\le N_G(P)$, the count divides $[G:P]$.",
+      "A finite group has a normal Sylow $p$-subgroup exactly when $n_p=1$. For a group of order $12$, the conditions $n_3\\mid4$ and $n_3\\equiv1\\pmod3$ leave $1$ and $4$."
     ],
     "related": [
       "s07",
@@ -255,7 +255,7 @@
   },
   {
     "id": "s12",
-    "summary": "A semidirect product combines a normal subgroup with a group acting on it. Subgroup structure obtained from the Sylow theorems then provides a method for classifying groups of small order.",
+    "summary": "For a group of order $6$, its subgroup of order $3$ is normal and a subgroup of order $2$ is a complement. The complement acts either trivially or by inversion, giving the cyclic group or $S_3$.",
     "keyPoints": [
       "If $N\\trianglelefteq G$, $H\\le G$, $N\\cap H=\\{1\\}$, and $G=NH$, then every element has a unique expression $nh$, and $G$ is an internal semidirect product.",
       "Given a homomorphism $\\phi:H\\to\\mathrm{Aut}(N)$, multiplication in $N\\rtimes_\\phi H$ is defined by $(n,h)(m,k)=(n\\phi_h(m),hk)$.",
@@ -279,7 +279,7 @@
   },
   {
     "id": "s13",
-    "summary": "Commutators measure noncommutativity and give the universal property of abelianization. Comparing the derived series and the lower central series leads to solvable and nilpotent groups, with finite nilpotent groups described as direct products of their Sylow subgroups.",
+    "summary": "Iterated commutators distinguish solvability from nilpotence. For a field with more than two elements, the affine group is solvable, but its lower central series stabilizes at the nontrivial subgroup of translations.",
     "keyPoints": [
       "The commutator is $[g,h]=ghg^{-1}h^{-1}$, and the subgroup $[G,G]$ generated by all commutators is normal. The quotient $G/[G,G]$ is abelian, and every homomorphism from $G$ to an abelian group factors uniquely through it.",
       "A group is solvable if its derived series $G^{i+1}=[G^i,G^i]$ reaches $1$ after finitely many steps. Equivalently, it has a finite subnormal series ending at $1$ with abelian factors.",
@@ -326,7 +326,7 @@
   },
   {
     "id": "s15",
-    "summary": "The sign of a transposition leads to the alternating group, while cycle decompositions classify the conjugacy classes of the symmetric group. An analysis of conjugacy class sizes and stabilizers proves that alternating groups are simple for $n\\ge5$.",
+    "summary": "Conjugacy in $S_n$ is determined by cycle lengths. When an $S_n$-class of even permutations splits under conjugation by $A_n$, its two classes have equal size. For $A_5$ the nonidentity class sizes are $12,12,15,20$.",
     "keyPoints": [
       "There is a unique homomorphism $\\mathrm{sign}:S_n\\to\\{\\pm1\\}$ sending every transposition to $-1$, and $A_n=\\ker(\\mathrm{sign})$.",
       "Two permutations in $S_n$ are conjugate if and only if their cycle decompositions have the same multiset of cycle lengths. Thus conjugacy classes correspond to partitions of $n$.",
@@ -350,7 +350,7 @@
   },
   {
     "id": "s16",
-    "summary": "The action on the projective line provides a way to study simplicity of groups built from matrices. A simplicity criterion using faithful doubly transitive actions applies to $\\mathrm{PSL}(2,\\mathbb F_p)$ for primes $p\\ge5$.",
+    "summary": "The action of $\\mathrm{PSL}_2(\\mathbb F_p)$ on the projective line is faithful and doubly transitive. For $p\\ge5$, the commutator subgroup contains the upper unitriangular subgroup, whose conjugates generate the whole group.",
     "keyPoints": [
       "The projective special linear group is $\\mathrm{PSL}(n,k)=\\mathrm{SL}(n,k)/Z$, where $Z$ is the subgroup of scalar matrices of determinant $1$.",
       "An action is doubly transitive if it can send any ordered pair of distinct points to any other such pair. A point stabilizer in a doubly transitive action on a set with at least two points is a maximal proper subgroup.",

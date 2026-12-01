@@ -32,7 +32,7 @@ In particular $N_0=0$ and $N_\kappa=N$. At a successor step, $F_{\alpha+1}=F_\al
 \[
 N_{\alpha+1}=N_\alpha\oplus Rx_\alpha.
 \]
-Let $S$ be the set of successor indices $\alpha<\kappa$ for which this nonzero case occurs. Make these choices along the well-ordered basis.
+Let $S$ be the set of indices $\alpha<\kappa$ for which this nonzero case occurs. Make these choices along the well-ordered basis.
 
 If $\lambda\le\kappa$ is a nonzero limit ordinal, every vector of $F_\lambda$ has finite support in the indices less than $\lambda$. That finite set is contained in some initial segment indexed by $\alpha<\lambda$. Consequently
 \[
@@ -64,11 +64,11 @@ By \wikilink{a2s12--b001}{the projective-module criterion}, a projective module 
 \end{proof}
 
 \begin{remark}\label{remark-rank-hypotheses}
-The statements in this article do not assert that every torsion-free module over a PID is free. For example, $\mathbb Q$ is torsion-free as a $\mathbb Z$-module but is not free: it is nonzero and divisible, whereas in a nonzero free abelian group a basis vector is not divisible by $2$. The \wikilink{a2s15--b011}{torsion-free implies free result in the source} requires finite generation. Similarly, the invariant-factor and elementary-divisor classifications in \wikilink{a2s15}{the PID module section} remain statements about finitely generated modules.
+Finite generation is essential in \wikilink{a2s15--b011}{the theorem on torsion-free modules over a PID}. For example, $\mathbb Q$ is torsion-free as a $\mathbb Z$-module but is not free: it is nonzero and divisible, whereas in a nonzero free abelian group a basis vector is not divisible by $2$.
 \end{remark}
 
 \begin{remark}\label{remark-compatible-filtration}
-The limit step does not rely on a claim that arbitrary increasing unions of free modules are free. Such a claim is false: $\mathbb Q=\bigcup_{n\ge1}(1/n!)\mathbb Z$ is an increasing union of free cyclic groups but is not free. The proof instead constructs compatible direct-sum splittings at each successor coordinate and uses finite support at the limit. The well-ordering of an arbitrary basis and the indicated selections use the usual axiom of choice.
+The increasing union $\mathbb Q=\bigcup_{n\ge1}(1/n!)\mathbb Z$ shows why the successor splittings matter. The inclusion $(1/n!)\mathbb Z\subset (1/(n+1)!)\mathbb Z$ has finite nonzero quotient for $n\ge1$. A splitting would embed that torsion group in a torsion-free group. In the coordinate filtration, each nonzero successive quotient is a free cyclic module and its basis element lifts.
 \end{remark}
 
 \begin{proposition}\label{prop-abelianization-preserves-projectivity}

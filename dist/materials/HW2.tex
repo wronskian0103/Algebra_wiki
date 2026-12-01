@@ -1,0 +1,170 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{float}
+
+\begin{document}
+
+\title{대수학 2 HW 2}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+\begin{problem}{1}
+    Let $\mathcal{C}$ be a category. Consider a small category $\mathcal{I}$ and a functor $D : \mathcal{I}\rightarrow\mathcal{C}$. Suppose that $\lim_\mathcal{I} D$ exists.  Show that for any representable functor $F:\mathcal{C}\rightarrow\mathbf{Sets}$ the limit $\lim_\mathcal{I} F\circ D$ exists. Here $F\circ D$ is the the composite functor $F\circ D:\mathcal{I}\rightarrow\mathbf{Sets}$. (Hint: guess the limit object.)
+\end{problem}
+\begin{remark}
+    Functors which preserve limits are called \emph{continuous}. Representable functors are continuous.
+\end{remark}
+\begin{proof}[Solution]
+    Write $F\simeq\mathrm{Hom}_{\mathcal C}(z,-)$ and let $L=\lim_{\mathcal I}D$ with projections $\pi_i$. A point of $\lim_i\mathrm{Hom}(z,D(i))$ is a compatible family of arrows $u_i:z\to D(i)$. The universal property of $L$ gives a unique $u:z\to L$ with $\pi_i u=u_i$ for every $i$. This bijection identifies $F(L)$, with the maps $F(\pi_i)$, as the required limit.
+\end{proof}
+
+\clearpage
+\begin{problem}{2}
+    Let $\mathcal{C}$ be a category and $c_0$ a fixed object in $\mathcal{C}$. Consider a category $\mathcal{D}$ whose object consists of pairs $(c,f)$ where $c$ is an object of $\mathcal{C}$ and $f:c\rightarrow c_0$ is a morphism. The morphisms in $\mathcal{D}$ is defined as
+    \begin{align*}
+        \mathrm{Hom}_{\mathcal{D}}((c,f),(d,g)) = \{\phi\in \mathrm{Hom}_{\mathcal{C}}(c,d):g\circ \phi = f\}.
+    \end{align*}
+    Suppose that $\mathcal{C}$ has all fibre products. Show that $\mathcal{D}$ has binary products.
+\end{problem}
+\begin{proof}[Solution]
+    For $(c,f), (d,g)\in\mathcal{D}$, there exists a fibre product $c\times_{c_0}d$ in $\mathcal{C}$. Consider the diagram
+    \begin{figure}[H]
+        \centering
+        \begin{tikzcd}
+            w \arrow[dr, dashed, "\psi" description] \arrow[drr, "p_c"] \arrow[ddr, "p_d"'] & & \\
+            & c\times_{c_0} d \arrow[r, "\pi_c"] \arrow[d, "\pi_d"'] & c \arrow[d, "f"] \\
+            & d \arrow[r, "g"'] & c_0
+        \end{tikzcd}
+    \end{figure}
+    \noindent Then we can obtain a bijection
+    \begin{align*}
+        \mathrm{Hom}_\mathcal{D}((w,\phi),(c\times_{c_0}d,h))&\rightarrow \mathrm{Hom}_\mathcal{D}((w,\phi),(c,f))\times \mathrm{Hom}_\mathcal{D}((w,\phi),(d,g)) \\
+        \psi &\mapsto (\pi_c\circ\psi,\pi_d\circ\psi)
+    \end{align*}
+    where $\phi=f\circ p_c=g\circ p_d$ and $h=f\circ\pi_c = g\circ\pi_d$. The inverse is guaranteed by the universal property of the fibre product. Therefore $(c\times_{c_0}d,h)$ is the product of $(c,f)$ and $(d,g)$ in $\mathcal{D}$.
+\end{proof}
+
+
+\clearpage
+\begin{problem}{3}
+    Define a coequalizer by dualizing the definition of an equalizer. Show that in $\mathbf{Vec}_k$, the category of vector spaces over a field $k$, cokernel of a linear transformation is an instance of a coequalizer.
+\end{problem}
+\begin{proof}[Solution]
+    A coequalizer of $u,v:X\to Y$ is a map $q:Y\to Q$ with $qu=qv$ through which every map equalizing $u,v$ factors uniquely. For a linear map $T:V\to W$, take $u=T$, $v=0$ and $q:W\to W/T(V)$. A linear map $h:W\to U$ equalizes the pair exactly when it vanishes on $T(V)$, which gives the unique factor $[w]\mapsto h(w)$.
+\end{proof}
+
+\clearpage
+\begin{problem}{4}
+    Let $X$ be any set and define $I_X$ to be the category with objects $\mathrm{Ob}(I_X)=X$ and morphisms no more than the identities. We will say a limit over $I_X\rightarrow \mathcal{C}$ ``a product over the set $X$". Show that if $F$ is a right adjoint then $F$ preserves all products over the set $X$.
+\end{problem}
+\begin{remark}
+    When a category has no morphisms other than the identities, we say it is \emph{discrete}.
+\end{remark}
+\begin{proof}[Solution]
+    As $F:\mathcal{C}\rightarrow\mathcal{D}$ is a right adjoint, there exists a left adjoint $G:\mathcal{D}\rightarrow\mathcal{C}$ such that
+    \begin{align*}
+        \mathrm{Hom}_\mathcal{C}(G(D),C)\simeq \mathrm{Hom}_\mathcal{D}(D, F(C)),\quad C\in\mathrm{Ob}(\mathcal{C}),D\in\mathrm{Ob}(\mathcal{D}).
+    \end{align*}
+    Let $D:I_X\rightarrow\mathcal{C}$ have a limit $P=\lim_{I_X}D$. Let $\pi_x\in\mathrm{Hom}_\mathcal{C}(P,D(x))$ be the projection morphisms. Then for each object $w$ and each family of morphisms $(p_x:w\to D(x))_{x\in X}$ there exists a unique $\psi:w\to P$ such that $\pi_x\circ\psi=p_x$ for every $x\in X$. \\
+    Now we move on to $\mathcal{D}$. Let $Q\in\mathcal{D}$ and consider the morphisms $q_x\in\mathrm{Hom}_\mathcal{D}(Q,F(D(x)))$. As $F$ and $G$ are adjoints, $\mathrm{Hom}_\mathcal{D}(Q,F(D(x)))\simeq \mathrm{Hom}_\mathcal{C}(G(Q),D(x))$. Let $q_x'$ be the corresponding morphism of $q_x$. By the universal property of limits in $\mathcal{C}$, there exists a unique $u'\in\mathrm{Hom}_\mathcal{C}(G(Q),P)$ such that $q_x'=\pi_x\circ u'$ for all $x\in X$. As $\mathrm{Hom}_\mathcal{C}(G(Q),P)\simeq \mathrm{Hom}_\mathcal{D}(Q,F(P))$, we can find a unique $u\in\mathrm{Hom}_\mathcal{C}(Q,F(P))$ corresponding to $u'$. By naturality of the adjunction, $F(\pi_x)\circ u = q_x$ for all $x\in X$.
+    \begin{figure}[H]
+        \centering
+        \begin{tikzcd}
+            & G(Q)\arrow[ddl]\arrow[d, dashed] & & Q\arrow[ddl]\arrow[d, dashed] \\
+            & P\arrow[dl] & & F(P)\arrow[dl] \\
+            D(x) & & F(D(x)) &
+        \end{tikzcd}
+    \end{figure}
+\end{proof}
+
+\clearpage
+\begin{problem}{5}
+    Continuing from the previous exercise, show that if $F$ is a right adjoint then $F$ preserves equalizers.
+\end{problem}
+\begin{proof}[Solution]
+    Let $G\dashv F$ and let $e:E\to B$ equalize $u,v:B\to C$ universally. A map $h:Q\to F(B)$ with $F(u)h=F(v)h$ corresponds, by naturality, to a map $G(Q)\to B$ equalizing $u,v$. Its unique factor through $e$ corresponds to a unique factor of $h$ through $F(e)$. Thus $F(e)$ is an equalizer.
+\end{proof}
+
+\begin{problem}{6}
+    Show that if $F$ is a right adjoint then $F$ preserves all limits.
+\end{problem}
+\begin{proof}[Solution]
+    Let $G\dashv F$. For a diagram $D$ with limit $L$, a cone from $Q$ to $FD$ corresponds component by component to a cone from $G(Q)$ to $D$. Naturality gives the cone identities in both directions. The latter cone factors uniquely through $L$, and the adjunction sends its factor $G(Q)\to L$ to the unique factor $Q\to F(L)$.
+\end{proof}
+
+
+\clearpage
+\begin{problem}{7}
+    In a category $\mathcal{C}$, a morphism $i$ shall be called an \emph{epimorphism} if it satisfies the cancellation
+    \begin{align*}
+        f\circ i = g\circ i \implies f=g
+    \end{align*}
+    for all composable $f$ and $g$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Let $\mathbf{Rings}$ the category of rings with unity and ring homomorphisms. Show that the morphism $i:\Z\rightarrow\Q$ is an epimorphism.
+        \item Let $\mathbf{Top}$ be the category of topological spaces and continuous maps. Consider the half-open interval $A=[0,1)$ and the closed interval $B=[0,1]$. Determine whether the inclusion $i:A\rightarrow B$ is an epimorphism in $\mathbf{Top}$ and in the category of Hausdorff spaces.
+    \end{enumerate}
+\end{problem}
+\begin{remark}
+    Epimorphisms are not necessarily surjective maps even if morphisms can be interpreted as maps between sets.
+\end{remark}
+\begin{proof}[Solution]
+    \begin{enumerate}[label=(\alph*)]
+        \item Let $R$ be a ring and let $h_1,h_2:\Q\rightarrow R$ be homomorphisms satisfying $h_1\circ i = h_2\circ i$. Then for all $n\in\Z$, $h_1(n)=h_2(n)$. For $n\ne0$ we obtain
+        \begin{align*}
+            h_1(n) \cdot h_1\left(\frac{1}{n}\right)  = h_1(1) = 1_R = h_2(n) \cdot h_2\left(\frac{1}{n}\right).
+        \end{align*}
+        As $h_1(n)=h_2(n)$ and every element in a ring has at most one multiplicative inverse, we obtain
+        \begin{align*}
+             h_1\left(\frac{1}{n}\right) =  h_2\left(\frac{1}{n}\right).
+        \end{align*}
+        Moreover, note that for arbitrary $\frac{m}{n}\in\Q$ with $n\in \N$ and $m\in\Z$,
+        \begin{align*}
+            h_1\left(\frac{m}{n}\right) = h_1(m) \cdot h_1\left(\frac{1}{n}\right) = h_2(m)\cdot h_2\left(\frac{1}{n}\right) = h_2\left(\frac{m}{n}\right).
+        \end{align*}
+        Therefore we conclude that $h_1=h_2$ and $i$ is an epimorphism.
+        \item Take $X=\{0,1\}$ with the indiscrete topology. The constant map $f=0$ and the map $g$ which is zero on $[0,1)$ and one at $1$ are continuous. They agree after composition with $i$ and differ at $1$, so $i$ fails to be an epimorphism in $\mathbf{Top}$. For a Hausdorff target $X$, the equalizer of two continuous maps $B\to X$ is closed (it is the inverse image of the diagonal in $X\times X$). If it contains the dense subset $A$, it is all of $B$. Thus $i$ is an epimorphism among Hausdorff spaces.
+    \end{enumerate}
+\end{proof}
+
+\end{document}

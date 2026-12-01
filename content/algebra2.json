@@ -2,10 +2,10 @@
   {
     "id": "a2s01",
     "titleEn": "Categories, Morphisms, and Universal Objects",
-    "summary": "Categories isolate objects, morphisms, identities, and composition. The notes introduce size conventions, isomorphisms, and initial and terminal objects through sets and groups.",
+    "summary": "In sets the empty set is initial and every singleton is terminal. In groups the trivial group has both properties. Each property is expressed using only objects, morphisms, and composition.",
     "keyPoints": [
       "A category has associative composition and an identity morphism for each object.",
-      "Universes distinguish small categories from locally small categories while allowing familiar categories of sets and groups.",
+      "In a locally small category the morphisms between any two fixed objects form a small set. A small category also has a small set of objects.",
       "Initial and terminal objects are characterized by unique outgoing and incoming morphisms, respectively, and are unique up to unique isomorphism."
     ],
     "keywords": [
@@ -26,7 +26,7 @@
   {
     "id": "a2s02",
     "titleEn": "Functors and Natural Transformations",
-    "summary": "Functors preserve identities and composition, while natural transformations compare functors compatibly with every morphism. Opposite categories and representable functors prepare the language of universal properties.",
+    "summary": "Functors preserve composition and identities. A natural transformation $\\eta:F\\to G$ assigns a morphism to each object so that $G(f)\\eta_x=\\eta_yF(f)$ for every $f:x\\to y$.",
     "keyPoints": [
       "A functor sends objects and morphisms to objects and morphisms while respecting composition and identity maps.",
       "Naturality requires the square formed by a morphism and the two transformation components to commute.",
@@ -75,7 +75,7 @@
   {
     "id": "a2s04",
     "titleEn": "The Yoneda Lemma",
-    "summary": "The Yoneda lemma identifies a natural transformation from a representable functor with one element of its value at the representing object. It explains why universal constructions determine their objects up to isomorphism.",
+    "summary": "A natural transformation $\\mathrm{Hom}(-,z)\\to F$ is determined by the image of the identity of $z$. For representable $F$, this identifies maps between the functors with maps between their representing objects.",
     "keyPoints": [
       "For $h_z=\\mathrm{Hom}(-,z)$ and a contravariant set-valued functor $F$, evaluation at $1_z$ gives $\\mathrm{Nat}(h_z,F)\\cong F(z)$.",
       "An element $a\\in F(z)$ determines the component $f\\mapsto F(f)(a)$ for every arrow $f:x\\to z$.",
@@ -129,7 +129,7 @@
     "keyPoints": [
       "A coproduct has inclusion maps from its factors and uniquely extends every family of maps from those factors to a common target.",
       "The identity $\\mathrm{Hom}(x\\amalg y,w)\\cong\\mathrm{Hom}(x,w)\\times\\mathrm{Hom}(y,w)$ expresses its universal property.",
-      "Covariant representable functors $\\mathrm{Hom}(z,-)$ encode maps out of a representing object."
+      "The disjoint union of sets realizes a coproduct. In groups the same universal property gives the free product."
     ],
     "keywords": [
       "coproduct",
@@ -226,11 +226,11 @@
   {
     "id": "a2s10",
     "titleEn": "Abelian Categories",
-    "summary": "Abelian categories provide an abstract setting for kernels, cokernels, and exact sequences. Categories of modules and suitable subcategories illustrate the axioms and their limits.",
+    "summary": "In an abelian category, the natural map from the coimage of a morphism to its image is an isomorphism. Multiplication by two on $\\mathbb Z$ shows what fails in the category of free abelian groups: its kernel and cokernel there vanish, although it has no inverse.",
     "keyPoints": [
       "Hom sets have compatible abelian-group structures, and the category has finite products, coproducts, kernels, and cokernels.",
       "Monomorphisms and epimorphisms arise as kernels and cokernels, allowing module-style exactness arguments such as the snake lemma.",
-      "Modules form an abelian category; finitely generated modules do so over a Noetherian ring, while free abelian groups do not form an abelian category."
+      "Modules over a ring form an abelian category. Finitely generated left modules form one over a left Noetherian ring. In free abelian groups multiplication by two is monic and epic without being invertible."
     ],
     "keywords": [
       "abelian category",
@@ -301,7 +301,7 @@
   {
     "id": "a2s13",
     "titleEn": "Injective Modules and Enough Injectives",
-    "summary": "Injectivity is the extension-property counterpart of projectivity. The notes prove that divisible abelian groups are injective and construct embeddings of arbitrary modules into injective modules.",
+    "summary": "A homomorphism from a subgroup extends to the whole abelian group whenever the target is divisible. In particular, maps into $\\mathbb Q/\\mathbb Z$ separate points. Evaluation against these characters is the first step in embedding a module into an injective module.",
     "keyPoints": [
       "A module $Q$ is injective when maps into $Q$ extend from a submodule to its ambient module; equivalently, $\\mathrm{Hom}_A(-,Q)$ is exact.",
       "An abelian group is injective if and only if it is divisible; $\\mathbb Q$ and $\\mathbb Q/\\mathbb Z$ are basic examples.",
@@ -355,9 +355,9 @@
     "summary": "The classification of finitely generated abelian groups extends to finitely generated modules over a PID. Free parts, primary components, and cyclic summands describe the resulting structure.",
     "keyPoints": [
       "A submodule of a finite-rank free module over a PID is free, and a finitely generated torsion-free module over a PID is free.",
-      "Every finitely generated module splits as its torsion submodule plus a finite-rank free module.",
+      "Every finitely generated module over a PID splits as its torsion submodule plus a finite-rank free module.",
       "A finitely generated torsion module decomposes into primary components and cyclic modules $A/(p^t)$, or into invariant factors with divisibility relations.",
-      "The uniqueness arguments use finite length and the Jordan–Hölder principle."
+      "For a $p$-primary component $E$, the dimension of $p^{j-1}E/p^jE$ over $A/(p)$ counts the cyclic summands of exponent at least $j$. These counts determine the exponents."
     ],
     "keywords": [
       "principal ideal domain",
@@ -411,7 +411,7 @@
       "A directed set lets any two indices be compared through a common upper bound.",
       "A module direct limit is a quotient of a direct sum by transition relations; an inverse limit is a submodule of a product cut out by compatibility equations.",
       "Filtered direct limits of modules preserve short exact sequences, while inverse limits are left exact.",
-      "Examples include germs of continuous functions, $\\mathbb Q/\\mathbb Z$ as a union of finite subgroups, and the profinite completion of $\\mathbb Z$."
+      "The stalk at a point is a direct limit of rings of continuous functions on neighborhoods. The profinite completion of $\\mathbb Z$ is an inverse limit of rings $\\mathbb Z/n\\mathbb Z$."
     ],
     "keywords": [
       "directed set",
@@ -487,9 +487,9 @@
   {
     "id": "a2s20",
     "titleEn": "Base Change, Algebras, and Gradings",
-    "summary": "A ring map supplies an algebra structure, and tensor products extend scalars along a base change. Examples include complexification, tensor products of algebras, total gradings, and supercommutativity.",
+    "summary": "A homomorphism $R\\to R'$ extends scalars from $M$ to $R'\\otimes_R M$. For graded algebras the tensor product also has a total grading, and the signed multiplication gives the graded tensor product.",
     "keyPoints": [
-      "A central $R$-algebra is a ring with a specified map from $R$ into its center; the specified map is part of the structure.",
+      "An algebra over a commutative ring $R$ comes with a map $R\\to Z(A)$. In the terminology of central simple algebras over a field $k$, centrality further requires $Z(A)=k$.",
       "A map $R\\to R'$ extends scalars by $M\\mapsto R'\\otimes_R M$, producing an $R'$-module.",
       "Tensor products of algebras carry multiplication, and the notes compute $\\mathbb C\\otimes_{\\mathbb R}\\mathbb C\\cong\\mathbb C\\times\\mathbb C$.",
       "Gradings decompose algebras into degree pieces; tensor products have total gradings, and graded commutativity uses signs determined by degrees."
@@ -497,7 +497,7 @@
     "keywords": [
       "base change",
       "extension of scalars",
-      "central algebra",
+      "algebra over a commutative ring",
       "tensor product of algebras",
       "graded algebra",
       "supercommutativity"
@@ -543,7 +543,7 @@
     "keyPoints": [
       "An element is integral over a ring when it satisfies a monic polynomial with coefficients in that ring; finitely many integral generators give a finite module extension.",
       "Integral elements form a subring, integrality is transitive, and a UFD is integrally closed in its field of fractions.",
-      "Integrality and integral closedness behave well under localization; norm and trace of integral elements lie in the integrally closed base ring in the stated finite-extension setting.",
+      "If $A$ is an integrally closed domain with fraction field $K$ and $L/K$ is finite, then the norm and trace of each element of $L$ integral over $A$ lie in $A$.",
       "For an integral inclusion of rings, every prime of the base has a prime above it; the source calls this prime-lifting statement going up."
     ],
     "keywords": [
@@ -568,11 +568,11 @@
   {
     "id": "a2s23",
     "titleEn": "Integral Galois Extensions and Prime Stabilizers",
-    "summary": "A finite Galois extension acts on the integral closure of an integrally closed domain. Primes above a maximal ideal form a transitive Galois set, with decomposition and inertia groups describing the stabilizer and residue action.",
+    "summary": "The Galois group of a finite Galois extension permutes the primes of the integral closure above a given maximal ideal. The stabilizer acts on the residue field, and the kernel of this action is the inertia group.",
     "keyPoints": [
       "Galois automorphisms preserve the integral closure and act transitively on primes lying above a maximal ideal of the base.",
       "The decomposition group $D_{\\mathfrak P}$ stabilizes a prime $\\mathfrak P$, and its fixed field is the decomposition field.",
-      "The inertia group $I_{\\mathfrak P}$ is the kernel of the decomposition group's action on the residue field.",
+      "The decomposition group maps onto the residue-field automorphism group, with kernel $I_{\\mathfrak P}$. The residue extension is normal and can be inseparable.",
       "The subgroup chain $I_{\\mathfrak P}\\subseteq D_{\\mathfrak P}\\subseteq G$ factors the extension degree as $[G:D_{\\mathfrak P}][D_{\\mathfrak P}:I_{\\mathfrak P}]|I_{\\mathfrak P}|$."
     ],
     "keywords": [
@@ -622,7 +622,7 @@
     "summary": "A finitely generated domain over a field is integral over a polynomial subalgebra on algebraically independent elements. The proof changes generators to reduce algebraic dependence.",
     "keyPoints": [
       "For a finitely generated $k$-domain $A$, there are algebraically independent $y_1,\\ldots,y_r\\in A$ such that $A$ is integral over $k[y_1,\\ldots,y_r]$.",
-      "The polynomial subalgebra provides independent coordinates inside an algebra that may originally have dependent generators.",
+      "The extension of fraction fields is finite, so $r$ equals the transcendence degree of $\\mathrm{Frac}(A)$ over $k$.",
       "The construction uses a monic relation after a suitable change of generators and proceeds inductively."
     ],
     "keywords": [
@@ -671,9 +671,9 @@
     "titleEn": "Elimination and Functors of Points",
     "summary": "Elimination studies conditions on polynomial coefficients for common solutions, especially nonzero solutions of homogeneous systems. The notes then encode solutions over varying algebras through representable functors and introduce affine and projective space over fields.",
     "keyPoints": [
-      "For homogeneous linear equations, a determinant detects nonzero solutions; elimination seeks analogous coefficient conditions for higher degrees.",
+      "For $n$ homogeneous linear equations in $n$ variables, a nonzero solution exists exactly when the coefficient determinant vanishes. For a rectangular system use the rank criterion.",
       "The functor $A\\mapsto\\mathrm{Hom}_{k\\text{-alg}}(k[X_1,\\ldots,X_n]/I,A)$ records solutions with values in every $k$-algebra.",
-      "The full solution functor retains information that a zero set over an algebraic closure can lose.",
+      "The equations $X=0$ and $X^2=0$ have identical field-valued solutions. Evaluating them in $k[\\epsilon]/(\\epsilon^2)$ distinguishes them.",
       "Over a field $L$, projective $n$-space consists of one-dimensional subspaces of $L^{n+1}$, so homogeneous equations define projective solution sets."
     ],
     "keywords": [
@@ -697,11 +697,11 @@
   {
     "id": "a2s28",
     "titleEn": "Resultants — Source Stub",
-    "summary": "This section is a source stub: the lecture manuscript contains only the sentence identifying the basic case as $m=2$ and $n=1$. No resultant construction, proof, or worked calculation is supplied here.",
+    "summary": "The original lecture section gives only the parameters for two univariate polynomials. Their resultant tests whether they share a root in an algebraic closure.",
     "keyPoints": [
-      "The source records only the basic-case parameters $m=2$ and $n=1$.",
-      "The preceding elimination section supplies the context of coefficient conditions for common polynomial zeros.",
-      "The manuscript does not provide a determinant formula or worked resultant example in this section."
+      "For nonconstant $f,g\\in k[T]$, the resultant $\\mathrm{Res}(f,g)$ is the determinant of the Sylvester matrix built from their coefficients.",
+      "If $f=a\\prod_{i=1}^m(T-\\alpha_i)$ over an algebraic closure and $\\deg g=n$, then $\\mathrm{Res}(f,g)=a^n\\prod_{i=1}^m g(\\alpha_i)$. It vanishes exactly when $f$ and $g$ share a root.",
+      "For $f=aT+b$ and $g=cT+d$ with $a,c\\ne0$, the resultant is $ad-bc$. This is zero exactly when $-b/a=-d/c$."
     ],
     "keywords": [
       "resultant",
@@ -745,12 +745,12 @@
   {
     "id": "supp01",
     "titleEn": "Projective Modules, Grothendieck Groups, and Dedekind Domains",
-    "summary": "This supplementary note revisits projectivity and Grothendieck groups, then adds a substantial treatment of fractional ideals, Dedekind domains, and finitely generated projective modules over Dedekind domains.",
+    "summary": "Over a Dedekind domain, every nonzero fractional ideal is invertible. Ideal classes describe the part of a finitely generated projective module that its rank cannot detect.",
     "keyPoints": [
       "Lifting, splitting, exactness of Hom, and being a direct summand of a free module are equivalent descriptions of projectivity.",
-      "Grothendieck groups encode projective modules using direct-sum relations; the source's $K_0$ notation requires the editorial clarification supplied with this wiki.",
+      "The Grothendieck group $K_0(A)$ records direct sums by the relation $[P\\oplus Q]=[P]+[Q]$.",
       "Dedekind domains admit unique prime-ideal factorization and invertible nonzero fractional ideals.",
-      "Fractional ideals and their ideal classes organize the structure of finitely generated projective modules over a Dedekind domain."
+      "A finitely generated projective module of rank $r>0$ over a Dedekind domain has the form $A^{r-1}\\oplus I$. The ideal class of $I$ and the rank determine its isomorphism class."
     ],
     "keywords": [
       "projective module",
@@ -772,7 +772,7 @@
   {
     "id": "supp02",
     "titleEn": "Injective Modules and Divisible Groups — Supplement",
-    "summary": "The supplementary injective-module note develops extension and splitting criteria, divisible abelian groups, character duals, and the existence of enough injectives. It overlaps the main injective-module lecture.",
+    "summary": "The character group $\\mathrm{Hom}_{\\mathbb Z}(A,\\mathbb Q/\\mathbb Z)$ is injective as a left $A$-module. A map into it is determined by its values at $1\\in A$, which converts the extension problem into one for abelian groups.",
     "keyPoints": [
       "Injective modules are characterized by extending homomorphisms from submodules and by exactness of the contravariant Hom functor.",
       "Divisibility characterizes injective abelian groups, with extension arguments using Zorn's lemma.",
@@ -796,11 +796,11 @@
   {
     "id": "supp03",
     "titleEn": "Integral Galois Extensions — Supplement",
-    "summary": "This supplementary section records the Galois action on integral closures and on primes above a maximal ideal. Decomposition and inertia groups connect the field extension to residue-field automorphisms.",
+    "summary": "Fix a prime $\\mathfrak P$ above a maximal ideal. An automorphism fixing $\\mathfrak P$ induces an automorphism of its residue field. The decomposition group maps onto the residue automorphism group, even when the residue extension is inseparable.",
     "keyPoints": [
       "Automorphisms of a finite Galois extension preserve the integral closure of an integrally closed base domain.",
       "Primes over a fixed maximal ideal form a transitive Galois set, and a decomposition group is the stabilizer of one prime.",
-      "The inertia group consists of elements acting trivially on the residue field, yielding the chain $I_{\\mathfrak P}\\subseteq D_{\\mathfrak P}\\subseteq G$."
+      "The residue-field action induces $D_{\\mathfrak P}/I_{\\mathfrak P}\\cong\\mathrm{Aut}(\\kappa(\\mathfrak P)/\\kappa(\\mathfrak p))$. Computing the order of this group counts the separable degree."
     ],
     "keywords": [
       "integral Galois extension",
@@ -821,12 +821,12 @@
   {
     "id": "supp04",
     "titleEn": "Prime Decomposition, Ramification, and Number Fields",
-    "summary": "The supplementary prime-decomposition section develops Dedekind integral closures, ramification indices, residue degrees, and the fundamental identity. Quadratic fields and Fermat's sum-of-two-squares theorem illustrate the arithmetic applications.",
+    "summary": "In a quadratic number field, an odd prime can split, remain prime, or ramify. In $\\mathbb Z[i]$, primes congruent to $1$ modulo $4$ split into conjugate prime ideals. A generator of either ideal gives a representation of the prime as a sum of two squares.",
     "keyPoints": [
       "The integral closure of a Dedekind domain in a finite separable extension is again Dedekind; rings of integers of number fields are examples.",
-      "If $\\mathfrak pA=\\prod_i\\mathfrak P_i^{e_i}$ and $f_i=[A/\\mathfrak P_i:R/\\mathfrak p]$, then $\\sum_i e_if_i=[K:F]$.",
+      "For a nonzero prime $\\mathfrak p$ with $\\mathfrak pA=\\prod_i\\mathfrak P_i^{e_i}$ and $f_i=[A/\\mathfrak P_i:R/\\mathfrak p]$, the fundamental identity is $\\sum_i e_if_i=[K:F]$.",
       "In the Galois case the indices are equal across conjugate primes, and the identity becomes $efg=[K:F]$.",
-      "Quadratic splitting is expressed through the Legendre symbol; splitting in the Gaussian integers leads to $p=a^2+b^2$ for primes $p\\equiv1\\pmod4$."
+      "In a quadratic number field, the Legendre symbol of the field discriminant determines the splitting of each odd prime. In $\\mathbb Z[i]$, splitting gives $p=a^2+b^2$ for $p\\equiv1\\pmod4$."
     ],
     "keywords": [
       "Dedekind domain",

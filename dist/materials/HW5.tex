@@ -1,0 +1,119 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{float}
+
+\begin{document}
+
+\title{대수학 2 HW 5}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+\begin{problem}{1}
+    \begin{enumerate}[label=(\alph*)]
+        \item Let $A$ be a commutative ring and let $M$ be an $A$-module. Let $S$ be a multiplicative subset of $A$. Define $S^{-1}M$ in a manner analogous to the one we used to define $S^{-1}A$, and show that $S^{-1}M$ is an $S^{-1}A$-module.
+        \item If $0\to M'\to M\to M''\to 0$ is an exact sequence, show that the sequence $0\to S^{-1}M'\to S^{-1}M\to S^{-1}M''\to 0$ is exact.
+    \end{enumerate}
+\end{problem}
+\begin{proof}[Solution]
+    For $(m,s),(n,t)\in M\times S$ put $(m,s)\sim(n,t)$ if $u(tm-sn)=0$ for some $u\in S$. This is an equivalence relation: in the transitivity check one multiplies the two witnessing denominators and the common middle denominator. Write the class as $m/s$. Define
+    \[
+        m/s+n/t=(tm+sn)/(st),\qquad (a/v)(m/s)=am/(vs).
+    \]
+    Clearing denominators using the defining relations shows that these operations are well defined; the module laws follow from those of $M$.
+
+    For an exact sequence $0\to M'\xrightarrow{f}M\xrightarrow{g}M''\to0$, the localized maps act on numerators. If $f(m')/s=0$, some $u\in S$ kills $f(m')$ and injectivity gives $um'=0$, so $m'/s=0$. If $g(m)/s=0$, then $g(um)=0$ for some $u\in S$. Write $um=f(m')$ and obtain $m/s=f(m')/(us)$. The reverse inclusion follows from $gf=0$. Surjectivity follows by lifting each numerator along $g$.
+\end{proof}
+
+\clearpage
+\begin{problem}{2}
+    \begin{enumerate}[label=(\alph*)]
+        \item If $\mathfrak{p}$ is a prime ideal, and $S = A - \mathfrak{p}$ is the complement of $\mathfrak{p}$ in the ring $A$, then $S^{-1}M$ is denoted by $M_\mathfrak{p}$. Show that the natural map
+        \begin{align*}
+            M\to \prod M_\mathfrak{p}
+        \end{align*}
+        of a module $M$ into the direct product of all localizations $M_\mathfrak{p}$ where $\mathfrak{p}$ ranges over all maximal ideals, is injective.
+        \item Show that a sequence $0\to M'\to M\to M''\to 0$ is exact if and only if the sequence $0\to M'_\mathfrak{p}\to M_\mathfrak{p}\to M''_\mathfrak{p}\to0$ is exact for all primes $\mathfrak{p}$.
+        \item Let $A$ be an integral domain and let $M$ be a torsion-free module. For each prime $\mathfrak{p}$ of $A$ show that the natural map $M\to M_\mathfrak{p}$ is injective. In particular $A\to A_\mathfrak{p}$ is injective, but you can see that directly from the embedding of $A$ in its quotient field $K$.
+    \end{enumerate}
+\end{problem}
+
+
+\clearpage
+\begin{problem}{3}
+    Consider a commutative diagram of R-modules and homomorphisms such that each row is exact:
+    \begin{figure}[H]
+        \centering
+        \begin{tikzcd}
+            M_1\arrow[r]\arrow[d, "f_1"'] & M_2\arrow[r]\arrow[d, "f_2"'] & M_3\arrow[r]\arrow[d, "f_3"'] & M_4\arrow[r]\arrow[d, "f_4"'] & M_5\arrow[d, "f_5"'] & \\
+            N_1\arrow[r] & N_2\arrow[r] & N_3\arrow[r] & N_4\arrow[r] & N_5
+        \end{tikzcd}
+    \end{figure}
+    Prove:
+    \begin{enumerate}[label=(\alph*)]
+        \item If $f_1$ is surjective and $f_2$, $f_4$ are monomorphisms, then $f_3$ is a monomorphism.
+        \item If $f_5$ is a monomorphism and $f_2$, $f_4$ are surjective, then $f_3$ is surjective.
+    \end{enumerate}
+\end{problem}
+\begin{proof}[Solution]
+    Write $d_i:M_i\to M_{i+1}$ and $e_i:N_i\to N_{i+1}$ for the row maps.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $f_3(x)=0$, then $f_4d_3x=0$, so $d_3x=0$ and $x=d_2y$. Since $e_2f_2y=0$, write $f_2y=e_1z$. Lift $z$ to $w\in M_1$. Injectivity of $f_2$ gives $y=d_1w$, hence $x=0$.
+        \item Given $z\in N_3$, lift $e_3z$ along $f_4$ to $v\in M_4$. Since $f_5d_4v=e_4e_3z=0$, write $v=d_3x$. Then $z-f_3x\in\ker e_3=\mathrm{im}\,e_2$. Lift a preimage under $e_2$ along $f_2$ to $y\in M_2$. Thus $z=f_3(x+d_2y)$.
+    \end{enumerate}
+\end{proof}
+
+
+\clearpage
+\begin{problem}{4}
+     Let $S$ be a multiplicative subset of the commutative Noetherian ring $A$. If $I$ is an injective $A$-module, show that $S^{-1}I$ is an injective $S^{-1}A$-module.
+\end{problem}
+
+
+\clearpage
+\begin{problem}{5}
+    Let $Q$ be a module over a commutative ring $A$. Assume that for every left ideal $J$ of $A$, every homomorphism $\varphi:J\to Q$ can be extended to a homomorphism of $A$ into $Q$. Show that $Q$ is injective.
+\end{problem}
+
+
+
+\end{document}

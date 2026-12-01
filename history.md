@@ -1,5 +1,11 @@
 # Version history
 
+## 1.1.1 — 2026-12-01
+
+- Corrected statements and proofs across both courses. Examples include the normalizer condition for finite nilpotent groups, the variance of representable functors, and the order of maps in a dual exact sequence.
+- Placed corrections beside the affected lecture passages and linked to them from the corrections index. Revised study guides and editorial manuscripts, and repaired definition links for terms including character groups and the Zariski topology.
+- Added a course materials index to the reader, with separate downloads for homework, exam notes, slide errata, and the offline Algebra I wiki.
+
 ## 1.1.0 — 2026-10-27
 
 - Added three pages: Formal Power Series, Noetherian Modules, and Free Modules over a PID in Arbitrary Rank (84 pages total).

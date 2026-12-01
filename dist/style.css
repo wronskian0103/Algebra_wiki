@@ -46,4 +46,17 @@
 .release-version{font-size:10px;color:var(--muted);margin:18px 0 0;letter-spacing:.2px}.source-panel .release-version{font-size:9px;margin:16px 0 0}
 .release-version a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.editorial-heading,.editorial-entry>header{flex-wrap:wrap;gap:7px}.editorial-heading h2{font-size:18px}.editorial-entry>header h3{font-size:16px}}
+.source-correction {
+  margin: 0 0 1em;
+  padding: .75em 1em;
+  border-left: 3px solid var(--green);
+  background: var(--soft);
+  color: var(--ink);
+}
+.source-correction > strong {
+  display: block;
+  margin-bottom: .4em;
+  font: 600 .85em system-ui, sans-serif;
+}
+.source-correction p:last-child { margin-bottom: 0; }
 @media print{.editorial-source{display:none}.editorial-entry:target,.editorial-entry.anchor-target{border:0;padding-left:0}}

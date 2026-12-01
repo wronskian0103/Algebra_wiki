@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import shutil
 
+from reading_notes import excerpt
+
 KINDS = ('definition', 'theorem', 'lemma', 'proposition', 'corollary', 'example', 'remark', 'proof')
 
 
@@ -74,7 +76,7 @@ def load_editorial(root, dist, sections, chapters, convert, preamble, plain, mas
                     subtitle = re.sub(r'^[A-Za-z]+\s+[\d.]+\s*', '', heading[1])
                 content = '<p>' + content[heading.end():]
             block['title'] = plain(subtitle).strip('()') if subtitle else block['title']
-            block['excerpt'] = plain(content)[:240]
+            block['excerpt'] = excerpt(plain(content), references)
             title = kind.title() + (' ' + block['number'] if block['number'] else '')
             if not plain(content).strip():
                 raise ValueError('Empty editorial block: ' + block['id'])

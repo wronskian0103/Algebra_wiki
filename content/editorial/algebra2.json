@@ -73,7 +73,7 @@
     "keyPoints": [
       "Simple left modules are quotients by maximal left ideals.",
       "For commutative rings, annihilators distinguish the quotients by different maximal ideals.",
-      "Simple modules over an algebraically closed Laurent polynomial ring are evaluations at nonzero scalars."
+      "For algebraically closed $k$, simple $k[t,t^{-1}]$-modules are one-dimensional, with $t$ acting by a nonzero scalar."
     ],
     "keywords": [
       "simple module",
@@ -268,12 +268,12 @@
     "chapterNo": 7,
     "number": "E7.RADICAL",
     "course": "Algebra II",
-    "titleEn": "Reading the Radical Theorem and Its Correction",
-    "summary": "The general intersection-of-primes theorem already contains the nilradical case. Its existing correction supplies the separating-prime argument.",
+    "titleEn": "The Nilradical and Principal Open Sets",
+    "summary": "An element is nilpotent precisely when it belongs to every prime. Localization detects a prime where a nonnilpotent element survives.",
     "keyPoints": [
-      "The radical theorem is a statement for arbitrary commutative unital rings.",
-      "The nilradical identity is its zero-ideal specialization.",
-      "Use the existing localization correction when reading the printed proof."
+      "An element $f$ is nilpotent if and only if $D(f)$ is empty.",
+      "If no power of $f$ is zero, a maximal ideal of $R[1/f]$ contracts to a prime of $R$ avoiding $f$.",
+      "Passing to $R/I$ gives the same criterion for membership in $\\sqrt I$."
     ],
     "keywords": [
       "radical of an ideal",

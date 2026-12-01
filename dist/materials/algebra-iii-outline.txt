@@ -1,0 +1,6 @@
+Algebra III course outline
+
+1. Semisimple associative algebras and representations of finite groups
+2. Homological algebra, including flat modules, as preparation for algebraic topology and algebraic geometry
+
+The outline also mentions resultants, a topic in elimination theory.

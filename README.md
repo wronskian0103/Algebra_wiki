@@ -1,14 +1,16 @@
 # Algebra Wiki
 
-**Current version: 1.1.0** · **[Read the wiki online](https://wronskian0103.github.io/Algebra_wiki/)** · [Version history](history.md)
+**Version 1.1.1** · **[Read the wiki online](https://wronskian0103.github.io/Algebra_wiki/)** · [Version history](history.md)
 
 An English wiki connecting Algebra I and Algebra II, from groups, rings, and fields to categories, modules, tensor products, and algebraic geometry. Explore **84 topic pages across 8 chapters**, with **125 diagrams**, linked definitions, and the original lecture-note numbering.
 
-Based on SNU graduate algebra lectures by **Professor Dohyeong Kim**, with notes and supplementary materials by **Juhyeok Choi**. English study guides and related-topic links connect the two courses. Exercises and solutions are excluded.
+Based on SNU graduate algebra lectures by **Professor Dohyeong Kim**, with notes and supplementary materials by **Juhyeok Choi**. English study guides and related-topic links connect the two courses.
 
 ## Start reading
 
 Open the **[Algebra Wiki website](https://wronskian0103.github.io/Algebra_wiki/)** to read in your browser. No download or installation is required.
+
+Exercises and worked solutions are available as separate downloads. The same index includes exam notes, slide errata, and the standalone Algebra I wiki. [Course materials](dist/materials/index.html)
 
 For offline reading:
 
@@ -21,7 +23,7 @@ For offline reading:
 - **Linked definitions.** Click underlined terms in the notes and study guides to jump to the relevant definition. The destination is highlighted, and any enclosing proof opens automatically. The concept index and **Definitions used here** list offer the same direct links.
 - **Search and navigation.** Search the notes, filter by chapter or course, and browse concept and statement indexes. Source labels distinguish repeated numbering across documents.
 - **Study support.** Each topic includes an English guide, key points, related sections, and correction notes where needed. Proofs expand individually or together.
-- **Expanded explanations.** Version 1.1.0 adds formal power series, Noetherian modules, and arbitrary-rank free modules over a PID, together with further explanations on groups, localization, radicals, module constructions, and field extensions. Editorial statements have their own numbering, definition links, and downloadable TeX manuscripts.
+- **Expanded explanations.** Three editorial pages cover formal power series, Noetherian modules, and arbitrary-rank free modules over a PID. Further explanations within the lecture topics cover groups, localization, radicals, module constructions, and field extensions. Editorial statements have their own numbering, definition links, and downloadable TeX manuscripts.
 - **Personal reading tools.** Save bookmarks, mark sections as read, and switch to a dark theme. These preferences are stored in the current browser.
 - **Source access.** Download the original TeX notes and bibliography from **Sources & corrections**, and inspect the original TikZ behind each reconstructed diagram.
 
@@ -96,7 +98,7 @@ To publish a fork, select **GitHub Actions** under **Settings → Pages → Buil
 
 ## Editorial notes and licenses
 
-Original mathematical statements and source numbering are preserved. Study guides and correction notes are editorial additions, not official course errata. Empty source proofs and the unfinished Resultants section are labeled explicitly. Diagrams are reconstructed as HTML/SVG with expandable original TikZ; their spacing may differ from TeX output.
+Original mathematical statements and source numbering are preserved. Editorial corrections appear beside the affected passages and in the Sources & corrections index. Each entry in a content/*-issues.json file identifies its section and target block (or the section’s --original anchor for unnumbered text). Empty source proofs and the unfinished Resultants section are labeled explicitly. Diagrams are reconstructed as HTML/SVG with expandable original TikZ; their spacing may differ from TeX output.
 
 Copyright in the lecture notes and supplementary materials remains with their authors. This repository does not grant an additional license to those materials.
 

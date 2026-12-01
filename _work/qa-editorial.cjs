@@ -1,4 +1,4 @@
-// Behavioral checks for the 1.1.0 editorial release; shares qa-app.cjs's DOM emulator.
+// Editorial reader checks share the DOM emulator in qa-app.cjs.
 // This does not substitute for browser layout or real MathJax verification.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -8,6 +8,7 @@ const checks = String.raw`
 (async () => {
   await flush();
   const D = env.window.WIKI_DATA, S = D.sections;
+  const release = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8'));
   const allBlocks = s => [...s.blocks, ...(s.editorialBlocks || [])];
   const pages = S.filter(s => s.contentKind === 'editorial');
   const originals = S.filter(s => s.sourceId !== 'editorial');
@@ -19,8 +20,9 @@ const checks = String.raw`
     try {await fn(); results.push({name, pass:true});}
     catch (error) {results.push({name, pass:false, error:error.stack});}
   };
-  await test('1.1.0 contains three new pages and preserves the original source baseline', async () => {
-    assert.equal(D.version, '1.1.0');
+  await test('the reader identifies the current release and includes the original and editorial pages', async () => {
+    assert.equal(D.version, release.version);
+    assert.equal(D.releaseDate, release.date);
     assert.equal(S.length, 84);
     assert.equal(D.chapters.length, 8);
     assert.equal(pages.length, 3);
@@ -149,13 +151,13 @@ const checks = String.raw`
     assert.deepEqual(nodes('.list-row').map(a => a.getAttribute('href').slice(1)), Array.from(pages, s => s.id));
     for (const s of pages) {await go(s.id); await click(nodes('[data-bookmark]')[0]);}
     await go('about');
-    assert.ok(main().textContent.includes('1.1.0'));
+    assert.ok(main().textContent.includes(release.version));
     assert.ok(nodes('a').some(a => a.getAttribute('href') === 'history.md'));
     assert.ok(fs.existsSync(path.join(root, 'dist/history.md')), 'portable version history');
     assert.ok(main().textContent.includes(sources.get('editorial').title));
     for (const source of D.sources.filter(s => s.id !== 'editorial')) assert.ok(nodes('a').some(a => a.getAttribute('href') === source.path), source.id + ' original download');
     await go('home');
-    assert.ok(nodes('.release-version').some(e => e.textContent.includes('1.1.0')));
+    assert.ok(nodes('.release-version').some(e => e.textContent.includes(release.version)));
     assert.equal(errors.length, 0);
     assert.equal(maxActive, 1);
   });

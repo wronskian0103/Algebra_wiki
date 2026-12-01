@@ -1,7 +1,7 @@
 [
   {
     "id": "s18",
-    "summary": "View free abelian groups as integer lattices and classify finitely generated abelian groups using the Smith normal form of integer matrices. The rank of the free part and the invariant factors of the finite cyclic summands determine the isomorphism class.",
+    "summary": "A matrix of integer relations presents a finitely generated abelian group. Its Smith normal form gives one cyclic summand for each diagonal entry greater than one and a free summand for each unused row.",
     "keyPoints": [
       "A free abelian group is an abelian group isomorphic to $\\bigoplus_{i\\in I}\\mathbb Z$ for some set $I$.",
       "Every subgroup of $\\mathbb Z^n$ is a finitely generated free abelian group of rank at most $n$.",
@@ -24,7 +24,7 @@
   },
   {
     "id": "s19",
-    "summary": "Decompose abelian groups whose elements all have finite order into their primary components. The quotient of the rationals by the integers provides an example of a torsion group that is not finitely generated.",
+    "summary": "The Chinese remainder theorem splits each finite-order element into components of prime-power order. In $\\mathbb Q/\\mathbb Z$, elements with denominators dividing $n$ form a cyclic subgroup of order $n$.",
     "keyPoints": [
       "The torsion subgroup of an abelian group $A$ is $A_{\\mathrm{tor}}=\\{a\\in A:na=0\\text{ for some integer }n>0\\}$.",
       "Writing $A(p)=\\{a\\in A:p^ka=0\\text{ for some }k\\ge1\\}$, every torsion abelian group decomposes as $A=\\bigoplus_p A(p)$.",
@@ -47,7 +47,7 @@
   },
   {
     "id": "s20",
-    "summary": "Define the dual group of characters and bilinear pairings. For finite abelian groups, the evaluation pairing is perfect, and nondegeneracy provides a criterion for perfectness.",
+    "summary": "Characters separate the elements of a finite abelian group. Evaluation gives a canonical isomorphism of the group with its double dual, while an isomorphism with the first dual can be constructed by choosing cyclic factors and their generators.",
     "keyPoints": [
       "The dual of a torsion abelian group is $A^\\vee=\\operatorname{Hom}(A,\\mathbb Q/\\mathbb Z)$, with evaluation given by $(a,\\chi)\\mapsto\\chi(a)$.",
       "For a finite abelian group $A$, we have $|A^\\vee|=|A|$, and the evaluation map $A\\longrightarrow(A^\\vee)^\\vee$ is an isomorphism.",
@@ -68,7 +68,7 @@
   },
   {
     "id": "s21",
-    "summary": "Define inverse limits by their universal property to collect compatible information from a system of quotients. Use this construction to obtain the profinite completion, the p-adic integers, and formal power series rings.",
+    "summary": "An element of $\\widehat{\\mathbb Z}$ specifies a residue modulo every positive integer, compatible under reduction whenever one modulus divides another. Restricting the moduli to powers of $p$ gives $\\mathbb Z_p$.",
     "keyPoints": [
       "An inverse limit consists of tuples satisfying $\\phi_{ji}(a_i)=a_j$ for the transition maps $\\phi_{ji}$, and has a universal property for compatible families of maps.",
       "The profinite completion is $\\widehat{\\mathbb Z}=\\varprojlim_n\\mathbb Z/n\\mathbb Z$, and $\\mathbb Z_p=\\varprojlim_n\\mathbb Z/p^n\\mathbb Z$ is the ring of p-adic integers.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "s22",
-    "summary": "Construct a free group by requiring every function on its generators to extend uniquely to a group homomorphism. Impose relations on reduced words to obtain group presentations and introduce the word problem.",
+    "summary": "Multiplication of reduced words concatenates them and cancels adjacent inverse letters. Quotienting the resulting free group by the normal closure of specified relators gives a group presentation.",
     "keyPoints": [
       "For a free group $F(X)$, every function $X\\to G$ extends uniquely to a group homomorphism $F(X)\\to G$.",
       "Reduced words in $X$ and its formal inverses form a free group, with multiplication given by concatenation followed by cancellation.",
@@ -114,7 +114,7 @@
   },
   {
     "id": "s23",
-    "summary": "Construct the coproduct of two groups as their free product, freely combining homomorphisms from the two groups. Study amalgamated free products over a common group and the Schreier formula for the rank of a finite-index subgroup of a free group.",
+    "summary": "In a free product, elements have unique reduced words alternating between the two factors. In an amalgamated free product, additional relations identify the images of each element of the common source.",
     "keyPoints": [
       "Giving a homomorphism from $G*H$ to an arbitrary group $K$ is equivalent to giving two homomorphisms $G\\to K$ and $H\\to K$.",
       "Every element of a free product has a unique expression as a reduced word alternating between nonidentity elements of $G$ and $H$.",
@@ -135,7 +135,7 @@
   },
   {
     "id": "s24",
-    "summary": "Interpret rings with componentwise operations internally using central idempotents. Relate the Chinese remainder theorem for comaximal ideals to criteria for product decompositions.",
+    "summary": "In a product ring the elements $(1,0)$ and $(0,1)$ project onto the two factors. Conversely, complementary central idempotents $e$ and $1-e$ give the decomposition $R\\cong Re\\times R(1-e)$.",
     "keyPoints": [
       "A ring homomorphism preserves addition, multiplication, and the multiplicative identity; the identity of $R_1\\times R_2$ is $(1,1)$.",
       "If $1=e_1+e_2$ is an orthogonal decomposition into central idempotents, then $R\\simeq R/Re_2\\times R/Re_1$.",
@@ -158,7 +158,7 @@
   },
   {
     "id": "s25",
-    "summary": "Define modules and free modules by replacing the scalar field of a vector space with a commutative ring. Multiplication on finite formal sums of monoid elements gives a common construction for group rings and polynomial rings.",
+    "summary": "The free $R$-module with basis a monoid $M$ becomes a ring by multiplying basis elements as in $M$ and distributing. For the additive monoid of nonnegative integers, basis elements multiply by adding exponents, giving $R[x]$.",
     "keyPoints": [
       "An $R$-module is an abelian group with a scalar action of $R$, and the free module on $X$ is $\\bigoplus_{x\\in X}R\\cdot x$.",
       "For a commutative ring $R$ and a monoid $M$, the elements of $R[M]$ are finite formal sums $\\sum_m r_m m$, with multiplication determined by $(r_m m)(r_n n)=r_mr_n(mn)$.",
@@ -181,10 +181,10 @@
   },
   {
     "id": "s26",
-    "summary": "Define localization as the universal construction that makes specified elements invertible. Starting with fraction fields, explain how to compare fractions correctly even in rings with zero divisors.",
+    "summary": "Inverting an element can kill another element: if $st=0$ and $s$ becomes a unit, the image of $t$ is zero. This explains the extra multiplier in the equality test for fractions over a ring with zero divisors.",
     "keyPoints": [
       "The fraction field of an integral domain $A$ consists of fractions $a/b$, where $b\\ne0$, and $a/b=c/d\\iff ad=bc$.",
-      "The localization $A_S$ is a commutative ring with the universal property that every homomorphism $A\\to B$ sending the elements of $S$ to units factors uniquely through $A_S\\to B$.",
+      "The structure map $A\\to A_S$ sends every element of $S$ to a unit. Every map from $A$ to a commutative ring $B$ with this property factors uniquely through $A_S$.",
       "If $S$ is multiplicatively closed, then $a/s=b/t$ precisely when $u(at-bs)=0$ for some $u\\in S$."
     ],
     "related": [
@@ -204,7 +204,7 @@
   },
   {
     "id": "s27",
-    "summary": "Define local rings as rings with a unique maximal ideal and construct them by localization at prime ideals. Compare the distinct structures arising from quotients, localizations, and completions.",
+    "summary": "In $\\mathbb Z_{(p)}$ a fraction with denominator prime to $p$ is a unit exactly when its numerator is also prime to $p$. The nonunits form the unique maximal ideal, and reduction modulo that ideal gives $\\mathbb F_p$.",
     "keyPoints": [
       "A local ring is a ring with a unique maximal ideal. An ideal $M$ of a commutative ring $A$ is maximal if and only if $A/M$ is a field.",
       "For a prime ideal $P$, the ring $A_P$ is the localization at $A\\setminus P$, and its unique maximal ideal is $PA_P$.",
@@ -225,7 +225,7 @@
   },
   {
     "id": "s28",
-    "summary": "Classify the prime ideals that remain after localization in terms of prime ideals of the original ring. Use contraction and extension to prove that exactly the prime ideals disjoint from the denominator set survive.",
+    "summary": "A prime ideal meeting the denominator set extends to the whole localized ring. Every other prime extends to a prime and can be recovered by contraction. Thus $\\mathbb Z_{(p)}$ has just two prime ideals, $(0)$ and $(p)$.",
     "keyPoints": [
       "A proper ideal $P$ of a commutative ring $A$ is prime if and only if $A/P$ is an integral domain.",
       "The inverse image of a prime ideal under a homomorphism of commutative rings is a prime ideal.",
@@ -246,7 +246,7 @@
   },
   {
     "id": "s29",
-    "summary": "Relate the ascending chain condition on ideals to finite generation. Establish the existence of factorizations into irreducibles in Noetherian domains and obtain uniqueness when irreducible elements are prime.",
+    "summary": "Factoring a nonzero element into two nonunits strictly enlarges the principal ideal when one passes to either factor. The ascending chain condition prevents this process from continuing indefinitely along a factor with no irreducible factorization.",
     "keyPoints": [
       "A commutative ring is Noetherian if and only if every ideal is finitely generated.",
       "Every nonzero nonunit of a Noetherian domain is a finite product of irreducible elements.",
@@ -269,7 +269,7 @@
   },
   {
     "id": "s30",
-    "summary": "Study domains with unique factorization through principal ideals and division algorithms. Establish the implications from Euclidean domains to PIDs and from PIDs to UFDs.",
+    "summary": "In a Euclidean domain a nonzero ideal contains an element of least Euclidean value. Division by that element leaves a remainder in the same ideal, so the remainder must vanish and the chosen element generates the ideal.",
     "keyPoints": [
       "A PID is an integral domain in which every ideal is generated by one element. Every PID is Noetherian, and every irreducible element in a PID is prime.",
       "In a Euclidean domain, division by a nonzero element $b$ gives $a=qb+r$, where $r=0$ or the Euclidean function takes a smaller value on the remainder than on $b$.",
@@ -293,7 +293,7 @@
   },
   {
     "id": "s31",
-    "summary": "Prove that adjoining one polynomial variable preserves the Noetherian property. Deduce that all ideals are finitely generated in polynomial rings in finitely many variables over a field and in their quotient rings.",
+    "summary": "For an ideal in $A[x]$, the possible leading coefficients, together with zero, form an ideal of $A$. Finite generation of coefficient ideals lets one cancel the leading term of a polynomial and finish by induction on its degree.",
     "keyPoints": [
       "Hilbert's basis theorem: if $A$ is a commutative Noetherian ring, then $A[x]$ is Noetherian.",
       "For a field $k$ and finite $n$, the ring $k[x_1,\\ldots,x_n]$ is Noetherian.",
@@ -315,7 +315,7 @@
   },
   {
     "id": "s32",
-    "summary": "Use the content of a polynomial, the greatest common divisor of its coefficients, to compare factorization over a coefficient ring and its fraction field. This provides the basis for transferring irreducibility questions for primitive polynomials between the integers and the rationals.",
+    "summary": "If two integer polynomials are primitive, neither reduces to zero modulo any prime. Their product also has nonzero reduction modulo every prime. This observation lets one pass between primitive factorizations over $\\mathbb Z$ and factorizations over $\\mathbb Q$.",
     "keyPoints": [
       "For a nonzero polynomial $f$ over a UFD $A$, its content $c(f)$ is the greatest common divisor of its coefficients, determined up to multiplication by a unit.",
       "Gauss's lemma: $c(fg)$ and $c(f)c(g)$ are associates. In particular, a product of primitive polynomials is primitive.",
@@ -337,11 +337,11 @@
   },
   {
     "id": "s33",
-    "summary": "Use Eisenstein's criterion to find conditions that prevent a polynomial from factoring into polynomials of smaller positive degree. Study examples involving a translation of the variable and interpretations using Newton polygons.",
+    "summary": "Translating the variable can expose an Eisenstein prime. For example, $\\Phi_3(x)=x^2+x+1$ becomes $x^2+3x+3$ after $x\\mapsto x+1$. The latter is Eisenstein at $3$, so the former is irreducible over $\\mathbb Q$.",
     "keyPoints": [
-      "Let $p$ be a prime element of a UFD $A$. If $p\\mid a_0,\\ldots,a_{n-1}$, $p^2\\nmid a_0$, and $p\\nmid a_n$, then $f=\\sum_i a_ix^i$ is irreducible in $\\operatorname{Frac}(A)[x]$. If $f$ is primitive, it is also irreducible in $A[x]$.",
+      "Let $p$ be a prime element of a UFD $A$. If $p\\mid a_0,\\ldots,a_{n-1}$, $p^2\\nmid a_0$, and $p\\nmid a_n$, then the positive-degree polynomial $f=\\sum_{i=0}^{n} a_i x^i$ is irreducible in $\\operatorname{Frac}(A)[x]$. If $f$ is primitive, it is also irreducible in $A[x]$.",
       "For a prime $p$, Eisenstein's criterion applies to $\\Phi_p(x)=1+x+\\cdots+x^{p-1}$ after the substitution $x\\mapsto x+1$.",
-      "The Newton polygon with respect to $p$ is the convex hull of the points $(i,v_p(a_i))$ for the nonzero coefficients; its lower boundary is used in irreducibility criteria."
+      "The lower Newton polygon is the lower boundary of the convex hull of $(i,v_p(a_i))$ over nonzero coefficients. The slopes for a product are those of its factors, counted with their horizontal lengths."
     ],
     "related": [
       "s30",
@@ -359,7 +359,7 @@
   },
   {
     "id": "s34",
-    "summary": "Relate the condition that an element of a field extension is a root of a polynomial to vector space dimension. Construct simple algebraic extensions using minimal polynomials and compute extension degrees.",
+    "summary": "If the minimal polynomial of $\\alpha$ over $F$ has degree $d$, its relation reduces every polynomial in $\\alpha$ to degree less than $d$. Minimality makes $1,\\alpha,\\ldots,\\alpha^{d-1}$ independent, so they form a basis of $F(\\alpha)$.",
     "keyPoints": [
       "An element $\\alpha$ is algebraic over $F$ if and only if the evaluation homomorphism $F[x]\\to E$ has nonzero kernel. The monic generator of that kernel is its minimal polynomial.",
       "If the minimal polynomial is $m_\\alpha$, then $F(\\alpha)=F[\\alpha]\\simeq F[x]/(m_\\alpha)$ and $[F(\\alpha):F]=\\deg m_\\alpha$.",

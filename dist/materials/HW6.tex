@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{float}
+
+\begin{document}
+
+\title{대수학 2 HW 6}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+
+\begin{problem}{1}
+    Let $A$ be an $R$-algebra and $M$ an $R$-module. Prove the following statements.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $M$ is finitely generated as an $R$-module, then $A\otimes_R M$ is finitely generated as an $A$-module.
+        \item If $M$ is finitely presented as an $R$-module, then $A\otimes_R M$ is finitely presented as an $A$-module.
+    \end{enumerate}
+\end{problem}
+\begin{proof}[Solution]
+    \begin{enumerate}[label=(\alph*)]
+        \item As $M$ is finitely generated, we can find $n\ge0$ such that
+        \begin{align*}
+            R^n\xrightarrow[]{\phi} M\to 0
+        \end{align*}
+        is exact. Here, we apply $A\otimes_R$ and obtain
+        \begin{align*}
+            A\otimes_R R^n\xrightarrow[]{\mathrm{id}_A\otimes \phi} A\otimes_R M \to 0.
+        \end{align*}
+        Here, $\phi'=\mathrm{id}_A\otimes \phi$ is an $A$-module homomorphism, as for all $a'\in A$ and $(a\otimes x)\in A\otimes_R R^n$,
+        \begin{align*}
+            (\mathrm{id}_A\otimes \phi)(a'\cdot(a\otimes x)) &=(\mathrm{id}_A\otimes \phi)(a'a\otimes x) \\
+            &=(a'a)\otimes\phi(x) \\
+            &=a'\cdot (a\otimes \phi(x)) \\
+            &= a'\cdot (\mathrm{id}_A\otimes \phi)(a\otimes x).
+        \end{align*}
+        Also, note that
+        \begin{align*}
+            A\otimes_R R^n = A\otimes_R \left(\bigoplus_{i=1}^n R\right) = \bigoplus_{i=1}^n (A\otimes_R R) \simeq \bigoplus_{i=1}^n A = A^n.
+        \end{align*}
+        Hence we have an exact sequence
+        \begin{align*}
+            A^n\xrightarrow[]{\phi'}A\otimes_R M \to 0,
+        \end{align*}
+        and this implies that $A\otimes_R M$ is a finitely generated $A$-module.
+        \item As $M$ is finitely presented, we can find nonnegative integers $m,n$ such that
+        \begin{align*}
+            R^m\to R^n\to M\to 0
+        \end{align*}
+        is exact. Here, we apply $A\otimes_R$ and obtain
+        \begin{align*}
+            A\otimes_R R^m\to A\otimes_R R^n\to A\otimes_R M\to 0.
+        \end{align*}
+        Similarly as above, the homomorphisms are $A$-module homomorphisms, and with isomorphisms we obtain an exact sequence
+        \begin{align*}
+            A^m\to A^n\to A\otimes_R M\to 0.
+        \end{align*}
+        Therefore $A\otimes_R M$ is a finitely presented $A$-module.
+    \end{enumerate}
+\end{proof}
+
+
+\clearpage
+\begin{problem}{2}
+    Suppose that $R$ is a commutative ring. Let $A_1$ and $A_2$ be commutative $R$-algebras and put $A = A_1\otimes_R A_2$. It is again an $R$-algebra, namely receives a ring homomorphism $R\to A$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Show that $A$ is the colimit of the diagram $A_1\leftarrow R\to A_2$, in the category of commutative rings.
+        \item Show that $A$ is the coproduct of $A_1$ and $A_2$ in the category of commutative $R$-algebras.
+    \end{enumerate}
+\end{problem}
+\begin{proof}
+    \begin{enumerate}[label=(\alph*)]
+        \item Consider
+        \begin{figure}[H]
+            \centering
+            \begin{tikzcd}
+                & Y & \\
+                & A_1\otimes_R A_2 \arrow[u, dashed, "\phi"] & \\
+                A_1 \arrow[uur, "p_1"] \arrow[ur, "f_1"'] &
+                R \arrow[u, "f_0"]\arrow[l, "i_1"]\arrow[r, "i_2"'] &
+                A_2 \arrow[uul, "p_2"'] \arrow[ul, "f_2"]
+            \end{tikzcd}
+        \end{figure}
+        \noindent where $i_1:R\to A_1$ and $i_2:R\to A_2$ are $R$-homomorphisms from the definition of $R$-algebra. For $r\in R$, $a_1\in A_1$ and $a_2\in A_2$, let
+        \begin{align*}
+            f_0(r) &= i_1(r)\otimes 1=r(1\otimes 1) = 1\otimes i_2(r), \\
+            f_1(a_1) &= a_1 \otimes 1, \\
+            f_2(a_2) &= 1 \otimes a_2.
+        \end{align*}
+        When $p_1:A_1\to Y$ and $p_2:A_2\to Y$ are given with $p_0=p_1\circ i_1 = p_2\circ i_2$, we can find an $R$-homomorphism $\phi:A_1\otimes_R A_2\to Y$;
+        \begin{align*}
+            \phi(a_1\otimes a_2) = p_1(a_1)p_2(a_2).
+        \end{align*}
+        The map is well-defined as for all $r\in R$, $a_1\in A_1$, $a_2\in A_2$,
+        \begin{align*}
+            \phi((i_1(r)a_1)\otimes a_2) &= p_1(i_1(r)a_1)p_2(a_2)\\
+            &= p_0(r)p_1(a_1)p_2(a_2) \\
+            &= p_1(a_1)p_2(i_2(r)a_2) \\
+            &=\phi(a_1\otimes (i_2(r)a_2)).
+        \end{align*}
+        Bilinearity and the balancing identity give an additive map on the tensor product. Commutativity of $Y$ makes it multiplicative, and it sends $1\otimes1$ to $1$. Its restrictions are $p_1,p_2$. Since $a_1\otimes a_2=(a_1\otimes 1)(1\otimes a_2)$, those restrictions determine it uniquely.
+        \item For $R$-algebra maps into a commutative $R$-algebra $Y$, compatibility on $R$ holds by definition. The unique ring map in (a) commutes with the structure map from $R$, giving the coproduct property.
+    \end{enumerate}
+\end{proof}
+
+
+\end{document}

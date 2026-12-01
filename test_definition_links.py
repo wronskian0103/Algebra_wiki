@@ -127,7 +127,7 @@ class DefinitionLinks(unittest.TestCase):
         data = json.loads(raw[len('window.WIKI_DATA='):].strip().removesuffix(';').replace('<\\/', '</'))
         definitions = load_definitions(ROOT, data['sections'])
         self.assertEqual(len(definitions), len(data['definitions']))
-        all_targets = {b['id'] for s in data['sections'] for b in s['blocks']}
+        all_targets = {b['id'] for s in data['sections'] for b in [*s['blocks'], *s.get('editorialBlocks', [])]}
         all_targets.update(s['id'] + '--original' for s in data['sections'])
         count = 0
         for section in data['sections']:

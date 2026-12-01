@@ -273,8 +273,13 @@
       "R-module homomorphism",
       "R-module homomorphisms",
       "A-module homomorphism",
-      "A-module homomorphisms",
-      "injective module homomorphism",
+      "A-module homomorphisms"
+    ]
+  },
+  {
+    "term": "injective module homomorphism",
+    "target": "a2s08--b010",
+    "aliases": [
       "injective module homomorphisms",
       "injective A-module homomorphism",
       "injective A-module homomorphisms",
@@ -356,6 +361,9 @@
       "group representations",
       "representation of a group",
       "representations of a group"
+    ],
+    "excludeSections": [
+      "s22"
     ]
   },
   {
@@ -481,11 +489,26 @@
     ]
   },
   {
-    "term": "Pontryagin dual",
+    "term": "character module",
     "target": "a2s13--b015",
     "aliases": [
-      "Pontryagin duals",
-      "Pontryagin duality"
+      "character modules",
+      "algebraic character module",
+      "algebraic character modules",
+      "character group of a module"
+    ]
+  },
+  {
+    "term": "algebraic character group",
+    "target": "a2s13--b015",
+    "aliases": [
+      "algebraic character groups",
+      "character group",
+      "character groups"
+    ],
+    "contexts": [
+      5,
+      8
     ]
   },
   {
@@ -634,10 +657,11 @@
     ]
   },
   {
-    "term": "central algebra",
+    "term": "algebra over a commutative ring",
     "target": "a2s20--b001",
     "aliases": [
-      "central algebras"
+      "algebras over a commutative ring",
+      "algebras over commutative rings"
     ]
   },
   {
@@ -723,7 +747,7 @@
   },
   {
     "term": "integral extension",
-    "target": "a2s22--b016",
+    "target": "a2s22--b002",
     "aliases": [
       "integral extensions",
       "integral ring extension",
@@ -765,9 +789,7 @@
     "term": "integral Galois extension",
     "target": "a2s23--b001",
     "aliases": [
-      "integral Galois extensions",
-      "Galois ring extension",
-      "Galois ring extensions"
+      "integral Galois extensions"
     ]
   },
   {
@@ -802,7 +824,7 @@
   },
   {
     "term": "resultant",
-    "target": "a2s27--b003",
+    "target": "a2s27--b002",
     "aliases": [
       "resultants"
     ]
@@ -836,8 +858,14 @@
     "aliases": [
       "prime spectra",
       "spectrum of a ring",
-      "spectra of rings",
-      "Zariski topology"
+      "spectra of rings"
+    ]
+  },
+  {
+    "term": "Zariski topology",
+    "target": "a2s29--b004",
+    "aliases": [
+      "Zariski topologies"
     ]
   },
   {
@@ -884,9 +912,19 @@
     "aliases": [
       "ideal class groups",
       "class group",
-      "class groups",
+      "class groups"
+    ]
+  },
+  {
+    "term": "Picard group of a Dedekind domain",
+    "target": "supp01--b016",
+    "aliases": [
+      "Picard group of a Dedekind ring",
       "Picard group",
       "Picard groups"
+    ],
+    "contexts": [
+      8
     ]
   },
   {

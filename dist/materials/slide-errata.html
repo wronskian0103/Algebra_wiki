@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algebra I lecture slide corrections · Algebra Wiki</title>
+  <link rel="stylesheet" href="report.css">
+  <script defer src="../assets/mathjax/tex-svg-full.js"></script>
+</head>
+<body>
+  <nav aria-label="Document navigation"><a href="index.html">← Materials</a><a href="slide-errata.md" download>Download Markdown</a></nav>
+  <main>
+<h1 id="algebra-i-lecture-slide-corrections">Algebra I lecture slide corrections</h1>
+<p>Page numbers refer to the PDF pages. The topic numbers on the slides differ from the wiki section numbers after the additional topics lecture.</p>
+<h2 id="groups">Groups</h2>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lecture and PDF page</th>
+<th>Corrected reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.5. Q&amp;A, question 1, p. 2 (<code>12.5-QnA.pdf</code>)</td>
+<td>In the minimal-counterexample proof of Sylow existence, a noncentral element with conjugacy class of size prime to <span class="math inline">\(p\)</span> would have a proper centralizer whose order contains the full <span class="math inline">\(p\)</span>-part of <span class="math inline">\(\lvert G\rvert\)</span>. A Sylow <span class="math inline">\(p\)</span>-subgroup <strong>of that centralizer</strong> would be a Sylow <span class="math inline">\(p\)</span>-subgroup of <span class="math inline">\(G\)</span>. The centralizer itself may have order divisible by other primes.</td>
+</tr>
+<tr>
+<td>22. Free groups, p. 8 (<code>22-free-groups.pdf</code>)</td>
+<td>The normal closure of a set of commutators lies in the commutator subgroup. Taking all pairwise commutators of the generators gives equality. For example, imposing only <span class="math inline">\([x,y]=1\)</span> on the free group on <span class="math inline">\(x,y,z\)</span> still allows a surjection onto the free group on <span class="math inline">\(x,z\)</span> by sending <span class="math inline">\(y\)</span> to the identity.</td>
+</tr>
+<tr>
+<td>23. Coproduct of groups, p. 7 (<code>23-coproduct-of-groups.pdf</code>)</td>
+<td>For an index-<span class="math inline">\(k\)</span> subgroup of a free group of rank <span class="math inline">\(n\)</span>, the covering graph has <span class="math inline">\(k\)</span> vertices and <span class="math inline">\(nk\)</span> edges. A spanning tree uses <span class="math inline">\(k-1\)</span> edges, leaving <span class="math inline">\(nk-k+1\)</span> free generators.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rings-and-fields">Rings and fields</h2>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lecture and PDF page</th>
+<th>Corrected reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25. Monoid rings, p. 5 (<code>25-monoid-rings.pdf</code>)</td>
+<td>The free commutative monoid on <span class="math inline">\(X\)</span> consists of finitely supported functions <span class="math inline">\(X\to\mathbb N_0\)</span>. A monomial has only finitely many factors, even when <span class="math inline">\(X\)</span> is infinite.</td>
+</tr>
+<tr>
+<td>26. Some topics, p. 2 (<code>26-some-topics.pdf</code>)</td>
+<td>Thompson's question about a conjugacy class <span class="math inline">\(C\)</span> satisfying <span class="math inline">\(C^2=G\)</span> concerns finite <strong>nonabelian</strong> simple groups. In a cyclic group of prime order every conjugacy class and its square are singletons.</td>
+</tr>
+<tr>
+<td>26. Some topics, p. 4 (<code>26-some-topics.pdf</code>)</td>
+<td>The trivial units of a group algebra <span class="math inline">\(k[\Gamma]\)</span> are the elements <span class="math inline">\(cg\)</span> with <span class="math inline">\(c\in k^\times\)</span> and <span class="math inline">\(g\in\Gamma\)</span>. The unit conjecture predicted that these exhaust the units for torsion-free <span class="math inline">\(\Gamma\)</span>. Gardam found a counterexample over <span class="math inline">\(\mathbb F_2\)</span>. <a href="https://arxiv.org/abs/2102.11818">Original paper</a></td>
+</tr>
+<tr>
+<td>27. Localization, p. 6 (<code>27-localization.pdf</code>)</td>
+<td>The projection <span class="math inline">\(A\times B\to A\)</span> inverts the idempotent <span class="math inline">\(e=(1,0)\)</span>. Use its powers as denominators. Inverting every element of the ideal <span class="math inline">\((e)\)</span> would invert zero. For the total quotient ring of a nonzero commutative ring use the non-zero-divisors, meaning elements whose multiplication map is injective.</td>
+</tr>
+<tr>
+<td>30. Factorization, pp. 5–6 (<code>30-factorization-noetherian-property.pdf</code>)</td>
+<td>The factorization assertions concern a Noetherian <strong>domain</strong> and its nonzero nonunits. In <span class="math inline">\(k\times k\)</span>, every nonunit with nonzero first coordinate is a unit multiple of <span class="math inline">\(e=(1,0)\)</span> and factors into two nonunits since <span class="math inline">\(e^2=e\)</span>. Thus <span class="math inline">\(e\)</span> has no factorization into irreducibles under the stated definition.</td>
+</tr>
+<tr>
+<td>31. UFD and PID, pp. 5–6 (<code>31-UFD-PID.pdf</code>)</td>
+<td>For the examples on these slides, take Euclidean functions with values in the nonnegative integers. On nonzero polynomials over a field, degree takes the value zero on constants. On the Gaussian integers, use the integer norm <span class="math inline">\(N(a+bi)=a^2+b^2\)</span>.</td>
+</tr>
+<tr>
+<td>38. Algebraically closed fields, p. 3 (<code>38-algebraically-closed-fields.pdf</code>)</td>
+<td>For a nonconstant complex polynomial, <span class="math inline">\(\lvert f(z)\rvert\to\infty\)</span> as <span class="math inline">\(\lvert z\rvert\to\infty\)</span>. If <span class="math inline">\(f\)</span> had no zero, <span class="math inline">\(1/f\)</span> would be entire and bounded, hence constant by Liouville's theorem. Over <span class="math inline">\(\mathbb R\)</span> the irreducible polynomials have degree <strong>one or two</strong>.</td>
+</tr>
+<tr>
+<td>42. Primitive element theorem, p. 6 (<code>42-primitive-element-theorem.pdf</code>)</td>
+<td>If <span class="math inline">\(k&#39;\)</span> is generated over the base by the coefficients of the minimal polynomial <span class="math inline">\(g_E\)</span> of <span class="math inline">\(\alpha\)</span> over <span class="math inline">\(E\)</span>, then <span class="math inline">\([K:E]=\deg(g_E)=[K:k&#39;]\)</span>. Indeed <span class="math inline">\(g_E\)</span> is still irreducible over <span class="math inline">\(k&#39;\subseteq E\)</span> and <span class="math inline">\(k&#39;(\alpha)=K\)</span>. The tower law now gives <span class="math inline">\(E=k&#39;\)</span>.</td>
+</tr>
+<tr>
+<td>43. Finite fields, p. 8 (<code>43-finite-fields.pdf</code>)</td>
+<td>For a generator <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(\mathbb F_{q^m}^\times\)</span>, the equality <span class="math inline">\(\sigma_q^i(\alpha)=\alpha\)</span> holds exactly when <span class="math inline">\(q^m-1\)</span> divides <span class="math inline">\(q^i-1\)</span>, since <span class="math inline">\(\sigma_q^i(\alpha)=\alpha^{q^i}\)</span>.</td>
+</tr>
+<tr>
+<td>46. More on Galois extensions, p. 9 (<code>46-more-one-Galois-extensions.pdf</code>)</td>
+<td>The discriminant of <span class="math inline">\(X^3+aX+b\)</span> is <span class="math inline">\(-4a^3-27b^2\)</span>. The criterion distinguishing <span class="math inline">\(A_3\)</span> from <span class="math inline">\(S_3\)</span> by its square class assumes an irreducible <strong>separable</strong> cubic in characteristic different from two.</td>
+</tr>
+<tr>
+<td>49. Constructibility, p. 4 (<code>49-constructibility.pdf</code>)</td>
+<td>For an odd prime <span class="math inline">\(p\)</span>, the regular <span class="math inline">\(p\)</span>-gon is constructible precisely when <span class="math inline">\(p-1\)</span> is a power of two, so <span class="math inline">\(p=2^n+1\)</span>. The real coordinate is <span class="math inline">\(\cos(2\pi/p)\)</span>. For <span class="math inline">\(p=7\)</span> its degree is three, ruling out a straightedge-and-compass construction.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commutator-survey">Commutator survey</h2>
+<p>Kappe and Morse’s 2005 survey describes cases of the Ore conjecture that were open when it was written (printed p. 6, PDF p. 7). Liebeck, O’Brien, Shalev and Tiep proved the conjecture in 2010. Every element of a finite nonabelian simple group is a commutator. Survey, PDF p. 7 (<code>On_commutators_in_groups.pdf</code>) · <a href="https://ems.press/journals/jems/articles/3979">Published proof</a></p>
+  </main>
+</body>
+</html>

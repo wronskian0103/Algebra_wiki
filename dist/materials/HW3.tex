@@ -1,0 +1,135 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{float}
+
+\begin{document}
+
+\title{대수학 2 HW 3}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+\begin{problem}{1}
+    Let X be a set. Show that two functors $F:A\mapsto\mathrm{Hom}(X,A)$ and $G:A\mapsto A\times X$ form an adjunction by finding a natural bijection
+    \begin{align*}
+        \mathrm{Hom}(A\times X,B)\rightarrow \mathrm{Hom}(A,\mathrm{Hom}(X,B))
+    \end{align*}
+    for sets $A$ and $B$.
+\end{problem}
+\begin{proof}[Solution]
+    For $h:A\times X\to B$, set $\widehat h(a)(x)=h(a,x)$. The inverse sends $u:A\to\mathrm{Hom}(X,B)$ to $(a,x)\mapsto u(a)(x)$. For $s:A'\to A$ and $t:B\to B'$, the transpose of $t\circ h\circ(s\times 1_X)$ sends $a'$ to $x\mapsto t(h(s(a'),x))$. This proves naturality in both variables and gives $G\dashv F$.
+\end{proof}
+
+
+\begin{problem}{2}
+    This is continuation of the previous problem. The adjunction gives rise to two maps
+    \begin{align*}
+        \eta_A:\mathrm{Hom}(X,A)\times X\rightarrow A
+    \end{align*}
+    and
+    \begin{align*}
+        \epsilon_A:A\rightarrow\mathrm{Hom}(X,A\times X).
+    \end{align*}
+    What are these? Reconstruct the adjunction from $\epsilon_A$ and $\eta_A$.
+\end{problem}
+\begin{proof}[Solution]
+    With the symbols used in the question, the counit is evaluation $\eta_B(h,x)=h(x)$ and the unit is $\epsilon_A(a)(x)=(a,x)$. They recover the adjunction: $h:G(A)\to B$ corresponds to $F(h)\circ\epsilon_A$, and $u:A\to F(B)$ corresponds to $\eta_B\circ G(u)$. Evaluating both composites at $(a,x)$ shows that the two assignments are inverse.
+\end{proof}
+
+
+
+\clearpage
+\noindent For the rest of the problem set, let $A$ be a ring.
+\begin{problem}{3}
+    Consider $A$-modules $M$ and $M'$. Let
+    \begin{align*}
+        f:M\rightarrow M'
+    \end{align*}
+    be a surjective $A$-homomorphism. Show that for any $A$-module $N$ the map
+    \begin{align*}
+        f^*:\mathrm{Hom}_A(M',N)\rightarrow\mathrm{Hom}_A(M,N)
+    \end{align*}
+    is injective. Here $f^*$ maps $\alpha$ to $\alpha\circ f$.
+\end{problem}
+\begin{proof}[Solution]
+    If $\alpha f=\beta f$, choose for each $m'\in M'$ a preimage $m$. Then $\alpha(m')=\alpha(f(m))=\beta(f(m))=\beta(m')$, so $\alpha=\beta$.
+\end{proof}
+
+
+\begin{problem}{4}
+    Prove that $\mathrm{Hom}_A(-,N)$ turns cokernels into kernels. That is, if
+    \begin{align*}
+        f:M\rightarrow M'
+    \end{align*}
+    is an $A$-module homomorphism, then for any $A$-module $N$
+    \begin{align*}
+        0\rightarrow\mathrm{Hom}_A(\mathrm{coker}(f),N)\xrightarrow[]{i}\mathrm{Hom}_A(M',N)\xrightarrow[]{j}\mathrm{Hom}_A(M,N)
+    \end{align*}
+    is exact.
+\end{problem}
+\begin{proof}[Solution]
+    Let $q:M'\to M'/f(M)$ be the quotient. The map $i$ is precomposition with $q$ and is injective because $q$ is surjective. A map $\phi:M'\to N$ satisfies $\phi f=0$ exactly when it factors uniquely through $q$, so $\ker j=\mathrm{im}\,i$.
+\end{proof}
+
+
+\begin{problem}{5}
+    This is dual to the previous problem. Show that if
+    \begin{align*}
+        f:M\rightarrow M'
+    \end{align*}
+    is an $A$-module homomorphism, then for any $A$-module $N$
+    \begin{align*}
+        0\rightarrow\mathrm{Hom}_A(N,\ker (f))\xrightarrow[]{i} \mathrm{Hom}_A(N,M)\xrightarrow[]{j}\mathrm{Hom}_A(N,M')
+    \end{align*}
+    is exact.
+\end{problem}
+\begin{proof}[Solution]
+    As $i$ is an inclusion homomorphism, it is injective. Also note that
+    \begin{align*}
+        \mathrm{Im}(i) &= \{\phi\in\mathrm{Hom}_A(N,M):f\circ\phi=0\} =\ker (j).
+    \end{align*}
+    Therefore the sequence is exact.
+\end{proof}
+
+
+
+\end{document}

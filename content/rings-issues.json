@@ -1,110 +1,492 @@
 [
   {
     "section": "s18",
-    "original": "n_1e_1+\\cdots+n_me_m=n_1'e_1+\\cdots+n_m'e_m\\iff (n_1,\\dots,n_m)=(n_1',\\dots,n_m')",
-    "correction": "Being a generating set alone does not imply that expressions with integer coefficients are unique. This step requires a separate argument establishing the existence of a linearly independent basis.",
-    "reason": "For example, the generators 1 and 2 of Z are not linearly independent. The theorem that the subgroup is free is correct, but this step of the proof is invalid."
+    "original": "Coefficients are asserted to be unique for an arbitrary generating set of a subgroup of $\\mathbb Z^n$.",
+    "correction": "Induct on $n$, starting with $n=0$. Project $M\\le\\mathbb Z^n$ to its last coordinate. Its kernel $K$ is free of rank at most $n-1$ by induction. If the image is zero, $M=K$. Otherwise the image is $d\\mathbb Z$ for $d>0$. Choose $v\\in M$ with last coordinate $d$. Subtracting a unique multiple of $v$ puts each element into $K$, so $M=K\\oplus\\mathbb Zv$.",
+    "reason": "The direct sum supplies a basis and bounds its rank by $n$. A generating set alone can be dependent, as $1$ and $2$ in the additive group of integers illustrate.",
+    "target": "s18--b008"
+  },
+  {
+    "section": "s18",
+    "target": "s18--b009",
+    "original": "The freeness argument for $\\mathbb Q$ needs an integer $n$ for which $nx=f(1)$ is impossible.",
+    "correction": "A nonzero coordinate $c$ of $f(1)$ exists because an isomorphism is injective. Choose $n>|c|$. The coordinate equation $nx_i=c$ has no integer solution, whereas $n f(1/n)=f(1)$.",
+    "reason": "Some positive integers can divide every coordinate of a particular vector. Choosing $n$ in terms of one nonzero coordinate gives the contradiction."
+  },
+  {
+    "section": "s18",
+    "target": "s18--b012",
+    "original": "The right-hand list of invariant factors ends at $d'_n$ while the conclusion compares $n$ and $n'$.",
+    "correction": "Index the second list independently as $d'_1,\\ldots,d'_{n'}$. The theorem concludes $n=n'$ and $d_i=d'_i$ for each $i$, along with equality of the free ranks.",
+    "reason": "The number of nontrivial invariant factors is itself part of the uniqueness assertion."
   },
   {
     "section": "s18",
     "original": "As the torsion subgroups of each groups are $\\Z^r$ and $\\Z^{r'}$, we obtain $r=r'$.",
-    "correction": "The torsion subgroup is the direct sum of the finite cyclic summands. The quotients by the torsion subgroups are Z^r and Z^{r'}, respectively, so the ranks of the free parts are equal.",
-    "reason": "The group Z^r has no nonzero torsion elements. The torsion subgroup and the torsion-free quotient have been interchanged."
+    "correction": "Torsion means annihilation by some positive integer. The torsion subgroup is the sum of the finite cyclic factors, and the quotient by it is $\\mathbb Z^r$. Its quotient modulo $2$ is an $\\mathbb F_2$-vector space of dimension $r$, so the free rank is determined by the group.",
+    "reason": "Every nonzero element of $\\mathbb Z^r$ has infinite order.",
+    "target": "s18--b013"
+  },
+  {
+    "section": "s18",
+    "target": "s18--b013",
+    "original": "The uniqueness proof infers different invariant factors from an element order occurring in just one group.",
+    "correction": "For each prime $p$ count the elements killed by $p^k$. If the $p$-primary cyclic summands have orders $p^{e_j}$, then $\\log_p|A[p^k]|=\\sum_j\\min(k,e_j)$. The difference between consecutive values counts the $e_j\\ge k$ and determines every multiplicity.",
+    "reason": "Element orders alone do not determine the summands. To recover the divisibility-ordered invariant factors, sort the exponents for each prime in increasing order, pad the shorter lists on the left with zeros, and multiply the prime powers column by column."
   },
   {
     "section": "s19",
-    "original": "M_\\mathrm{tor}=\\{m\\in M:am=0\\mathrm{~for~some~}a\\in \\Z\\}",
-    "correction": "For an abelian group M, define M_tor={m∈M: am=0 for some integer a>0}.",
-    "reason": "If a=0 is allowed, every m satisfies the condition. The assumption that the group is abelian must also be stated to ensure that the torsion elements form a subgroup."
+    "original": "$M_{\\mathrm{tor}}=\\{m\\in M:am=0\\text{ for some }a\\in\\mathbb Z\\}$.",
+    "correction": "For an abelian group $M$, its torsion subgroup is $M_{\\mathrm{tor}}=\\{m\\in M:am=0\\text{ for some integer }a>0\\}$. A torsion abelian group satisfies $M=M_{\\mathrm{tor}}$.",
+    "reason": "Allowing $a=0$ would include every element. For an abelian group, common multiples of annihilators show closure under differences.",
+    "target": "s19--b001"
+  },
+  {
+    "section": "s19",
+    "target": "s19--b003",
+    "original": "The proof places the infinite group $(1/n)\\mathbb Z$ inside $\\mathbb Q/\\mathbb Z$.",
+    "correction": "Its image $(\\tfrac1n\\mathbb Z)/\\mathbb Z$ is a cyclic subgroup of order $n$. A finite list of elements with denominators dividing $L$ generates a subgroup of $(\\tfrac1L\\mathbb Z)/\\mathbb Z$.",
+    "reason": "Thus every finitely generated subgroup is finite, while $\\mathbb Q/\\mathbb Z$ contains elements of arbitrarily large order."
+  },
+  {
+    "section": "s19",
+    "target": "s19--b008",
+    "original": "The primary-decomposition proof uses $m_ip_i^{e_i}=n$ and assumes the desired homomorphism already exists.",
+    "correction": "The CRT coefficients satisfy $n\\mid m_ip_i^{e_i}$. Thus $m_i a$ belongs to $A(p_i)$ and $\\sum_i m_i a=a$. To prove uniqueness, suppose $\\sum_p b_p=0$ is a finite sum with $b_p\\in A(p)$. For each $p$, multiply by the product of the orders of all the other $b_q$.",
+    "reason": "This product kills the other terms and is coprime to the order of $b_p$, so $b_p=0$. Existence and uniqueness of the primary decomposition give the desired direct sum."
+  },
+  {
+    "section": "s19",
+    "target": "s19--b009",
+    "original": "The example places $\\tfrac1{p^k}\\mathbb Z$ inside the $p$-primary component of $\\mathbb Q/\\mathbb Z$.",
+    "correction": "The subgroups are $(p^{-k}\\mathbb Z)/\\mathbb Z$, each cyclic of order $p^k$. Their union is $(\\mathbb Q/\\mathbb Z)(p)$.",
+    "reason": "A rational class is killed by $p^k$ exactly when it has a representative with denominator dividing $p^k$."
   },
   {
     "section": "s20",
-    "original": "\\Q/\\Z \\rightarrow \\Q/\\Z \\quad b\\mapsto b/2",
-    "correction": "The map b↦b/2 is not well-defined on Q/Z. As an example of nonsurjectivity, use the endomorphism of Q/Z=⊕_p(Q/Z)(p) that acts as the identity on the 2-primary component and as zero on every other primary component.",
-    "reason": "The representatives 0 and 1 define the same element of Q/Z, but their halves 0 and 1/2 define different elements. The proposed replacement endomorphism cannot be expressed as multiplication by any integer."
+    "target": "s20--b004",
+    "original": "The proof indexes both matrices by the same basis ranges, even when the dimensions differ.",
+    "correction": "Write the matrix of the pairing as $M_{ij}=\\phi(v_i,w_j)$ for $1\\le i\\le\\dim V$ and $1\\le j\\le\\dim W$. In the dual bases the matrices of $\\phi_L$ and $\\phi_R$ are $M^{\\mathsf T}$ and $M$, respectively.",
+    "reason": "The two matrices have the same rank and have transposed dimensions. Both maps are injective precisely when this rank equals both dimensions."
+  },
+  {
+    "section": "s20",
+    "target": "s20--b007",
+    "original": "The pairing proof multiplies characters taking values in the additive group $\\mathbb Q/\\mathbb Z$ and assumes they separate points.",
+    "correction": "For $\\mathbb Q/\\mathbb Z$-valued characters the character of a sum has value $\\chi_1(a_1)+\\chi_2(a_2)$. If $a\\ne b$, write $A$ as a sum of finite cyclic groups and choose a coordinate $\\mathbb Z/d\\mathbb Z$ where $a-b$ is nonzero. Project onto that coordinate and send $1$ to $1/d+\\mathbb Z$.",
+    "reason": "The resulting character distinguishes $a$ and $b$, proving injectivity of evaluation. The order count in the proof then gives bijectivity."
+  },
+  {
+    "section": "s20",
+    "target": "s20--b009",
+    "original": "The proof infers perfectness just from the abstract isomorphism $A\\simeq B^\\vee$.",
+    "correction": "For this particular pairing, the maps satisfy $\\phi_R=\\phi_L^\\vee\\circ\\mathrm{ev}_B$, where $\\mathrm{ev}_B:B\\to B^{\\vee\\vee}$ is evaluation. Thus if $\\phi_L$ is an isomorphism, so is $\\phi_R$. Interchanging $A$ and $B$ gives the converse.",
+    "reason": "Both sides of the identity send $b$ to the character $a\\mapsto\\phi(a,b)$. Evaluation is an isomorphism for a finite abelian group."
+  },
+  {
+    "section": "s20",
+    "original": "The example uses $b\\mapsto b/2$ as an endomorphism of $\\mathbb Q/\\mathbb Z$.",
+    "correction": "Take the projection from $\\mathbb Q/\\mathbb Z$ onto its $2$-primary component, followed by its inclusion. An integer inducing this endomorphism would have to kill elements of order $3^k$ for all $k$, so it would be zero. The projection fixes the nonzero element $1/2+\\mathbb Z$.",
+    "reason": "Halving depends on the choice of rational representative. The equal classes of $0$ and $1$ give different halves.",
+    "target": "s20--b010"
+  },
+  {
+    "section": "s21",
+    "target": "s21--b001",
+    "original": "The indexing poset is called a directed system.",
+    "correction": "A directed set is a nonempty poset in which every pair has a common upper bound. A system also specifies objects at the indices and compatible maps between them. In an inverse system the maps run from larger to smaller indices.",
+    "reason": "The ordered set specifies which transition maps are required. Different choices of groups and transition maps on the same directed set can have different inverse limits."
+  },
+  {
+    "section": "s21",
+    "target": "s21--b005",
+    "original": "Only composition of transition maps is required in the definition of a diagram.",
+    "correction": "Also require $\\phi_{ii}=\\mathrm{id}_{A_i}$ for every index $i$.",
+    "reason": "Composition alone only forces $\\phi_{ii}$ to be idempotent. The zero map on a nonzero group satisfies that weaker condition."
+  },
+  {
+    "section": "s21",
+    "target": "s21--b006",
+    "original": "The universal-property diagram does not state the compatibility conditions on the maps.",
+    "correction": "For every $i\\ge j$, require $\\phi_{ji}\\pi_i=\\pi_j$. Given any $B$ with maps $q_i:B\\to A_i$ satisfying $\\phi_{ji}q_i=q_j$, there is a unique $u:B\\to A$ with $\\pi_i u=q_i$ for all $i$.",
+    "reason": "The compatible tuples form a subgroup of the product. The compatibility conditions are what ensure that $(q_i(b))_i$ belongs to this subgroup."
+  },
+  {
+    "section": "s21",
+    "target": "s21--b013",
+    "original": "The finite completion proof infers subgroup inclusions from the existence of quotient maps.",
+    "correction": "The map $g\\mapsto(gN)_N$ has inverse given by projection to the $N=1$ coordinate.",
+    "reason": "For finite $G$, the trivial subgroup has finite index. Compatibility forces the $N$ coordinate of each tuple to be the coset of its $1$ coordinate modulo $N$."
+  },
+  {
+    "section": "s21",
+    "target": "s21--b016",
+    "original": "The proof orders the quotients $A/p^nA$ by subgroup inclusion.",
+    "correction": "The transition maps are surjections $A/p^{n+1}A\\to A/p^nA$. Write $A=A(p)\\oplus B$ with $B$ of order prime to $p$. If $p^kA(p)=0$, then $p^nA=B$ for $n\\ge k$, so the system stabilizes at $A(p)$.",
+    "reason": "Multiplication by $p$ is invertible on $B$. Each earlier coordinate of a compatible tuple is the reduction of its stable value."
+  },
+  {
+    "section": "s21",
+    "target": "s21--original",
+    "original": "The opening claims that completion makes the pairing perfect without specifying which dual is taken.",
+    "correction": "The inverse limit gives $\\widehat{\\mathbb Z}\\simeq\\operatorname{Hom}(\\mathbb Q/\\mathbb Z,\\mathbb Q/\\mathbb Z)$. In the reverse direction use continuous characters on the profinite group $\\widehat{\\mathbb Z}$ with discrete target $\\mathbb Q/\\mathbb Z$.",
+    "reason": "A character on $\\mathbb Q/\\mathbb Z$ is determined by compatible values at $1/n+\\mathbb Z$. A continuous character on $\\widehat{\\mathbb Z}$ has open kernel, hence factors through some $\\mathbb Z/n\\mathbb Z$ and comes from evaluation at an element of $(\\tfrac1n\\mathbb Z)/\\mathbb Z$."
+  },
+  {
+    "section": "s22",
+    "target": "s22--b006",
+    "original": "The associativity calculation cancels symbols as if all three concatenations were already reduced.",
+    "correction": "Read a word from left to right, canceling the last retained letter when the next letter is its inverse and otherwise appending the new letter. Inserting or deleting adjacent inverse letters anywhere preserves the final result. Hence each parenthesization of a triple product gives the same reduction of the full concatenation.",
+    "reason": "On any reduced prefix, processing a letter and then its inverse restores the prefix. This remains true if the first letter cancels the last letter of the prefix, since the original prefix was reduced."
+  },
+  {
+    "section": "s22",
+    "target": "s22--b007",
+    "original": "The free-field example concludes that there is no field homomorphism from $\\mathbb Q(x,y)$ to the target.",
+    "correction": "If $u(x)=u(y)$, there is no field homomorphism extending this particular $u$. Any such extension would send the nonzero element $x-y$ to zero.",
+    "reason": "A field homomorphism preserving the identity is injective. The target could even be $\\mathbb Q(x,y)$ itself, which has an identity homomorphism."
+  },
+  {
+    "section": "s22",
+    "target": "s22--b011",
+    "original": "If the relators are commutators, their normal closure equals the whole commutator subgroup.",
+    "correction": "Equality holds when the relators include all pairwise commutators of the generators. An arbitrary subset of commutators gives only $N(R)\\subseteq[F(X),F(X)]$.",
+    "reason": "If every generator commutes with every other generator in the quotient, the quotient is abelian. For a single relator $[x,y]$ on three generators $x,y,z$, setting $y=1$ still gives a surjection onto the nonabelian free group on $x,z$."
+  },
+  {
+    "section": "s22",
+    "target": "s22--b013",
+    "original": "The proof assumes that the target group $G$ is isomorphic to a quotient of $F(X)$.",
+    "correction": "Extend the given generator map to the unique homomorphism $u:F(X)\\to G$. Since $R\\subseteq\\ker u$ and $\\ker u$ is normal, $N(R)\\subseteq\\ker u$. Thus $u$ descends uniquely to $F(X)/N(R)$.",
+    "reason": "The map $u$ need not be surjective onto the target."
+  },
+  {
+    "section": "s22",
+    "target": "s22--b014",
+    "original": "The cyclic-group example calls $\\langle x\\mid x^n\\rangle$ a group representation.",
+    "correction": "This is a presentation of the cyclic group, by a generator and a defining relation. The construction for $S_3$ in the next example is also a presentation.",
+    "reason": "A linear representation would instead specify a group homomorphism into a general linear group."
+  },
+  {
+    "section": "s23",
+    "target": "s23--b004",
+    "original": "The associativity proof omits further reductions after a product of adjacent letters becomes the identity.",
+    "correction": "Reduce a word by replacing two adjacent letters from the same factor with their product, deleting the pair if that product is the identity. Every step shortens the word. Two disjoint reductions commute. If they overlap, the three letters belong to one factor, and associativity in that factor gives a common reduction, including when an intermediate product is the identity.",
+    "reason": "Induction on length now gives a unique final reduced word. Both parenthesizations of a product of three words reduce the same concatenation, proving associativity."
+  },
+  {
+    "section": "s23",
+    "target": "s23--b006",
+    "original": "The displayed pushout presentation uses an ordinary union of generators and a set of elements of $H$ as relators.",
+    "correction": "Use disjointly labeled generators $X_1\\sqcup X_2$, the relators from both factors, and one relator $w_1(h)w_2(h)^{-1}$ for each $h\\in H$. Here $w_i(h)$ is a word representing $f_i(h)$ in the $i$th factor.",
+    "reason": "These relations identify the two images of every $h$ in the free product. Changing a representative word preserves its value modulo the relations of its factor."
+  },
+  {
+    "section": "s23",
+    "target": "s23--b010",
+    "original": "The Schreier rank formula is stated with an unrestricted index $k$.",
+    "correction": "Assume the index $k$ is finite in the formula $\\operatorname{rank}(H)=1+k(n-1)$.",
+    "reason": "For example, the cyclic subgroup generated by one basis element of a free group of rank two has infinite index and rank one. The counting proof uses a finite covering graph."
   },
   {
     "section": "s24",
     "original": "\\ker f = Re_1 \\cap R e_2 = 1.",
     "correction": "ker f=Re_1∩Re_2={0}.",
-    "reason": "Injectivity requires the kernel to be the zero ideal. Orthogonality of the idempotents makes the intersection zero."
+    "reason": "Injectivity requires the kernel to be the zero ideal. Orthogonality of the idempotents makes the intersection zero.",
+    "target": "s24--original"
+  },
+  {
+    "section": "s24",
+    "target": "s24--b006",
+    "original": "Ra := \\{ra:a\\in R\\}",
+    "correction": "For fixed $a\\in R$, the principal left ideal is $Ra=\\{ra:r\\in R\\}$.",
+    "reason": "The multiplier $r$ varies over the ring."
+  },
+  {
+    "section": "s24",
+    "target": "s24--b009",
+    "original": "\\bigoplus_{i=1}^k V_{\\lambda_k}",
+    "correction": "Use $V_{\\lambda_i}$ in the direct sum and $M_{\\dim V_{\\lambda_i}}(\\mathbb C)$ in the $i$th factor of the centralizer.",
+    "reason": "A matrix commuting with $A$ preserves each eigenspace, and any choice of endomorphisms on these eigenspaces commutes with $A$. The eigenspaces can have different dimensions."
+  },
+  {
+    "section": "s24",
+    "target": "s24--original",
+    "original": "no element can map to $(r+I_t,r+I_s)$",
+    "correction": "If $r\\notin I_t+I_s$, the pair $(r+I_t,0+I_s)$ has no preimage. For the converse, fix $i$. For each $j\\ne i$ choose $u_j\\in I_j$ with $u_j\\equiv1\\pmod{I_i}$. Their product $e_i$ has residue $1$ at $i$ and $0$ at all other indices. Thus $\\sum_i r_i e_i$ lifts any tuple of residues.",
+    "reason": "The diagonal pair in the notes always has preimage $r+I$. The product construction also proves surjectivity for any finite number of pairwise comaximal two-sided ideals."
+  },
+  {
+    "section": "s25",
+    "target": "s25--original",
+    "original": "free commutative monoid $\\Z_{\\ge 0}^X$ on a set $X$",
+    "correction": "For arbitrary $X$, use $\\mathbb N^{(X)}$, the finitely supported functions from $X$ to the nonnegative integers. Maps from $X$ into a commutative $R$-algebra extend uniquely to $R[X]$. In a noncommutative target, the chosen elements must commute pairwise.",
+    "reason": "A monomial is a finite product, and the variables of the polynomial ring commute."
+  },
+  {
+    "section": "s26",
+    "target": "s26--b002",
+    "original": "A commutative ring with no zero-divisors is called an \\emph{integral domain}.",
+    "correction": "An integral domain is a commutative unital ring with $1\\ne0$ and no nonzero zero divisors.",
+    "reason": "Without the nonzero-ring condition the zero ring would qualify, yet it has no fraction field."
+  },
+  {
+    "section": "s26",
+    "target": "s26--b006",
+    "original": "which has the universal property",
+    "correction": "The structure map $j:A\\to A_S$ must itself send every element of $S$ to a unit, in addition to the unique factorization property for maps out of $A$.",
+    "reason": "The identity map on $A$ would otherwise satisfy the stated factorization property for every $S$."
+  },
+  {
+    "section": "s26",
+    "target": "s26--b008",
+    "original": "$(p,m)$ is nonzero in $A\\times S$",
+    "correction": "Any denominator whose residue in $\\mathbb F_p$ is invertible is already a unit in $\\mathbb Z/p^2\\mathbb Z$. Localizing at such elements leaves the original ring unchanged.",
+    "reason": "Inverting a multiple of $p$ instead inverts a nilpotent and gives the zero ring. Neither possibility gives the quotient $\\mathbb F_p$."
+  },
+  {
+    "section": "s26",
+    "target": "s26--b009",
+    "original": "(a_0+a_1(t-1)+(t(t-1)^2),b_0+(t(t-1)^2))",
+    "correction": "Put $\\epsilon=t-1$ in the localization at $(t-1)$. Since $t$ is a unit, $\\epsilon^2=0$. The fraction represents $a_0/b_0+(a_1b_0-a_0b_1)\\epsilon/b_0^2$, where $b_0\\ne0$.",
+    "reason": "The inverse of $b_0+b_1\\epsilon$ is $b_0^{-1}-b_1b_0^{-2}\\epsilon$. The linear term of the denominator affects the answer. In pair notation $\\epsilon$ is $(t-1,1)$."
+  },
+  {
+    "section": "s27",
+    "target": "s27--b005",
+    "original": "$\\pi(x)=y+A/I$ for some $y\\in J$",
+    "correction": "For $x\\in\\pi^{-1}(J)$, the residue $\\pi(x)=x+I$ lies in $J$, so $\\pi(gx)=\\pi(g)\\pi(x)\\in J$. The inverse correspondence sends $I\\subseteq K$ to $K/I$.",
+    "reason": "Cosets in $A/I$ are taken modulo $I$. An element of $J$ is already a coset."
+  },
+  {
+    "section": "s27",
+    "target": "s27--b010",
+    "original": "Hence $A_P/M$ is a field, and $M$ is a maximal ideal",
+    "correction": "The map $A_P\\to\\operatorname{Frac}(A/P)$, $a/s\\mapsto\\bar a/\\bar s$, is surjective with kernel $M=PA_P$. Every fraction outside $M$ has $a\\notin P$ and inverse $s/a$. Thus every proper ideal is contained in $M$.",
+    "reason": "A field quotient proves maximality. The inverse for each element outside $M$ proves uniqueness."
+  },
+  {
+    "section": "s27",
+    "target": "s27--b011",
+    "original": "Its ideals are of the form $p^k\\Z_{(p)}$ for $k\\ge 0$.",
+    "correction": "The ideals of $\\mathbb Z_{(p)}$ are $(0)$ and $p^k\\mathbb Z_{(p)}$ for $k\\ge0$. Their contractions are $(0)$ and $(p^k)$ in $\\mathbb Z$.",
+    "reason": "For $q\\ne p$ prime, $(pq)$ and $(p)$ extend to the same ideal, whose contraction is $(p)$. The appropriate correspondence is with ideals saturated under multiplication by integers prime to $p$."
   },
   {
     "section": "s28",
     "original": "f^*\\circ \\sigma(Q) = f^*(QA_S)=A_S.",
     "correction": "f^*∘σ(Q)=f^{-1}(QA_S)=Q.",
-    "reason": "The contracted ideal is an ideal of A. To show that the two correspondences are inverse to one another, the result must be Q."
+    "reason": "The contracted ideal is an ideal of A. To show that the two correspondences are inverse to one another, the result must be Q.",
+    "target": "s28--b006"
   },
   {
     "section": "s28",
     "original": "Among them, there is only one prime ideal $p\\Z_{(p)}$.",
     "correction": "The prime ideals of Z_(p) are (0) and pZ_(p). The ideal pZ_(p) is the unique maximal ideal.",
-    "reason": "Since Z_(p) is an integral domain, the zero ideal is also prime. Prime ideals in this localization correspond to the prime ideals of Z contained in (p)."
+    "reason": "Since Z_(p) is an integral domain, the zero ideal is also prime. Prime ideals in this localization correspond to the prime ideals of Z contained in (p).",
+    "target": "s28--b007"
   },
   {
     "section": "s28",
     "original": "the prime ideals in $\\Z[N^{-1}]$ are of the form $p\\Z[N^{-1}]$ where $p$ is a prime number not dividing $N$.",
     "correction": "For N>0, the prime ideals are (0) and pZ[N^{-1}] for primes p that do not divide N.",
-    "reason": "Since Z[N^{-1}] is an integral domain, the zero ideal must be included in the list of prime ideals."
+    "reason": "Since Z[N^{-1}] is an integral domain, the zero ideal must be included in the list of prime ideals.",
+    "target": "s28--b008"
+  },
+  {
+    "section": "s28",
+    "target": "s28--b006",
+    "original": "$s,t\\notin Q$ and $ab=0$",
+    "correction": "For $Q$ prime and disjoint from $S$, $A_S/QA_S$ is the localization of the domain $A/Q$ at the nonzero images of $S$. It is a nonzero domain, so $QA_S$ is prime and its contraction is $Q$.",
+    "reason": "If $ab/(st)\\in QA_S$, then $uab\\in Q$ for some $u\\in S$, which gives $a\\in Q$ or $b\\in Q$. It does not imply $ab=0$ in $A$."
   },
   {
     "section": "s29",
     "original": "If $a$ is irreducible, we can find $f,g\\notin A^\\times$ such that $a=fg$",
-    "correction": "If a is reducible, we can find nonunits f,g such that a=fg.",
-    "reason": "Factorization into two nonunits is a condition for reducibility, rather than irreducibility."
+    "correction": "For a nonzero nonunit $a$ without an irreducible factorization, $a=fg$ for two nonunits, at least one of which also lacks a factorization. Choose that factor, say $f$. Then $(a)\\subsetneq(f)$. Repeating would give an infinite strictly ascending chain.",
+    "reason": "Cancellation gives the strict inclusion since $g$ is a nonunit. This argument also avoids the erroneous initial ideal $1\\subset(a)$ and accounts for all factors.",
+    "target": "s29--b006"
+  },
+  {
+    "section": "s29",
+    "target": "s29--b003",
+    "original": "$f_n\\notin I-(f_1,\\dots,f_{n-1})$",
+    "correction": "Choose $f_n\\in I\\setminus(f_1,\\ldots,f_{n-1})$.",
+    "reason": "A generator outside the preceding ideal makes the new inclusion strict."
+  },
+  {
+    "section": "s29",
+    "target": "s29--b004",
+    "original": "Otherwise, $r$ is called \\emph{irreducible}.",
+    "correction": "An irreducible element is a nonzero nonunit $r$ such that whenever $r=ab$, at least one of $a,b$ is a unit. Restrict the reducible/irreducible distinction to nonzero nonunits.",
+    "reason": "A unit has no factorization into two nonunits and would otherwise be counted as irreducible."
+  },
+  {
+    "section": "s29",
+    "target": "s29--b005",
+    "original": "every nonzero element $a\\in A$ can be written as a product of irreducible elements",
+    "correction": "Every nonzero nonunit of a Noetherian domain is a product of irreducibles. For arbitrary nonzero $a$, allow a unit factor and an empty product.",
+    "reason": "A product of one or more irreducibles is a nonunit."
+  },
+  {
+    "section": "s29",
+    "target": "s29--b007",
+    "original": "for a unique $u\\in A^\\times$ and a unique set of exponents",
+    "correction": "Factor each nonzero $a$, choosing one irreducible representative for every associate class first. The exponents and the unit are then unique.",
+    "reason": "Changing an irreducible representative changes the compensating unit."
+  },
+  {
+    "section": "s29",
+    "target": "s29--b009",
+    "original": "An element $p\\in A$ is called \\emph{prime} if",
+    "correction": "A prime element in a domain is a nonzero nonunit $p$ such that $p\\mid ab$ implies $p\\mid a$ or $p\\mid b$.",
+    "reason": "In a domain both zero and each unit satisfy the displayed implication on its own."
+  },
+  {
+    "section": "s29",
+    "target": "s29--b011",
+    "original": "for all $f,g\\in\\mathrm{Irr}(A)$ we know $f\\nmid g$",
+    "correction": "An irreducible $f$ cannot divide a nonassociate irreducible $g$. After choosing one representative per associate class, cancel the common powers of $f$ from both factorizations.",
+    "reason": "Divisibility $f\\mid g$ for irreducibles implies their quotient is a unit. In particular, $f$ divides itself."
   },
   {
     "section": "s30",
     "original": "A \\emph{principal ideal domain (PID)} is a commutative ring in which every ideal is principal",
     "correction": "A PID is an integral domain in which every ideal is principal.",
-    "reason": "Without the integral domain assumption, this defines a principal ideal ring. The domain assumption is needed for the subsequent implication PID⇒UFD."
+    "reason": "Without the integral domain assumption, this defines a principal ideal ring. The domain assumption is needed for the subsequent implication PID⇒UFD.",
+    "target": "s30--b001"
   },
   {
     "section": "s30",
     "original": "An integral domain with a Dedekind-Hasse function is not always a UFD; one example is $\\Z+\\Z\\frac{1+\\sqrt{-19}}{2}$.",
-    "correction": "An integral domain satisfying the Dedekind–Hasse condition is a PID and hence a UFD. Thus the statement that it need not be a UFD is incompatible with this condition.",
-    "reason": "Choose a nonzero element b of a nonzero ideal with minimal function value. If there were an element a of the ideal not divisible by b, the Dedekind–Hasse condition would produce a nonzero element of the ideal with a smaller value, a contradiction. Therefore every ideal is principal."
+    "correction": "A domain with a Dedekind–Hasse function is a PID: a nonzero element of least function value in an ideal must divide every other element of the ideal. In particular it is a UFD. The example $\\mathbb Z[(1+\\sqrt{-19})/2]$ is a PID that has no Euclidean function.",
+    "reason": "Write $\\omega=(1+\\sqrt{-19})/2$. The index of $(a+b\\omega)$ for a nonzero generator is its norm $a^2+ab+5b^2$. This leaves only the units $\\pm1$ and gives index at least four for every nonzero nonunit. If a Euclidean function existed, division by a nonunit of least function value would leave only the remainders $0,1,-1$, forcing index at most three.",
+    "target": "s30--b017"
+  },
+  {
+    "section": "s30",
+    "target": "s30--b004",
+    "original": "every ideal of $I$ is finitely generated",
+    "correction": "A commutative ring $A$ is Noetherian if and only if every ideal of $A$ is finitely generated.",
+    "reason": "The ring in the equivalence is $A$."
+  },
+  {
+    "section": "s30",
+    "target": "s30--b006",
+    "original": "If $ab|p$, then $ab\\in (p)$",
+    "correction": "If $(p)\\subseteq(q)$, then $p=qa$. Irreducibility makes either $a$ a unit, so $(q)=(p)$, or $q$ a unit, so $(q)=A$. Thus $(p)$ is maximal and prime. Consequently $p\\mid ab$ implies $p\\mid a$ or $p\\mid b$.",
+    "reason": "Membership $ab\\in(p)$ means that $p$ divides $ab$."
+  },
+  {
+    "section": "s30",
+    "target": "s30--b016",
+    "original": "$\\phi(ra+sb)<\\phi(b)$",
+    "correction": "When $b\\nmid a$, require $0\\ne ra+sb$ as well as $\\phi(ra+sb)<\\phi(b)$.",
+    "reason": "The Dedekind–Hasse function is defined on nonzero elements. Allowing zero with value $-\\infty$ would make the condition vacuous by taking $r=s=0$."
+  },
+  {
+    "section": "s31",
+    "target": "s31--b002",
+    "original": "for each $1\\le i\\le N$",
+    "correction": "Use $0\\le i\\le N$. Let $J_i$ consist of the coefficients of $x^i$ in elements of $I$ of degree at most $i$, including zero. Choose finitely many polynomials realizing generators of each $J_i$. For a polynomial of degree $d$, use $J_{\\min(d,N)}$ and multiply the chosen polynomials by $x^{d-\\min(d,N)}$ to cancel its leading term.",
+    "reason": "The degree-zero stage accounts for constants. Subtracting these multiples lowers the degree and gives induction on $d$."
+  },
+  {
+    "section": "s32",
+    "target": "s32--b001",
+    "original": "its \\emph{content} is defined to be the gcd of its coefficients",
+    "correction": "Here $A$ is a UFD. The content is determined up to a unit of $A$, so the product formula is an equality of associate classes.",
+    "reason": "A greatest common divisor need not exist in an arbitrary coefficient ring."
+  },
+  {
+    "section": "s32",
+    "target": "s32--b003",
+    "original": "the degree $(s+t)$ term of $f_1f_2$ has exponent of $p$ exactly $e_1+e_2$",
+    "correction": "Divide each polynomial by the largest power of $p$ dividing all its coefficients. The reductions are nonzero in $(A/(p))[x]$. Their product is nonzero there, so some coefficient has exactly the required valuation before reduction.",
+    "reason": "At arbitrarily chosen indices $s,t$, contributions to the coefficient of $x^{s+t}$ can cancel."
+  },
+  {
+    "section": "s32",
+    "target": "s32--b005",
+    "original": "As the kernel of a mapping is trivial, $\\alpha$ is injective.",
+    "correction": "Every nonzero $K[x]$ polynomial has a primitive representative in $A[x]$, obtained by clearing denominators and dividing by the content. Two primitive representatives differing by $a/b\\in K^\\times$ satisfy $bf=ag$. Taking contents shows that $a$ and $b$ are associates, so $a/b\\in A^\\times$. Multiplying the primitive representative by a representative of a prescribed content class gives the inverse map.",
+    "reason": "A monoid homomorphism with trivial preimage of the identity need not be injective."
   },
   {
     "section": "s33",
     "original": "If $p\\|a_0$, $p|a_1,\\dots,a_{n-1}$ and $p\\nmid a_n$, then $f(x)$ is irreducible.",
     "correction": "Under the Eisenstein hypotheses, f is irreducible in Frac(A)[x]. To conclude irreducibility in A[x], one must also assume that f is primitive.",
-    "reason": "For example, A=Z, p=2, and f=3x+6 satisfy the hypotheses, but f factors as 3(x+2) in Z[x]. Here p∥a0 is interpreted to mean that p divides a0 exactly once."
+    "reason": "For example, A=Z, p=2, and f=3x+6 satisfy the hypotheses, but f factors as 3(x+2) in Z[x]. Here p∥a0 is interpreted to mean that p divides a0 exactly once.",
+    "target": "s33--b001"
   },
   {
     "section": "s33",
     "original": "As $\\Phi_{p}$ is irreducible, $\\Phi_{p^k}$ is irreducible for all $k\\in\\N$.",
-    "correction": "The irreducibility of Φ_p(x^{p^{k-1}}) requires a separate argument. Applying Eisenstein's criterion to Φ_{p^k}(x+1) proves the conclusion.",
-    "reason": "Substituting a power of x into an irreducible polynomial does not always preserve irreducibility. The conclusion about these cyclotomic polynomials is nevertheless correct."
+    "correction": "For $m\\ge1$, divide $x^{p^m}-1$ by $x^{p^{m-1}}-1=\\prod_{j=0}^{m-1}\\Phi_{p^j}(x)$, including $\\Phi_1(x)=x-1$. The quotient is $\\Phi_p(x^{p^{m-1}})$. After translating $x$ by $1$, its reduction modulo $p$ is $x^{p^{m-1}(p-1)}$ and its constant term is $p$. Eisenstein now gives irreducibility.",
+    "reason": "The displayed denominator omits $\\Phi_1$. Substituting a power for the variable in an irreducible polynomial does not in general preserve irreducibility.",
+    "target": "s33--b004"
   },
   {
     "section": "s33",
     "original": "f(x,y)=x^2+y^2-1\\in F[x,y] ... implies that $f$ is irreducible.",
     "correction": "This example requires the assumption char(F)≠2.",
-    "reason": "In characteristic 2, x²+y²−1=(x+y+1)² is reducible. For x−1 to divide the constant term x²−1 exactly once, the characteristic must differ from 2."
+    "reason": "In characteristic 2, x²+y²−1=(x+y+1)² is reducible. For x−1 to divide the constant term x²−1 exactly once, the characteristic must differ from 2.",
+    "target": "s33--b005"
+  },
+  {
+    "section": "s33",
+    "target": "s33--b006",
+    "original": "convex hull of $(i,v_p(a_i))$",
+    "correction": "Use the lower convex boundary of the coefficient points for the product rule. Equivalently, take the convex hull of the upward vertical rays starting at those points. The latter regions add by Minkowski sum when polynomials are multiplied.",
+    "reason": "At $p=2$, $(1+x)^2=1+2x+x^2$ has a triangular full hull although each factor has a horizontal segment."
+  },
+  {
+    "section": "s33",
+    "target": "s33--b008",
+    "original": "has edge connecting $(0,2)$ and $(2k+1,0)$",
+    "correction": "Require this segment to be the entire lower boundary. Its slope is $-2/(2k+1)$ in lowest terms. By the product rule every nonconstant factor has that slope, and the integral endpoint heights force its degree to be a multiple of $2k+1$. Hence the polynomial is irreducible over the fraction field. Primitivity gives irreducibility over $A$.",
+    "reason": "An upper edge gives no such criterion. At $p=2$, $(x+1)(x^2+2x+4)=x^3+3x^2+6x+4$ has the stated upper edge from $(0,2)$ to $(3,0)$ and is reducible."
   },
   {
     "section": "s34",
     "original": "Let $a,b\\in \\R$. The minimal polynomial of $a+b\\sqrt{-1}\\in \\C$ over $\\R$ is $(x-a)^2+b^2$.",
     "correction": "If b≠0, the minimal polynomial is (x−a)²+b²; if b=0, it is x−a.",
-    "reason": "The minimal polynomial of a real element a is linear, so the case b=0 must be treated separately."
+    "reason": "The minimal polynomial of a real element a is linear, so the case b=0 must be treated separately.",
+    "target": "s34--b009"
   },
   {
     "section": "s34",
     "original": "For an indeterminate $x$, $\\Q(x)$ is an infinite extension of $\\Q$. The basis $\\{1,x,x^2,x^3,\\dots\\}$ is infinite.",
     "correction": "The set {1,x,x²,…} is an infinite linearly independent subset of Q(x). It is a basis of Q[x], but not of all of Q(x).",
-    "reason": "A finite linear combination of these elements cannot represent a rational function such as 1/x. Linear independence alone is enough to establish that the extension has infinite degree."
+    "reason": "A finite linear combination of these elements cannot represent a rational function such as 1/x. Linear independence alone is enough to establish that the extension has infinite degree.",
+    "target": "s34--b012"
   },
   {
     "section": "s34",
     "original": "Hence $a=b=\\frac{1}{2}$ and $c=-\\frac{1}{2}$.",
     "correction": "Over F=F₂, the coefficients are a=0, b=1, c=0, and 1/(α²+1)=α. Using α³=α+1 gives (1+α²)(a+bα+cα²)=(a+b)+cα+aα².",
-    "reason": "The element 1/2 is undefined in a field of characteristic 2. Correcting the product expansion using α³+α+1=0 gives the stated coefficients."
+    "reason": "The element 1/2 is undefined in a field of characteristic 2. Correcting the product expansion using α³+α+1=0 gives the stated coefficients.",
+    "target": "s34--b026"
   },
   {
     "section": "s34",
     "original": "Let $E=\\C(t)$ and $F=\\C(t^2+1)$. As the minimal polynomial of $t$ over $F$ is $x^2+1$, $[E:F]=2$.",
     "correction": "Writing u=t²+1∈F, the minimal polynomial of t over F is x²+1−u=x²−t², and [E:F]=2.",
-    "reason": "Substituting t into x²+1 gives t²+1≠0. The minimal polynomial must use the element u of F as a coefficient. The automorphism t↦−t fixes F, so t∉F and this quadratic is the minimal polynomial."
+    "reason": "Substituting t into x²+1 gives t²+1≠0. The minimal polynomial must use the element u of F as a coefficient. The automorphism t↦−t fixes F, so t∉F and this quadratic is the minimal polynomial.",
+    "target": "s34--b027"
+  },
+  {
+    "section": "s34",
+    "target": "s34--b007",
+    "original": "if and only if it is irreducible and $m(\\alpha)=0$",
+    "correction": "The minimal polynomial is the unique monic irreducible polynomial over $F$ vanishing at $\\alpha$.",
+    "reason": "Any nonzero scalar multiple is also irreducible and vanishes there."
+  },
+  {
+    "section": "s34",
+    "target": "s34--b001",
+    "original": "another field containing as a subfield",
+    "correction": "A field $E$ is an extension of $F$ if $E$ contains $F$ as a subfield, or comes equipped with a specified embedding $F\\hookrightarrow E$.",
+    "reason": "The embedding determines which elements of $E$ are the scalars from $F$."
   }
 ]

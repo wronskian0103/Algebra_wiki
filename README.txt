@@ -1,4 +1,5 @@
 ALGEBRA — AN ENGLISH WIKI FOR ALGEBRA I AND II
+Version 1.1.1 · 2026-12-01
 
 OPEN THE WIKI
   Open index.html in this folder, or dist/index.html directly.
@@ -17,8 +18,8 @@ COVERAGE
     Algebraic Equations                    8 lecture sections
     Further Topics                        4 supplement sections
 
-  Includes the complete main.tex bodies from both courses, both Algebra II
-  supplementary notes. Original English prose, formulas, statement numbering,
+  Includes the lecture sections from both courses and the two Algebra II
+  supplementary manuscripts. Original English prose, formulas, statement numbering,
   and 125 diagrams are retained.
   Each topic has an English study guide, key points, keywords, and related
   links. Search, concept and statement indexes, course filters, bookmarks,
@@ -26,9 +27,14 @@ COVERAGE
   Underlined terms in the notes and guides link directly to definitions.
   The concept index and Definitions used here list provide the same links.
 
-  Version 1.1.0 adds three editorial pages and Further explanations in existing
-  topics, with separate numbering, definition links, and TeX downloads.
+  Three editorial pages and Further explanations in existing topics have
+  their own statement numbers, definition links, and TeX downloads.
   See history.md in the repository for release notes.
+
+  Open Course materials from Sources & corrections for separate downloads of
+  exercises and worked solutions, exam notes, slide errata, and the standalone
+  Algebra I wiki. The materials index is at dist/materials/index.html in the
+  repository and materials/index.html in the portable archive.
 
 SOURCES AND EDITING
   Algebra I: 2025 Spring; Algebra II: 2025 Fall; SNU graduate courses.
@@ -36,15 +42,15 @@ SOURCES AND EDITING
   Supplementary notes: Juhyeok Choi.
   Copyright in the supplied source materials remains with their authors.
 
-  Original course folders are untouched. source/ contains byte-for-byte
-  snapshots; dist/source/ provides downloadable copies from inside the wiki.
+  source/ holds snapshots of the lecture manuscripts. The same files are
+  available for download in dist/source/.
   Source labels distinguish overlapping numbering and supplementary versions.
   Supplementary notes are kept separately so their extra material is retained.
   The reference bibliography is included as source/algebra2/references.bib.
 
-  Study guides and correction notes are editorial additions, not official
-  errata. The original mathematical statements are preserved. The one-sentence
-  Resultants section is labeled as a source stub. Empty proof blocks in the
+  Editorial corrections appear alongside the affected passages and in the
+  Sources & corrections index. The Resultants study guide supplements the
+  one-sentence source section with a determinant formula and an example. Empty proof blocks in the
   lecture notes are identified explicitly.
   Diagrams are reconstructed as HTML/SVG with expandable original TikZ source;
   spacing may differ from a TeX rendering.
@@ -90,7 +96,6 @@ VALIDATION
   coverage, source hashes, and local assets are checked by validate.py.
   validate_math.cjs checks formulas with MathJax. _work/qa-app.cjs exercises
   routes and interactions using a DOM emulator; it is not a browser renderer.
-  Browser visual QA was unavailable in this execution environment.
 
 LICENSE
   MathJax 3.2.2 is bundled under its Apache 2.0 license:

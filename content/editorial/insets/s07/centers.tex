@@ -1,9 +1,8 @@
-The \wikilink{s07--b001}{conjugation example} is the class equation.
-The following definitions make its stabilizers explicit.
-
 \begin{definition}\label{center-centralizer}
 The \emph{center} of a group is
 $Z(G)=\{z:zg=gz\text{ for all }g\in G\}$.
+A group is \emph{abelian} if every pair of its elements commutes,
+equivalently if $Z(G)=G$.
 The \emph{centralizer} of $x\in G$ is
 $C_G(x)=\{g:gx=xg\}$.
 The \emph{conjugacy class} of $x$ is $\{gxg^{-1}:g\in G\}$.
@@ -17,7 +16,7 @@ Products and inverses of elements commuting with a fixed $x$ still
 commute with $x$, giving the subgroup assertion. The center is the
 intersection of these subgroups, and conjugation fixes every central
 element. In the conjugation action the stabilizer of $x$ is exactly
-$C_G(x)$; apply \wikilink{s06--b008}{orbit-stabilizer}.
+$C_G(x)$. The size formula follows from \wikilink{s06--b008}{orbit-stabilizer}.
 \end{proof}
 \begin{theorem}\label{class-equation}
 For a finite group $G$, choose one representative from each noncentral
@@ -25,7 +24,7 @@ conjugacy class, forming a set $T$. Then
 $|G|=|Z(G)|+\sum_{x\in T}[G:C_G(x)]$.
 \end{theorem}
 \begin{proof}\label{class-equation-proof}
-Conjugacy classes partition $G$. The one-element classes are precisely
+In the \wikilink{s07--b001}{conjugation action}, the orbits partition $G$. The one-element classes are precisely
 the central elements, and each remaining class has the size just
 computed. Sum the sizes of the disjoint classes.
 \end{proof}

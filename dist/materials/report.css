@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fafaf7;
+  --ink: #202c27;
+  --muted: #526157;
+  --line: #cbd4cd;
+  --green: #245a43;
+  --pale: #edf3ed;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #19221e; --ink: #e6ebe5; --muted: #b0bdb4; --line: #46554c; --green: #a0d4b3; --pale: #23332a; }
+}
+* { box-sizing: border-box; }
+body { max-width: 76rem; margin: 0 auto; padding: 1.3rem clamp(1rem, 5vw, 4.5rem) 5rem; line-height: 1.7; }
+nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .4rem 0 1rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
+a { color: var(--green); text-underline-offset: .17em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--green); outline-offset: .2rem; }
+main > p, main > ol, main > ul { max-width: 88ch; }
+h1, h2, h3, h4 { line-height: 1.35; text-wrap: pretty; }
+h1 { margin: 2rem 0 1rem; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+h2 { margin: 2.7rem 0 .8rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); font-size: 1.6rem; }
+h3 { margin: 1.8rem 0 .55rem; font-size: 1.22rem; }
+:lang(ko) :is(h1,h2,h3) { word-break: keep-all; }
+ul, ol { padding-inline-start: 1.6rem; }
+li + li { margin-top: .15em; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.6rem; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.55; }
+th, td { text-align: start; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+th { background: var(--pale); }
+th:first-child { min-width: 5rem; }
+td p { margin: .2em 0; }
+code { font: .93em ui-monospace, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; background: var(--pale); padding: 1rem; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 44rem) { table { min-width: 38rem; } th, td { padding: .48rem .5rem; } }
+@media print { nav { display: none; } body { max-width: none; padding: 0; } .table-wrap { overflow: visible; } table { min-width: 0; } tr { break-inside: avoid; } }

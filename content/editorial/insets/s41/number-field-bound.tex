@@ -1,18 +1,23 @@
-The \wikilink{s41--b009}{bound for a simple extension} and
-\wikilink{s41--b011}{primitive element theorem} give a useful immediate
-bound for number fields.
+For a number field $K$, choose a primitive element
+$\alpha$ by the \wikilink{s41--b011}{primitive element theorem}.
+Its minimal polynomial records every subfield of $K$.
 
 \begin{corollary}\label{number-field-bound}
-If $[K:\mathbb Q]=n<\infty$, then $K$ has at most $2^n$ subfields.
+If $[K:\mathbb Q]=n<\infty$, then $K$ has at most $2^{n-1}$ subfields.
 \end{corollary}
 \begin{proof}\label{number-field-bound-proof}
-Characteristic zero makes the extension separable, hence simple by
-the primitive element theorem. The existing simple-extension bound
-applies. Every subfield contains the prime field $\mathbb Q$, so its
-subfields are exactly its intermediate fields over $\mathbb Q$.
+Every subfield $E$ contains $\mathbb Q$. Let $g_E$ be the monic minimal
+polynomial of $\alpha$ over $E$, and let $E_0$ be the field generated over
+$\mathbb Q$ by its coefficients. The polynomial stays irreducible over
+$E_0\subseteq E$, and $E_0(\alpha)=K=E(\alpha)$. Thus
+$[K:E_0]=\deg g_E=[K:E]$, which gives $E_0=E$.
+Distinct subfields therefore give distinct monic factors of the
+minimal polynomial over $\mathbb Q$. Its $n$ roots are distinct, so
+each factor is specified by a subset of those roots. Every $g_E$ has
+$\alpha$ as a root, leaving only $n-1$ roots to choose from.
 \end{proof}
 \begin{remark}\label{number-field-bound-method}
-The bound uses minimal polynomials over intermediate fields, not an
-estimate for the degree of a normal closure. It is an upper bound,
-not a claim that all subsets of the roots produce intermediate fields.
+For a quadratic number field the bound gives two subfields, namely
+$\mathbb Q$ and $K$. For a cubic field it gives four, while the tower
+law shows directly that the only subfields are $\mathbb Q$ and $K$.
 \end{remark}

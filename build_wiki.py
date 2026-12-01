@@ -15,6 +15,7 @@ import shutil
 import subprocess
 from definition_links import add_definition_links
 from editorial import load_editorial
+from reading_notes import annotate_source, excerpt
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -231,7 +232,7 @@ def main():
                 content = '<p>' + content[heading.end():]
             if subtitle:
                 block['title'] = plain(subtitle).strip('()')
-            block['excerpt'] = plain(content)[:240]
+            block['excerpt'] = excerpt(plain(content), refs)
             title = TYPES[kind]
             title += (' ' + block['number']) if block['number'] else ''
             if kind == 'proof':
@@ -281,6 +282,7 @@ def main():
                 if other not in section['related']:
                     section['related'].append(other)
         section['issues'] = [issue for issue in issues if issue.get('section') == section['id']]
+        annotate_source(section, section['issues'])
         print(section['id'], len(converted), len(section['blocks']), flush=True)
 
     source_stats = dict(stats)

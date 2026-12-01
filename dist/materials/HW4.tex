@@ -1,0 +1,72 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{kotex}
+\usepackage{enumitem}
+
+\usepackage{mathrsfs}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\Expec}[2]{\underset{#2}{\mathbb{E}}\left[ #1 \right]}
+\newcommand{\ExpecTwo}[3]{\underset{#3}{\underset{#2}{\mathbb{E}}}\left[ #1 \right]}
+\newcommand{\ExpecThree}[4]{\underset{#4}{\underset{#3}{\underset{#2}{\mathbb{E}}}}\left[ #1 \right]}
+\newcommand{\Prob}[2]{\underset{#2}{\mathbb{P}}\left[ #1 \right]}
+\newcommand{\Var}[2]{\underset{#2}{\mathrm{Var}}\left[ #1 \right]}
+
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{float}
+
+\begin{document}
+
+\title{대수학 2 HW 4}
+\author{최주혁, 자연과학대학 수리과학부}
+
+\maketitle
+
+\begin{problem}{1}
+    Let $\mathcal{A}$ be an abelian category and $a,b\in\mathrm{Ob}(\mathcal{A})$. Show that $a\times b\simeq a\coprod b$. That is, the product is isomorphic to the coproduct.
+\end{problem}
+\begin{proof}[Solution]
+    Let $P=a\times b$ with projections $p_a,p_b$. The product determines maps $i_a=(1_a,0)$ and $i_b=(0,1_b)$. In an abelian category morphisms can be added. The endomorphism $i_ap_a+i_bp_b$ has the same projections as $1_P$, hence equals $1_P$. Given $u:a\to Y$ and $v:b\to Y$, the map $up_a+vp_b$ restricts to $u$ and $v$ along $i_a,i_b$. The identity just proved gives uniqueness. Thus $P$ is also a coproduct.
+\end{proof}
+
+
+
+\begin{problem}{2}
+    Consider a ring $A$. For $A$-modules $M$ and $N$, recall that $\mathrm{Hom}_A(M,N)$ is an abelian group. Reconstruct the additive structure on $\mathrm{Hom}_A(M,N)$ from the category of $A$-modules. Hint: if $f,g\in\mathrm{Hom}_A(M,N)$, then $f+g$ is the composition
+    \begin{align*}
+        M\rightarrow N\times N\simeq N\oplus N\rightarrow N
+    \end{align*}
+    for suitable maps $M\rightarrow N\times N$ and $N\oplus N\rightarrow N$.
+\end{problem}
+\begin{proof}[Solution]
+    Pair $f,g$ to obtain $M\to N\times N$ and use the canonical identification with $N\oplus N$. Follow this by the codiagonal, whose two restrictions to $N$ are identities. The composite sends $m$ to $f(m)+g(m)$. All three maps are determined by products, coproducts and zero maps.
+\end{proof}
+
+
+\end{document}

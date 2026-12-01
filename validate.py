@@ -73,7 +73,17 @@ def main():
             expected_extra = Counter(re.findall(r'\\begin\{(definition|theorem|lemma|proposition|corollary|example|remark|proof)\}', mask_comments(manuscript.read_text(encoding='utf-8'))))
             if expected_extra != Counter(b['kind'] for b in entry['blocks']):
                 errors.append('Editorial coverage: ' + entry['id'])
+        notes = section.get('issues', [])
+        expected_targets = {i['target'] for i in notes}
+        if len(expected_targets) != section['html'].count('<aside class="source-correction"'):
+            errors.append('Missing inline correction: ' + section['id'])
         for block in [*blocks, *extra]:
+            preview = block['excerpt']
+            if (preview.count(r'\(') != preview.count(r'\)') or preview.count(r'\[') != preview.count(r'\]')
+                    or preview.count('$') % 2):
+                errors.append('Incomplete formula in preview: ' + block['id'])
+            if re.search(r'WIKI(?:EDREF|REF|DIAGRAM)\d', preview):
+                errors.append('Unresolved preview placeholder: ' + block['id'])
             if block.get('origin') == 'editorial' and (block.get('sourceId') != 'editorial' or not block.get('bodyPath')):
                 errors.append('Editorial provenance: ' + block['id'])
     if len(ids) != len(set(ids)):

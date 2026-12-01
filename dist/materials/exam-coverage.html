@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울대 대수학 논문자격시험 대비: Algebra Wiki 개념 충족도 점검 · Algebra Wiki</title>
+  <link rel="stylesheet" href="report.css">
+  <script defer src="../assets/mathjax/tex-svg-full.js"></script>
+</head>
+<body>
+  <nav aria-label="자료 탐색"><a href="index.html">← 자료 목록</a><a href="exam-coverage.md" download>Markdown 내려받기</a></nav>
+  <main>
+<h1 id="서울대-대수학-논문자격시험-대비-algebra-wiki-개념-충족도-점검">서울대 대수학 논문자격시험 대비: Algebra Wiki 개념 충족도 점검</h1>
+<ul>
+<li>점검일: 2026-10-27</li>
+<li>기준 위키: Algebra Wiki 1.0.0, 로컬 저장소의 커밋 <a href="https://github.com/wronskian0103/Algebra_wiki/commit/c7be5465c00817d6aec7bdfb4732d5a6e892c832">c7be546</a></li>
+<li>기준 내용: 81개 절, 8개 장의 실제 본문·정의·정리·증명과 현재의 학습 가이드·교정 노트</li>
+<li>목적: 기출 풀이에 필요한 개념의 유무를 판정하고, 위키에 추가할 내용을 정한다. 전체 풀이집을 만드는 작업은 아니다.</li>
+</ul>
+<p>아래 판정은 1.0.0판을 기준으로 한다. 1.1.0판에 반영된 보충 내용은 <a href="../history.md">위키 변경 기록</a>에서 확인할 수 있다.</p>
+<h2 id="결론">1. 결론</h2>
+<p><strong>점검 당시의 1.0.0판에는 필요한 개념이 일부 빠져 있었다.</strong> 군론과 유한 체론, 가군·텐서곱의 주요 기반은 잘 갖추어져 있다. 다만 문제은행의 선형대수 부분, 일반 Noetherian 가군 이론과 Cohen 판정법, 형식적 멱급수의 구체적 성질에는 보강이 필요하다. 실제 2025-II 5번은 유한 rank 정리만으로 처리할 수 없어, 임의 rank 자유 아벨군의 부분군 정리가 추가로 필요하다. Nilradical 정리는 기존 본문과 교정 노트에 이미 있어 추가 공백에서 제외했다.</p>
+<p>우선순위는 다음과 같다.</p>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>우선순위</th>
+<th>추가할 내용</th>
+<th>직접 관련 문항</th>
+<th>현재 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>선형연산자의 최소·특성다항식, 대각화 판정, 일차 분해와 행렬 함수</td>
+<td>L2(a), L7</td>
+<td>다항식 표현과 PID 가군 구조정리는 있으나 행렬 문제로 연결하는 설명이 부족</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>삼각화와 가환하는 대각화 가능 연산자들의 동시 대각화</td>
+<td>L1, L5</td>
+<td>관련 예시는 있지만 일반 정리와 증명이 없음</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>실대칭행렬의 스펙트럼 정리와 정규직교 고유기저</td>
+<td>L4</td>
+<td>핵심 이론이 전개되어 있지 않음</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Noetherian 가군의 정의·폐쇄성·Hopfian 성질, Cohen의 Noetherian 판정법</td>
+<td>R6, R10</td>
+<td>환의 Noetherian성과 PID 특수 경우만으로는 서술이 부족</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>임의 rank 자유 아벨군의 부분군은 자유라는 정리</td>
+<td>2025-II Q5</td>
+<td>유한 rank 버전만 있음</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Jacobson radical에 대한 일반형 Nakayama 보조정리</td>
+<td>R2(a)</td>
+<td>국소환 버전은 있음</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>형식적 멱급수의 가역원, order, 국소환·PID 성질</td>
+<td>R3; 2025-I Q3</td>
+<td>역극한으로서의 소개는 있으나 계산과 아이디얼 분류가 없음</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>국소화의 PID/UFD 보존, 단순 가군·멱등원·보편성의 짧은 응용 정리</td>
+<td>R4(b); 2024-II Q4(b), Q6; 2026-I Q2</td>
+<td>기본 도구로 유도 가능하나 정리·예제로 모으면 좋음</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>무한일 수도 있는 대수적 확대의 분리성·순수 비분리성, 고정체 성질</td>
+<td>2025-I Q6</td>
+<td>증명 도구는 있으나 정의가 주로 유한 확대 기준으로 서술됨</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0는 선형대수 문항을 독립적으로 공부하기 위한 우선 보강, P1은 특정 문항에 직접 필요한 일반 정리·대상별 설명, P2는 기존 내용의 연결·정리 보강이다. 출제 빈도의 통계적 순위를 뜻하지 않는다.</p>
+<h2 id="자료와-판정-방법">2. 자료와 판정 방법</h2>
+<h3 id="검토한-자료">검토한 자료</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>파일</th>
+<th style="text-align: right;">페이지</th>
+<th>검토 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>논문자격시험문제은행-대수학.pdf</code></td>
+<td style="text-align: right;">7</td>
+<td>Group theory 11문항, Rings and modules 12문항, Field theory 12문항, Linear Algebra 7문항</td>
+</tr>
+<tr>
+<td><code>2024-2+Algebra.pdf</code></td>
+<td style="text-align: right;">1</td>
+<td>2024-II Q1-Q6</td>
+</tr>
+<tr>
+<td><code>2025-1+Algebra.pdf</code></td>
+<td style="text-align: right;">2</td>
+<td>2025-I Q1-Q6, 두 번째 페이지의 Q6 포함</td>
+</tr>
+<tr>
+<td><code>2025-2+Algebra.pdf</code></td>
+<td style="text-align: right;">1</td>
+<td>2025-II Q1-Q6</td>
+</tr>
+<tr>
+<td><code>2026-1+Algebra.pdf</code></td>
+<td style="text-align: right;">1</td>
+<td>2026-I Q1-Q6</td>
+</tr>
+</tbody>
+</table></div>
+<p>총 12페이지, <strong>문제은행 42개 + 실제 시험 24개 = 66개 대문항</strong>을 확인했다. 중복 출제 유형도 파일별로 포함한 수치다. 소문항은 아래 표의 같은 행 안에서 구분했다.</p>
+<p>실제 시험지 4개에는 추출 가능한 텍스트층이 없어 모두 이미지로 렌더링해 확인했다. 문제은행도 수식·부등호·가정을 페이지 이미지와 대조했다. 위키는 제목이나 검색어의 존재만 세지 않고, 문제를 풀 때 결정적으로 사용하는 정리와 짧은 증명 경로를 실제 본문과 대조했다.</p>
+<ul>
+<li><strong>A: 충족.</strong> 핵심 개념·정리가 있거나, 현재 도구의 짧은 표준 응용으로 풀이를 구성할 수 있다. 똑같은 기출 해설이 없어도 A다.</li>
+<li><strong>B: 부분 충족.</strong> 기반은 있지만 중요한 일반화·연결 정리·구체적 대상의 설명을 명시적으로 보충하는 편이 좋다. 원리적으로 유도 불가능하다는 뜻은 아니다.</li>
+<li><strong>C: 핵심 내용 부족.</strong> 문제의 중심 정리나 이론을 현재 위키에서 학습하기 어렵다.</li>
+<li><strong>E: 문항의 가정·관례 확인 필요.</strong> 위키의 부족과 별도로 원문 자체를 확인해야 한다. 가정을 보완한 뒤의 A/B 판정도 함께 적었다.</li>
+</ul>
+<p>아래 G/R/F/L은 각각 문제은행의 군론/환·가군/체론/선형대수 문항이다. <a href="../index.html#s18--b010">s18--b010</a> 같은 링크는 현재 홈페이지의 실제 절 또는 정리·증명 블록으로 이동한다. 원본 근거는 <a href="../source/algebra1/main.tex">Algebra I TeX</a>, <a href="../source/algebra2/main.tex">Algebra II TeX</a> 및 두 보충 노트다.</p>
+<p>이 판정은 제공된 PDF들에 대한 개념 점검이다. 위키의 모든 증명이 완전하고 오류가 없음을 보증하거나, 앞으로의 모든 논문자격시험 범위를 확정하는 평가는 아니다.</p>
+<h2 id="추가할-개념의-구체적인-범위">3. 추가할 개념의 구체적인 범위</h2>
+<h3 id="la-1.-선형연산자와-다항식-대각화-행렬의-제곱근">LA-1. 선형연산자와 다항식, 대각화, 행렬의 제곱근</h3>
+<p>현재 <a href="../index.html#a2s08--b018">a2s08--b018</a>에는 이미 다항식 대수의 표현 <span class="math inline">\(x\mapsto T\)</span>가 있고, <a href="../index.html#a2s15--b018">a2s15--b018</a>, <a href="../index.html#a2s15--b023">a2s15--b023</a>, <a href="../index.html#a2s15--b025">a2s15--b025</a>에는 PID 위 가군의 일차 분해·순환 인자·불변 인자가 있다. 따라서 “선형연산자를 다항식 가군으로 보는 관점이 전혀 없다”는 판정은 부정확하다.</p>
+<p>추가할 것은 이 소재를 실제 행렬 정리로 연결하는 다음 설명이다.</p>
+<ol type="1">
+<li>연산자의 소멸 아이디얼과 최소다항식, 특성다항식, Cayley-Hamilton 정리. 체의 원소의 최소다항식 <a href="../index.html#s34--b006">s34--b006</a>과 일반 연산자의 최소다항식은 구별해야 한다. 후자는 일반적으로 기약이 아니다.</li>
+<li>서로소 다항식에 대한 kernel 분해와 primary decomposition, 최소다항식이 서로 다른 일차인자의 곱일 때의 대각화 판정.</li>
+<li><span class="math inline">\(T^2=T\)</span>인 연산자의 직합 분해와 그에 따른 다항식 계산. <span class="math inline">\(n&gt;0\)</span>, <span class="math inline">\(r=\operatorname{rank}T\)</span>일 때 특성다항식은 <span class="math inline">\(t^{n-r}(t-1)^r\)</span>이다. 최소다항식은 <span class="math inline">\(r=0\)</span>, <span class="math inline">\(r=n\)</span>, <span class="math inline">\(0&lt;r&lt;n\)</span>을 나누어 정해야 한다.</li>
+<li>가역 복소행렬의 제곱근 존재: Jordan 블록의 nilpotent 부분에 대한 유한 이항전개, 또는 최소다항식의 primary 인자에 대한 다항식 CRT 구성 중 한 경로를 제시한다. Jordan form이라는 단어만 소개하는 것으로는 부족하다.</li>
+</ol>
+<p>Cayley-Hamilton은 <a href="../index.html#a2s22--b007">a2s22--b007</a>의 적분성 증명에서 <strong>사용</strong>되지만 독립된 정리와 증명은 전개되어 있지 않다. Jordan 표준형은 이 연결을 설명하는 좋은 선택이다. Rational canonical form·companion matrix까지 정리하면 PID 장과의 연결이 좋아지지만, 이 PDF들에서 직접 요구하는 별도 필수 항목으로 과장할 필요는 없다.</p>
+<h3 id="la-2.-삼각화와-동시-대각화">LA-2. 삼각화와 동시 대각화</h3>
+<p>추가할 최소 내용은 다음과 같다.</p>
+<ul>
+<li>특성다항식이 밑체에서 분해되면 고유벡터와 quotient에 대한 귀납법으로 불변 flag를 만들 수 있다는 삼각화 정리.</li>
+<li>가환하는 연산자는 서로의 고유공간을 보존한다는 보조정리.</li>
+<li>대각화 가능한 연산자를 불변 부분공간에 제한해도 대각화 가능하다는 사실과, 이를 이용한 두 가환 연산자의 동시 대각화.</li>
+</ul>
+<p><a href="../index.html#s24--b009">s24--b009</a>는 <strong>이미 대각화 가능한 행렬을 가정한</strong> centralizer 예시다. 일반 대각화·동시 대각화 정리 자체를 대신하지 않는다. 또한 <a href="../index.html#s16">s16</a>의 유한체 위 삼각화에 관한 잘못된 원문과 그 교정 노트를 일반 삼각화 정리의 근거로 세면 안 된다.</p>
+<h3 id="la-3.-실대칭행렬의-스펙트럼-정리">LA-3. 실대칭행렬의 스펙트럼 정리</h3>
+<p>L4에 직접 필요한 내용은 내적과 수반, 고유값의 실수성, 서로 다른 고유값에 대한 직교성, 불변 직교여공간, 귀납법을 통한 정규직교 고유기저다.</p>
+<p><a href="../index.html#s20--b003">s20--b003</a>의 비퇴화 쌍선형 pairing과 <a href="../index.html#s46--b010">s46--b010</a>의 trace pairing은 실제로 유용한 내용이지만, 양의 정부호 내적이나 스펙트럼 정리는 아니다. 실대칭행렬에 필요한 정리를 먼저 넣고, 복소 Hermitian 정리는 자연스러운 확장으로 덧붙일 수 있다.</p>
+<h3 id="rm-1.-noetherian-가군과-cohen-판정법">RM-1. Noetherian 가군과 Cohen 판정법</h3>
+<p>환의 ACC <a href="../index.html#s29--b001">s29--b001</a>을 가군의 ACC로 바꾸어 쓰는 단계가 필요하다.</p>
+<ul>
+<li>Noetherian 가군: 부분가군 ACC와 모든 부분가군의 유한 생성성의 동치.</li>
+<li>부분가군·몫가군·확장에 대한 폐쇄성, 유한 직합의 Noetherian성.</li>
+<li>Noetherian 환 위 유한 생성 가군은 Noetherian이라는 정리.</li>
+<li>Noetherian 가군의 전사 자기준동형은 동형이라는 Hopfian 보조정리. <span class="math inline">\(\ker f^n\)</span>의 상승열 안정화를 사용한다.</li>
+<li>왼쪽 Noetherian 환에서 <span class="math inline">\(ab=1\Rightarrow ba=1\)</span>이라는 응용. 왼쪽 정규 가군의 준동형으로는 <strong>오른쪽 곱셈</strong>을 사용해야 한다.</li>
+</ul>
+<p><a href="../index.html#a2s15--b005">a2s15--b005</a>의 결과는 PID에 한정되고, <a href="../index.html#a2s10">a2s10</a>의 아벨 범주에 관한 서술도 위의 일반론을 전부 대신하지 않는다.</p>
+<p>별도로 <strong>Cohen의 Noetherian 판정법</strong>을 추가한다: 가환 단위원환에서 모든 소 아이디얼이 유한 생성이면 모든 아이디얼이 유한 생성이다. 유한 생성이 아닌 아이디얼 중 극대인 것을 Zorn으로 잡아 소 아이디얼임을 증명하는 논증이 핵심이다. <a href="../index.html#s29--b002">s29--b002</a>의 “모든 아이디얼이 유한 생성”이라는 동치를 반복하는 것만으로 R6(a)가 해결되지는 않는다.</p>
+<h3 id="추가-공백에서-제외-nilradical">추가 공백에서 제외: nilradical</h3>
+<p><a href="../index.html#a2s29--b001">a2s29--b001</a>에는 radical의 정의, <a href="../index.html#a2s29--b002">a2s29--b002</a>에는 <strong>임의의 가환환</strong>에서 <span class="math inline">\(\sqrt I\)</span>가 <span class="math inline">\(I\)</span>를 포함하는 모든 소 아이디얼의 교집합이라는 명제가 있다. 따라서 R5는 이 명제에 <span class="math inline">\(I=0\)</span>을 대입한 경우다.</p>
+<p>원문 증명 <a href="../index.html#a2s29--b003">a2s29--b003</a>만으로는 어려운 방향이 정당화되지 않지만, <strong>같은 절의 기존 교정 노트</strong>에는 <span class="math inline">\(S^{-1}(R/I)\)</span>의 극대 아이디얼을 contraction하여 <span class="math inline">\(f\)</span>를 피하는 소 아이디얼을 만드는 완전한 보완 경로가 있다. 이번 점검은 교정 노트도 현재 content에 포함하므로 R5는 A로 판정했다. 소 아이디얼 존재 보조정리를 독립된 이름으로 색인할 수는 있지만, nilradical 정리 자체를 새로 추가해야 하는 것은 아니다.</p>
+<h3 id="rm-2.-일반형-nakayama와-jacobson-radical">RM-2. 일반형 Nakayama와 Jacobson radical</h3>
+<p><a href="../index.html#a2s19--b029">a2s19--b029</a>에는 국소환 버전과 determinant를 쓰는 증명이 있다. 여기에 <span class="math inline">\(J(R)=\bigcap_{\mathfrak m\text{ maximal}}\mathfrak m\)</span>를 정의하고, <span class="math inline">\(\mathfrak a\subset J(R)\)</span>이면 <span class="math inline">\(1+\mathfrak a\)</span>의 원소가 가역이라는 사실을 보충한다.</p>
+<p>그 뒤 유한 생성 <span class="math inline">\(M\)</span>에 대해 <span class="math inline">\(\mathfrak aM=M\Rightarrow M=0\)</span>인 일반형을 같은 determinant trick으로 정리한다. 국소환에서 <span class="math inline">\(M=N+\mathfrak mM\Rightarrow M=N\)</span>은 이미 있는 보조정리를 <span class="math inline">\(M/N\)</span>에 적용하면 되므로 별도의 큰 이론 공백은 아니다.</p>
+<h3 id="rm-3.-형식적-멱급수의-기본-계산">RM-3. 형식적 멱급수의 기본 계산</h3>
+<p><a href="../index.html#s21--b017">s21--b017</a>의 <span class="math inline">\(k[[x]]\cong\varprojlim k[x]/(x^n)\)</span> 소개에 다음을 연결한다.</p>
+<ul>
+<li>계수열과 convolution으로 정의하는 형식적 곱셈. 해석학적 수렴은 필요 없다.</li>
+<li><span class="math inline">\(f=\sum a_nx^n\)</span>가 가역일 필요충분조건은 <span class="math inline">\(a_0\ne0\)</span>이라는 정리와 역원 계수의 재귀.</li>
+<li>0이 아닌 급수의 order와 <span class="math inline">\(f=x^{\nu(f)}u\)</span> 표현.</li>
+<li>유일 극대 아이디얼이 <span class="math inline">\((x)\)</span>이고, 0이 아닌 모든 아이디얼이 <span class="math inline">\((x^n)\)</span>이라는 결론.</li>
+</ul>
+<p>이것으로 문제은행 R3의 세 소문항을 한 흐름으로 학습할 수 있다. 2025-I Q3은 곱셈을 문제에서 직접 주므로 역원 재귀를 짧게 도출할 수 있지만, 위키의 독립적인 설명으로는 같은 보강이 유용하다.</p>
+<h3 id="m-1.-임의-rank-자유-아벨군의-부분군-정리">M-1. 임의 rank 자유 아벨군의 부분군 정리</h3>
+<p>2025-II Q5의 <span class="math inline">\(G\)</span>에는 유한 생성 가정이 없다. <a href="../index.html#s18--b007">s18--b007</a>은 <span class="math inline">\(\mathbb Z^n\)</span>, <a href="../index.html#a2s15--b003">a2s15--b003</a>은 유한 rank 자유 PID 가군을 다룬다.</p>
+<p>추가할 정리는 “임의의 집합 <span class="math inline">\(I\)</span>에 대해 <span class="math inline">\(\mathbb Z^{(I)}\)</span>의 모든 부분군은 자유 아벨군”이다. well-order와 transfinite filtration을 통한 증명, 또는 이에 상응하는 PID 위 임의 rank 버전을 넣어야 한다. 그러면 주어진 lifting property를 아벨화에 적용하여 얻는 projective <span class="math inline">\(\mathbb Z\)</span>-가군이 자유임을 정당화할 수 있다.</p>
+<p>Nielsen-Schreier를 이용하는 다른 경로도 있지만, 이 한 문항을 위해 자유군의 부분군 이론 전체를 먼저 추가할 필요는 없다. 반대로 유한 rank 정리를 아무 설명 없이 무한 rank에 사용하는 것은 허용되지 않는다.</p>
+<h3 id="연결응용-위주의-짧은-보강">연결·응용 위주의 짧은 보강</h3>
+<p>다음은 새 장보다 기존 절 끝의 보조정리·예시로 충분하다.</p>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>내용</th>
+<th>연결할 기존 절</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(0\notin S\)</span>인 곱셈집합에서의 국소화는 PID/UFD를 보존; <span class="math inline">\(A[y]/(yf-1)\cong A[f^{-1}]\)</span></td>
+<td><a href="../index.html#s26">s26</a>, <a href="../index.html#s28">s28</a>, <a href="../index.html#s30">s30</a>, <a href="../index.html#s32">s32</a></td>
+<td>R4(b), 2026-I Q2의 공통 도구</td>
+</tr>
+<tr>
+<td>단순 가군은 <span class="math inline">\(R/\mathfrak m\)</span> 꼴, 가환환에서는 극대 아이디얼로 분류</td>
+<td><a href="../index.html#a2s08--b009">a2s08--b009</a>, <a href="../index.html#s27--b004">s27--b004</a></td>
+<td>2024-II Q6; 단순 가군은 0이 아님을 명시</td>
+</tr>
+<tr>
+<td>정규 가군의 direct summand와 멱등원, 직교 멱등원 분해</td>
+<td><a href="../index.html#s24--b004">s24--b004</a>, <a href="../index.html#a2s09--b016">a2s09--b016</a></td>
+<td>2024-II Q4(b); “projective 부분가군”과 혼동하지 않기</td>
+</tr>
+<tr>
+<td>Center·class equation·Cauchy·core의 이름과 결과를 독립적으로 색인</td>
+<td><a href="../index.html#s05">s05</a>, <a href="../index.html#s07">s07</a>, <a href="../index.html#s08">s08</a>, <a href="../index.html#s10">s10</a></td>
+<td>군론 내용은 이미 있거나 짧게 유도되지만 증명 안에 묻혀 있는 경우가 있음</td>
+</tr>
+<tr>
+<td>아벨화의 보편성과 Ab의 pushout 공식</td>
+<td><a href="../index.html#s13--b006">s13--b006</a>, <a href="../index.html#s17">s17</a>, <a href="../index.html#s23">s23</a>, <a href="../index.html#a2s05">a2s05</a></td>
+<td>2025-I Q1-Q2의 보편성 적용을 찾아가기 쉽게 정리</td>
+</tr>
+<tr>
+<td>유한 생성 아벨군의 cancellation, 자기쌍대성과 이중쌍대성 구별</td>
+<td><a href="../index.html#s18">s18</a>, <a href="../index.html#s19">s19</a>, <a href="../index.html#s20">s20</a></td>
+<td>G3, G9의 짧은 따름정리</td>
+</tr>
+<tr>
+<td>Flat 가군의 텐서곱·직합과 flat 가군 사이 전사 사상의 kernel</td>
+<td><a href="../index.html#a2s18">a2s18</a>, <a href="../index.html#a2s19">a2s19</a></td>
+<td>2026-I Q4; 핵심 도구는 이미 있음</td>
+</tr>
+<tr>
+<td>Torsion의 colimit 보존과 <span class="math inline">\(\mathbb Z_p\)</span> 역극한 반례</td>
+<td><a href="../index.html#s21--b009">s21--b009</a>, <a href="../index.html#a2s17">a2s17</a></td>
+<td>2025-II Q4, 2026-I Q5를 연결하는 일반 예</td>
+</tr>
+<tr>
+<td>여러 이차확대의 합성체와 중간체 수</td>
+<td><a href="../index.html#s44--b013">s44--b013</a>, <a href="../index.html#s45--b001">s45--b001</a></td>
+<td>2024-II Q3(b)의 구성 예제를 보강</td>
+</tr>
+<tr>
+<td>임의 대수적 확대의 원소별 분리성·순수 비분리성</td>
+<td><a href="../index.html#s37">s37</a>, <a href="../index.html#s39">s39</a>, <a href="../index.html#s40">s40</a>, <a href="../index.html#s43">s43</a></td>
+<td>2025-I Q6에서 유한 차수라는 제한을 제거</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="문제은행-전체-대응표">4. 문제은행 전체 대응표</h2>
+<h3 id="group-theory-g1-g11">4.1. Group theory: G1-G11</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>정규부분군과 몫이 가해이면 전체 군도 가해</td>
+<td>A</td>
+<td><a href="../index.html#s13--b008">s13--b008</a>, <a href="../index.html#s13--b012">s13--b012</a>. 몫의 가해열을 끌어올리거나 유도열을 추적하는 직접 응용</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>최소 소인수와 같은 지수의 부분군의 정규성</td>
+<td>A</td>
+<td><a href="../index.html#s05--b009">s05--b009</a>, <a href="../index.html#s03--b013">s03--b013</a>, <a href="../index.html#s04--b019">s04--b019</a>. 잉여류 작용 <span class="math inline">\(G\to S_p\)</span>와 위수 비교</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>유한 생성 아벨군의 직적 인자 소거</td>
+<td>A</td>
+<td><a href="../index.html#s18--b010">s18--b010</a>, <a href="../index.html#s18--b012">s18--b012</a>, <a href="../index.html#s19--b007">s19--b007</a>. rank와 소수 거듭제곱 순환 인자의 중복도를 비교</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Cauchy 정리</td>
+<td>A</td>
+<td><a href="../index.html#s08--b007">s08--b007</a>, <a href="../index.html#s04--b021">s04--b021</a>. Sylow 부분군에서 원소의 <span class="math inline">\(p\)</span>-거듭제곱 위수를 줄이면 됨</td>
+</tr>
+<tr>
+<td>G5</td>
+<td><span class="math inline">\(p\)</span>-군의 중심이 비자명</td>
+<td>E → A</td>
+<td>비자명한 유한 <span class="math inline">\(p\)</span>-군으로 읽어야 함. <a href="../index.html#s07">s07</a>, <a href="../index.html#s08--b008">s08--b008</a>에 중심·class equation을 쓰는 논증이 있음</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>위수 <span class="math inline">\(pq\)</span>, <span class="math inline">\(p&lt;q\)</span>, <span class="math inline">\(p\nmid(q-1)\)</span>인 군</td>
+<td>A</td>
+<td><a href="../index.html#s10">s10</a>, <a href="../index.html#s12">s12</a>. Sylow 수 조건으로 두 부분군이 정규임을 보임</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>중심으로 나눈 몫이 순환이면 군은 아벨</td>
+<td>A</td>
+<td><a href="../index.html#s02--b014">s02--b014</a>, <a href="../index.html#s04--b024">s04--b024</a>, <a href="../index.html#s08--b008">s08--b008</a>. 원소를 생성원의 거듭제곱과 중심 원소의 곱으로 표현</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Core의 극대 정규부분군 성질; 대각행렬 부분군의 core</td>
+<td>A</td>
+<td><a href="../index.html#s05--b011">s05--b011</a>, <a href="../index.html#s03--b015">s03--b015</a>. 전자는 교집합 계산, 후자는 shear 행렬로 켤레한 뒤 스칼라 조건 확인</td>
+</tr>
+<tr>
+<td>G9</td>
+<td><span class="math inline">\(S_3\)</span>의 1차원 character, 유한 아벨군의 character dual</td>
+<td>A</td>
+<td><a href="../index.html#s13--b006">s13--b006</a>, <a href="../index.html#s20--b001">s20--b001</a>, <a href="../index.html#s20--b007">s20--b007</a>. 아벨화와 유한 순환군 분해로 충분</td>
+</tr>
+<tr>
+<td>G10</td>
+<td><span class="math inline">\(\operatorname{GL}(n,\mathbb F_p)\)</span>의 위수와 삼각 Sylow 부분군</td>
+<td>A</td>
+<td><a href="../index.html#s11--b001">s11--b001</a>, <a href="../index.html#s11--b002">s11--b002</a>, <a href="../index.html#s11--b003">s11--b003</a>에 거의 같은 내용과 계수 계산이 있음</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>생성원·관계식으로 주어진 군이 <span class="math inline">\(S_3\)</span></td>
+<td>A</td>
+<td><a href="../index.html#s22--b010">s22--b010</a>, <a href="../index.html#s22--b012">s22--b012</a>, <a href="../index.html#s22--b015">s22--b015</a>. 단어의 여섯 정규형과 <span class="math inline">\(S_3\)</span>로의 전사</td>
+</tr>
+</tbody>
+</table></div>
+<p>군론에서 “Cauchy”, “center”, “core”라는 독립 표제어가 약하다는 것과 실제 증명 도구가 없다는 것을 구별해야 한다. G9에 필요한 character는 <span class="math inline">\(G\to\mathbb C^\times\)</span>인 1차원 character다. 일반 character table 이론을 새로 배워야 하는 문제는 아니다.</p>
+<h3 id="rings-and-modules-r1-r12">4.2. Rings and modules: R1-R12</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Euclidean ⇒ PID ⇒ UFD</td>
+<td>A</td>
+<td><a href="../index.html#s30--b012">s30--b012</a>, <a href="../index.html#s30--b005">s30--b005</a>, <a href="../index.html#s29--b010">s29--b010</a>. PID 정의의 domain 조건은 기존 교정 노트 또는 <a href="../index.html#a2s15--b001">a2s15--b001</a>로 확인</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>일반형 Nakayama; 국소환의 생성원 판정</td>
+<td>(a) B / (b) A</td>
+<td><a href="../index.html#a2s19--b029">a2s19--b029</a>는 국소환 버전. (a)는 Jacobson radical에 포함된 아이디얼로 일반화, (b)는 <span class="math inline">\(M/N\)</span>에 적용</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><span class="math inline">\(k[[x]]\)</span>의 가역원·국소성·PID 성질</td>
+<td>B</td>
+<td><a href="../index.html#s21--b017">s21--b017</a>, <a href="../index.html#s27--b003">s27--b003</a>. 역원 재귀와 order에 따른 아이디얼 분류를 보충</td>
+</tr>
+<tr>
+<td>R4</td>
+<td><span class="math inline">\(R_P\)</span>의 국소성; PID의 국소화</td>
+<td>A</td>
+<td><a href="../index.html#s27--b009">s27--b009</a>, <a href="../index.html#s26--b006">s26--b006</a>. (b)는 모든 아이디얼의 contraction-extension을 직접 계산하면 됨</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Nilradical는 모든 소 아이디얼의 교집합</td>
+<td>A</td>
+<td><a href="../index.html#a2s29--b001">a2s29--b001</a>, <a href="../index.html#a2s29--b002">a2s29--b002</a>에 더 일반적인 radical 정리가 있고, 같은 절의 교정 노트에 국소화를 이용한 역방향 증명도 있음</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>소 아이디얼 유한 생성 판정; Noetherian 가군</td>
+<td>(a) C / (b) B</td>
+<td>(a)는 Cohen 판정법 부재. (b)는 <a href="../index.html#s29--b002">s29--b002</a>의 환 이론을 일반 가군으로 확장해야 함</td>
+</tr>
+<tr>
+<td>R7</td>
+<td><span class="math inline">\(\mathbb Q\)</span>-가군의 projective/injective; <span class="math inline">\(\mathbb Z\)</span>에서의 동시 성립</td>
+<td>(a) A / (b) E → A</td>
+<td><a href="../index.html#a2s12--b001">a2s12--b001</a>, <a href="../index.html#a2s13--b001">a2s13--b001</a>, <a href="../index.html#a2s13--b006">a2s13--b006</a>. (b)는 0 가군을 제외해야 참</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Tensor-Hom adjunction</td>
+<td>E → A</td>
+<td>가환환 또는 적절한 bimodule 구조를 명시하면 <a href="../index.html#a2s18--b011">a2s18--b011</a>, <a href="../index.html#a2s18--b013">a2s18--b013</a>에 정리와 증명이 있음</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>네 다항식의 기약성, 5차식의 실근 수</td>
+<td>A; 실근 수는 별도 보조 지식</td>
+<td><a href="../index.html#s32">s32</a>, <a href="../index.html#s33--b001">s33--b001</a>, <a href="../index.html#s33--b003">s33--b003</a>, <a href="../index.html#s33--b004">s33--b004</a>. (c)의 실근 세 개는 중간값정리와 Rolle/미분으로 판정하는 위키 밖의 기초 해석학 단계</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Noetherian 가군의 Hopfian 성질; <span class="math inline">\(ab=1\Rightarrow ba=1\)</span></td>
+<td>B</td>
+<td><a href="../index.html#s29--b001">s29--b001</a>, <a href="../index.html#a2s08--b005">a2s08--b005</a>는 기반. 가군 ACC와 kernel 상승열 안정화 논증을 보충</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>다항식 몫환의 극대 아이디얼</td>
+<td>A</td>
+<td><a href="../index.html#s27--b004">s27--b004</a>, <a href="../index.html#a2s26--b001">a2s26--b001</a>. 한 변수를 제거하거나 Nullstellensatz로 점을 구하는 계산</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Integral extension의 lying-over</td>
+<td>A</td>
+<td><a href="../index.html#a2s22--b030">a2s22--b030</a>, <a href="../index.html#a2s22--b031">a2s22--b031</a>에 바로 이 진술이 있음. 원문의 제목은 “Going up”이지만 내용은 lying-over</td>
+</tr>
+</tbody>
+</table></div>
+<p>R9(b)는 Gauss와 정수근 검사 또는 mod 5의 기약성으로 처리할 수 있다. R9(d)의 <span class="math inline">\(\Phi_9\)</span>는 <span class="math inline">\(x\mapsto x+1\)</span> 후 3-Eisenstein으로 직접 증명하면 된다. 기존 교정 노트가 지적하듯, 기약다항식에 <span class="math inline">\(x^{p^r}\)</span>를 대입했다는 사실만으로 기약성을 결론내리면 안 된다.</p>
+<h3 id="field-theory-f1-f12">4.3. Field theory: F1-F12</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>체의 곱셈군의 유한 부분군은 순환</td>
+<td>A</td>
+<td><a href="../index.html#s41--b001">s41--b001</a>에 정확한 명제와 증명이 있음</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>유한 확대는 대수적</td>
+<td>A</td>
+<td><a href="../index.html#s34--b021">s34--b021</a>에 정확한 명제와 증명이 있음</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>11차 원분체와 최대 실부분체의 Galois 군</td>
+<td>A</td>
+<td><a href="../index.html#s44--b010">s44--b010</a>, <a href="../index.html#s44--b012">s44--b012</a>, <a href="../index.html#s45--b001">s45--b001</a>, <a href="../index.html#s45--b004">s45--b004</a>. 켤레복소수의 고정체와 몫군 계산</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>삼차식의 Galois 군과 이차 밑체 변경</td>
+<td>A</td>
+<td><a href="../index.html#s45--b019">s45--b019</a>, <a href="../index.html#s44--b004">s44--b004</a>, <a href="../index.html#s45--b001">s45--b001</a>. 판별식 <span class="math inline">\(-104\)</span>의 제곱근이 생성하는 <span class="math inline">\(\mathbb Q(\sqrt{-26})\)</span>와 주어진 <span class="math inline">\(\mathbb Q(\sqrt{-11})\)</span>가 다르므로 밑체 변경 뒤에도 군은 <span class="math inline">\(S_3\)</span></td>
+</tr>
+<tr>
+<td>F5</td>
+<td><span class="math inline">\(\mathbb R,\mathbb C,\mathbb F_3,\mathbb F_5\)</span> 위의 삼차식 분해체</td>
+<td>A</td>
+<td><a href="../index.html#s42--b012">s42--b012</a>, <a href="../index.html#s45--b016">s45--b016</a>. 실·복소체에서의 분해와 유한체에서의 인수분해 차수로 처리</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>표수 0인 체의 대수적 확대의 분리성</td>
+<td>A</td>
+<td><a href="../index.html#s43--b001">s43--b001</a>, <a href="../index.html#s40--b008">s40--b008</a>. 각 원소의 기약다항식과 도함수로 판정</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>체 위 유한 차원인 정역은 체</td>
+<td>A</td>
+<td><a href="../index.html#s34--b016">s34--b016</a>의 역원 구성과 같은 논증. 0 아닌 원소의 곱셈이 단사이므로 전사라는 유한 차원 논증도 가능</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>유한체와 <span class="math inline">\(x^{p^n}-x\)</span>의 분해체</td>
+<td>A</td>
+<td><a href="../index.html#s42--b003">s42--b003</a>, <a href="../index.html#s42--b005">s42--b005</a>에 두 방향이 있음</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>유한체의 Frobenius 전사성·perfectness</td>
+<td>A</td>
+<td><a href="../index.html#s42--b010">s42--b010</a>, <a href="../index.html#s43--b011">s43--b011</a>. 유한집합의 단사 자기함수는 전사</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Galois 군 <span class="math inline">\(S_n\)</span>의 실현</td>
+<td>E; 밑체 선택을 허용하면 A</td>
+<td><a href="../index.html#s45--b013">s45--b013</a>의 Artin 정리와 변수 치환 작용으로 구성 가능. 원문의 밑체 <span class="math inline">\(F\)</span>에 대한 양화는 먼저 확인해야 함</td>
+</tr>
+<tr>
+<td>F11</td>
+<td><span class="math inline">\(x^5-16x+2\)</span>의 기약성·실근 수·근호해 가능성</td>
+<td>A; 실근 수는 보조 지식</td>
+<td><a href="../index.html#s33--b001">s33--b001</a>, <a href="../index.html#s47--b009">s47--b009</a>, <a href="../index.html#s47--b011">s47--b011</a>. Eisenstein과 복소켤레의 transposition, 비가해성 도구가 있음</td>
+</tr>
+<tr>
+<td>F12</td>
+<td><span class="math inline">\(x^6+x^3+1=\Phi_9\)</span>의 기약성과 Galois 군</td>
+<td>A</td>
+<td><a href="../index.html#s33--b004">s33--b004</a>, <a href="../index.html#s44--b010">s44--b010</a>, <a href="../index.html#s44--b012">s44--b012</a>. 3-Eisenstein과 <span class="math inline">\((\mathbb Z/9\mathbb Z)^\times\)</span> 계산</td>
+</tr>
+</tbody>
+</table></div>
+<p>F4(b)의 밑체는 원문대로 <span class="math inline">\(\mathbb Q(\sqrt{-11})\)</span>다. 해당 다항식 <span class="math inline">\(x^3-x-2\)</span>의 판별식은 <span class="math inline">\(-104\)</span>이므로 판별식체는 <span class="math inline">\(\mathbb Q(\sqrt{-26})\)</span>다. 따라서 제시된 이차체가 판별식체라고 가정해 자동으로 <span class="math inline">\(A_3\)</span>를 답하면 안 된다. 이는 새로운 이론의 부재가 아니라 정확한 판별식·교집합 계산 문제다.</p>
+<p>F11과 R9(c)의 실근 수는 예를 들어 <span class="math inline">\((-3,-2),(0,1),(1,2)\)</span>의 부호 변화와 도함수의 실근이 두 개라는 사실로 확인할 수 있다. 이 보조 단계를 위해 대수 위키에 실해석학 장 전체를 추가할 필요는 없다.</p>
+<h3 id="linear-algebra-l1-l7">4.4. Linear Algebra: L1-L7</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>가환하는 대각화 가능 연산자의 동시 대각화</td>
+<td>B</td>
+<td><a href="../index.html#s24--b009">s24--b009</a>는 고유공간 보존의 관련 예. 일반 정리·제한 연산자의 대각화 보조정리는 없음. 문제의 선택 조건인 1차원 고유공간을 쓰면 짧게 해결 가능</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>멱등 연산자의 특성·최소다항식, kernel/image 직합</td>
+<td>(a) B / (b) A</td>
+<td><a href="../index.html#s24--b004">s24--b004</a>, <a href="../index.html#a2s09--b001">a2s09--b001</a>. 직합은 <span class="math inline">\(v=(v-Tv)+Tv\)</span>로 직접 증명. (a)는 연산자 다항식 설명을 보강</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>유한 차원 공간의 이중쌍대와 double annihilator</td>
+<td>A</td>
+<td><a href="../index.html#a2s14--b002">a2s14--b002</a>, <a href="../index.html#a2s14--b003">a2s14--b003</a>에 이중쌍대 정리. (b)는 기저 확장 또는 선형함수 분리로 유도</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>실대칭행렬의 실고유값·정규직교 대각화·<span class="math inline">\(M^k=I\Rightarrow M^2=I\)</span></td>
+<td>C</td>
+<td>스펙트럼 정리와 내적에 관한 핵심 도구가 없음. (c)는 그 정리를 추가하면 짧은 따름정리</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>대수적으로 닫힌 체 위 행렬의 삼각화</td>
+<td>B</td>
+<td><a href="../index.html#s37">s37</a>, <a href="../index.html#a2s15">a2s15</a>는 기반. 고유벡터와 quotient에 대한 귀납법을 독립적으로 설명해야 함</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>비퇴화 쌍선형 형식에 의한 모든 선형함수의 표현</td>
+<td>E → A</td>
+<td>유한 차원 또는 perfectness가 필요. 유한 차원에서는 <a href="../index.html#s20--b003">s20--b003</a>에 정확한 정리와 증명; <a href="../index.html#s20--b005">s20--b005</a>는 무한 차원의 차이를 설명</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>가역 복소행렬의 제곱근 존재</td>
+<td>B</td>
+<td><a href="../index.html#a2s08--b018">a2s08--b018</a>, <a href="../index.html#a2s15--b023">a2s15--b023</a>는 기반. nilpotent 블록의 다항식 계산 또는 최소다항식-CRT 연결이 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>선형대수 전체가 비어 있는 것은 아니다.</strong> 특히 L3과 유한 차원으로 고친 L6은 이미 실질적으로 다루고 있다. 반면 Jordan-Hölder 정리 <a href="../index.html#s14">s14</a>, symmetric algebra <a href="../index.html#a2s21">a2s21</a>, orthogonal idempotent라는 용어는 각각 Jordan 표준형·대칭행렬의 스펙트럼 정리·내적의 직교성을 뜻하지 않는다.</p>
+<h2 id="실제-시험-전체-대응표">5. 실제 시험 전체 대응표</h2>
+<h3 id="ii">5.1. 2024-II</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td><span class="math inline">\(R[x]\)</span>가 UFD이면 <span class="math inline">\(R\)</span>도 UFD; <span class="math inline">\(R[x]\)</span>가 PID이면 <span class="math inline">\(R\)</span>은 체</td>
+<td>A</td>
+<td><a href="../index.html#s29">s29</a>, <a href="../index.html#s30">s30</a>, <a href="../index.html#s32">s32</a>. 상수다항식의 인수분해, degree, 아이디얼 <span class="math inline">\((a,x)\)</span>를 이용하는 직접 응용</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>유한 아벨군의 presentation에서 관계식 수 ≥ 생성원 수</td>
+<td>A</td>
+<td><a href="../index.html#s22--b010">s22--b010</a>, <a href="../index.html#s22--b011">s22--b011</a>, <a href="../index.html#s18">s18</a>. 아벨화 후 지수합 행렬로 <span class="math inline">\(\mathbb Z^s\)</span>의 관계 부분군을 나타내고 rank 비교</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>유한 수체의 중간체 수 상한과 많은 중간체의 구성</td>
+<td>(a) A / (b) B: 구성 예제</td>
+<td>(a)는 <a href="../index.html#s41--b011">s41--b011</a>과 <a href="../index.html#s41--b009">s41--b009</a>로 더 강한 <span class="math inline">\(s(K)\le2^{[K:\mathbb Q]}\)</span>도 얻음. (b)는 <a href="../index.html#s44--b013">s44--b013</a>, <a href="../index.html#s45--b001">s45--b001</a>을 일반 multiquadratic 확대로 확장하는 예제가 유용</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Projective 부분가군과 멱등원; 직합과 직교 멱등원</td>
+<td>(a) E / (b) A</td>
+<td>(a)는 문자 그대로 거짓이며 아래 반례 참조. (b)는 <a href="../index.html#a2s09--b016">a2s09--b016</a>, <a href="../index.html#s24--b004">s24--b004</a>로 직합 projection에 1을 대입</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>두 quotient의 텐서곱을 텐서곱의 quotient로 표현</td>
+<td>A</td>
+<td><a href="../index.html#a2s18--b002">a2s18--b002</a>, <a href="../index.html#a2s18--b014">a2s18--b014</a>. 양쪽 부분가군을 죽이는 bilinear map의 보편성 또는 오른쪽 완전성</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>단순 가군의 <span class="math inline">\(R/\mathfrak m\)</span> 표현; <span class="math inline">\(\mathbb C[x,x^{-1}]\)</span>의 단순 가군</td>
+<td>A: 연결 설명 권장</td>
+<td><a href="../index.html#a2s08--b009">a2s08--b009</a>, <a href="../index.html#s27--b004">s27--b004</a>, <a href="../index.html#s28--b005">s28--b005</a>. 0 아닌 원소로 cyclic 표현을 만들고, Laurent 환의 극대 아이디얼 <span class="math inline">\((x-a)\)</span>, <span class="math inline">\(a\ne0\)</span>을 분류</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q3(a)를 위해 “정규폐포의 차수 상한이 위키에 없으므로 해결 불가”라고 판단할 필요는 없다. 기존 단순 확대의 중간체 수 보조정리가 이미 충분하다.</p>
+<p>Q3(b)는 서로 다른 소수들의 제곱근을 붙인 <span class="math inline">\(K=\mathbb Q(\sqrt{q_1},\ldots,\sqrt{q_m})\)</span>의 차수와 Galois 군을 정리해 두면 좋다. <span class="math inline">\(m\ge2\)</span>일 때 차수 <span class="math inline">\(2^m\)</span>인 이 확대에는 적어도 <span class="math inline">\(2^m+1\)</span>개의 중간체가 있다. 필요한 것은 독립적인 square class와 <span class="math inline">\((C_2)^m\)</span>의 부분군 계산이지 새로운 고급 수체론 전체가 아니다.</p>
+<h3 id="i">5.2. 2025-I</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>자유곱의 아벨화가 아벨화들의 직합</td>
+<td>A</td>
+<td><a href="../index.html#s13--b006">s13--b006</a>, <a href="../index.html#s23--b001">s23--b001</a>, <a href="../index.html#s17">s17</a>. 아벨군으로 가는 사상의 보편성을 비교</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>아벨군 사상 두 개의 pushout 구성</td>
+<td>A</td>
+<td><a href="../index.html#s17">s17</a>, <a href="../index.html#a2s08--b003">a2s08--b003</a>, <a href="../index.html#s23--b005">s23--b005</a>. <span class="math inline">\(G_1\oplus G_2\)</span>를 <span class="math inline">\((f_1(g),-f_2(g))\)</span>들이 생성하는 부분군으로 나눔</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>유한 support convolution 함수와 다항식환; 전체 계수열의 가역원</td>
+<td>A: 계산 설명 보강 권장</td>
+<td><a href="../index.html#s25--b004">s25--b004</a>, <a href="../index.html#s25--b006">s25--b006</a>, <a href="../index.html#s21--b017">s21--b017</a>. (1)은 monoid ring, (2)는 문제에 주어진 곱셈으로 역원 계수를 재귀 구성</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>0이 아닌 가환 단위원환에서 모든 자유 가군의 부분가군이 자유이면 환은 PID</td>
+<td>A</td>
+<td><a href="../index.html#a2s11">a2s11</a>, <a href="../index.html#a2s15--b001">a2s15--b001</a>. rank 1 정규 가군의 아이디얼에 가정을 적용. 정의역 조건을 먼저 확보한 뒤 PID를 결론내려야 함</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td><span class="math inline">\(\operatorname{Hom}(P,I)\)</span>의 injectivity; projective들의 텐서곱</td>
+<td>A</td>
+<td><a href="../index.html#a2s12--b001">a2s12--b001</a>, <a href="../index.html#a2s13--b001">a2s13--b001</a>, <a href="../index.html#a2s18--b011">a2s18--b011</a>, <a href="../index.html#a2s19--b006">a2s19--b006</a>. Tensor-Hom adjunction으로 완전함수들의 합성을 비교</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>정규 대수적 확대의 자동사상군과 고정체의 분리성·순수 비분리성</td>
+<td>B: 정의의 범위 보강</td>
+<td><a href="../index.html#s37--b012">s37--b012</a>, <a href="../index.html#s39--b002">s39--b002</a>, <a href="../index.html#s40">s40</a>, <a href="../index.html#s43">s43</a>. 원소의 유한 orbit 다항식과 켤레의 유일성으로 증명 가능. 유한 확대나 유한 군이라고 가정해서는 안 됨</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q6에는 유한성 가정이 없다. 다만 무한 Galois 대응이나 Krull topology를 새로 배워야 하는 문제도 아니다. 각 원소의 유한 orbit을 다루는 논증과 임의 대수적 확대에 대한 원소별 정의를 보충하면 된다.</p>
+<h3 id="ii-1">5.3. 2025-II</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>위수 15인 군의 순환성</td>
+<td>A</td>
+<td><a href="../index.html#s10">s10</a>, <a href="../index.html#s12">s12</a>. 두 Sylow 부분군의 유일성과 두 생성원의 위수 계산</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>두 다항식 몫환 사이 ring homomorphism의 개수</td>
+<td>E → A</td>
+<td><a href="../index.html#s24--b001">s24--b001</a>, <a href="../index.html#s24--b003">s24--b003</a>, <a href="../index.html#s34--b013">s34--b013</a>, <a href="../index.html#s33">s33</a>. 1 보존 관례에 따라 답이 달라짐. 이론 부족은 아님</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td><span class="math inline">\(\mathbb C(t)\)</span> 위 <span class="math inline">\(x^3+t^2x+t\)</span>의 기약성과 Galois 군</td>
+<td>A</td>
+<td><a href="../index.html#s32--b004">s32--b004</a>, <a href="../index.html#s33--b001">s33--b001</a>, <a href="../index.html#s45--b019">s45--b019</a>. <span class="math inline">\(t\)</span>-Eisenstein과 판별식의 제곱 여부</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Torsion 아벨군들의 colimit; torsion이 아닌 limit의 구성</td>
+<td>A</td>
+<td><a href="../index.html#a2s17">a2s17</a>, <a href="../index.html#s21--b009">s21--b009</a>. colimit는 직합의 quotient로, limit 반례는 <span class="math inline">\(\mathbb Z_p\)</span>로 처리</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>군의 lifting property로부터 아벨화가 자유임을 증명</td>
+<td>B</td>
+<td><a href="../index.html#s22--b001">s22--b001</a>, <a href="../index.html#s13--b006">s13--b006</a>, <a href="../index.html#a2s12--b001">a2s12--b001</a>로 아벨화의 projectivity까지 감. 임의 rank 자유 아벨군의 부분군 정리가 빠진 마지막 단계</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>모든 가군 injective ⇔ 모든 가군 projective</td>
+<td>A</td>
+<td><a href="../index.html#a2s09--b016">a2s09--b016</a>, <a href="../index.html#a2s12--b001">a2s12--b001</a>, <a href="../index.html#a2s13--b001">a2s13--b001</a>. 모든 short exact sequence의 splitting 조건으로 비교</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q3의 판별식은 <span class="math inline">\(-t^2(4t^4+27)\)</span>이다. <span class="math inline">\(\mathbb C[t]\)</span>의 인수 지수의 짝홀로 <span class="math inline">\(\mathbb C(t)\)</span>에서 제곱이 아님을 확인할 수 있다. 유리함수체라는 이유만으로 새 Galois 이론이 필요한 것은 아니다.</p>
+<p>Q6을 위해 모든 가군이 semisimple인 환을 분류하거나 Artin-Wedderburn 정리까지 도입할 필요는 없다.</p>
+<h3 id="i-1">5.4. 2026-I</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>요구하는 개념</th>
+<th>판정</th>
+<th>현재 근거와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>이전 소수들의 곱보다 큰 소수들을 이용한 가해군 귀납</td>
+<td>A</td>
+<td><a href="../index.html#s08--b007">s08--b007</a>, <a href="../index.html#s10--b001">s10--b001</a>, <a href="../index.html#s13--b012">s13--b012</a>. 최대 소수의 Sylow 부분군이 유일함을 보인 뒤 몫에 귀납</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td><span class="math inline">\(\mathbb Z[x,y]/(y(x^2+1)-1)\)</span>의 UFD성과 비-PID성</td>
+<td>(a) B: 보존 보조정리 / (b) A</td>
+<td><a href="../index.html#s26--b006">s26--b006</a>, <a href="../index.html#s32--b004">s32--b004</a>, <a href="../index.html#s30">s30</a>. <span class="math inline">\(\mathbb Z[x,1/(x^2+1)]\)</span>로 식별한 뒤 UFD 국소화 보존을 적용; 비-PID는 <span class="math inline">\((2,x)\)</span>로 확인</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>소수 차수 기약식의 Galois 군이 순환 또는 비아벨</td>
+<td>A</td>
+<td><a href="../index.html#s45--b017">s45--b017</a>, <a href="../index.html#s06">s06</a>. 충실한 추이적 아벨 작용이면 점 안정자가 자명해 위수가 그 소수가 됨</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Flat 가군의 텐서제곱·직합 및 자유 가군에서 flat 가군으로 가는 전사의 kernel</td>
+<td>A</td>
+<td><a href="../index.html#a2s18--b009">a2s18--b009</a>, <a href="../index.html#a2s19--b001">a2s19--b001</a>, <a href="../index.html#a2s19--b006">a2s19--b006</a>, <a href="../index.html#a2s19--b015">a2s19--b015</a>. (c)는 이미 있는 short exact sequence 정리의 직접 적용</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Torsion 가군의 direct/inverse limit</td>
+<td>A</td>
+<td><a href="../index.html#a2s17">a2s17</a>, <a href="../index.html#s21--b009">s21--b009</a>. 전자는 원소의 유한 support와 소멸자들의 곱; 후자는 <span class="math inline">\(\mathbb Z_p\)</span> 반례</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>대수적으로 독립인 원소들의 거듭제곱과 적분성의 추이성</td>
+<td>A</td>
+<td><a href="../index.html#a2s24">a2s24</a>, <a href="../index.html#a2s22--b001">a2s22--b001</a>, <a href="../index.html#a2s22--b011">a2s22--b011</a>. 지수에 <span class="math inline">\(n\)</span>을 곱하는 다항식 대입은 단사이고, 두 원소는 더 작은 환 위 monic 식을 만족</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q2(b)에서 <span class="math inline">\((2,x+1)\)</span>을 반례로 쓰면 안 된다. 그 아이디얼에는 이 환에서 역원이 된 <span class="math inline">\(x^2+1\)</span>이 들어가 전체 환이 된다. <span class="math inline">\((2,x)\)</span>는 <span class="math inline">\(x=0\)</span>과 mod 2를 사용해 proper임을 확인할 수 있는 적절한 예다.</p>
+<h2 id="문제의-가정관례와-원문-오류">6. 문제의 가정·관례와 원문 오류</h2>
+<h3 id="ii-q4a-projective-부분가군과-direct-summand의-혼동">6.1. 2024-II Q4(a): projective 부분가군과 direct summand의 혼동</h3>
+<p>원문은 왼쪽 정규 가군 <span class="math inline">\(R\)</span>의 projective 부분가군 <span class="math inline">\(P\)</span>가 멱등원 <span class="math inline">\(e\)</span>에 대해 <span class="math inline">\(P=Re\)</span>라고 주장한다. <strong>문자 그대로는 거짓이다.</strong></p>
+<p>반례는 <span class="math inline">\(R=\mathbb Z\)</span>, <span class="math inline">\(P=2\mathbb Z\)</span>다. <span class="math inline">\(P\cong\mathbb Z\)</span>는 자유이므로 projective다. 그러나 <span class="math inline">\(\mathbb Z\)</span>의 멱등원은 0과 1뿐이므로 <span class="math inline">\(\mathbb Ze\)</span>는 0 또는 <span class="math inline">\(\mathbb Z\)</span>이며 <span class="math inline">\(2\mathbb Z\)</span>가 될 수 없다.</p>
+<p>올바른 표준 명제는 “<span class="math inline">\(P\)</span>가 <span class="math inline">\(R\)</span>의 direct summand이면 <span class="math inline">\(P=Re\)</span>인 멱등원이 존재한다”이다. 또는 <span class="math inline">\(R/P\)</span>가 projective라고 가정하면 short exact sequence가 split되어 같은 결론을 얻는다. 위키의 <a href="../index.html#a2s12--b001">a2s12--b001</a>은 projective가 <strong>어떤 자유 가군의</strong> direct summand임을 말하며, 주어진 모든 포함사상이 split한다는 뜻이 아니다. Q4(b)의 주어진 직합 분해에는 이 문제가 없다.</p>
+<p>이 문항은 개념을 더 넣어서 원문 그대로 증명할 수 있는 종류의 공백이 아니다. 출제 원문의 수정 여부를 확인해야 한다.</p>
+<h3 id="문제은행-l6-유한-차원-가정의-누락">6.2. 문제은행 L6: 유한 차원 가정의 누락</h3>
+<p>비퇴화는 <span class="math inline">\(V\to V^*\)</span>의 단사성을 뜻할 뿐, 무한 차원에서 전사성을 보장하지 않는다.</p>
+<p>예를 들어 <span class="math inline">\(V=\bigoplus_{i\ge1}Ke_i\)</span>에 표준 dot product를 주면 비퇴화다. 유한 support 벡터의 좌표를 모두 더하는 선형함수는 잘 정의되지만, 이를 나타내려면 모든 좌표가 1인 벡터가 필요하여 <span class="math inline">\(V\)</span>에 속하지 않는다.</p>
+<p>“<span class="math inline">\(V\)</span>가 유한 차원” 또는 “pairing이 perfect”를 가정하면 된다. 이 차이는 <a href="../index.html#s20--b003">s20--b003</a>, <a href="../index.html#s20--b005">s20--b005</a>에 이미 다루어져 있으므로 위키의 누락으로 세지 않는다.</p>
+<h3 id="그-밖에-명시할-가정과-관례">6.3. 그 밖에 명시할 가정과 관례</h3>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>문항</th>
+<th>확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G5</td>
+<td>비자명한 유한 <span class="math inline">\(p\)</span>-군으로 명시. 자명군은 예외</td>
+</tr>
+<tr>
+<td>R7(b)</td>
+<td>0 가군은 projective이면서 injective이므로 nonzero 조건 필요</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>표시된 <span class="math inline">\(R\)</span>-가군 동형은 가환환 관례 또는 적절한 bimodule 구조 아래에서 사용</td>
+</tr>
+<tr>
+<td>F10</td>
+<td><span class="math inline">\(F\)</span>를 선택할 수 있는지, 주어진 임의의 <span class="math inline">\(F\)</span> 위 유한 Galois 실현을 묻는지 불명확</td>
+</tr>
+<tr>
+<td>2024-II Q6</td>
+<td>단순 가군은 표준 관례대로 0이 아닌 가군으로 해석</td>
+</tr>
+<tr>
+<td>2025-I Q6</td>
+<td>“정규 확대”는 대수적 확대라는 표준 관례를 사용. 유한 확대라고 제한하지 않기</td>
+</tr>
+<tr>
+<td>2025-II Q2</td>
+<td>Ring homomorphism이 1을 보존하는지 명시</td>
+</tr>
+</tbody>
+</table></div>
+<p>F10에서 밑체를 선택할 수 있다면, <span class="math inline">\(E=k(t_1,\ldots,t_n)\)</span>에 변수 치환으로 <span class="math inline">\(S_n\)</span>을 작용시키고 <span class="math inline">\(F=E^{S_n}\)</span>로 두어 <a href="../index.html#s45--b013">s45--b013</a>을 적용할 수 있다. 반대로 <strong>주어진 임의의 <span class="math inline">\(F\)</span> 위 유한 Galois 확대</strong>라는 해석은 그대로는 성립하지 않는다. 예를 들어 <span class="math inline">\(F=\mathbb C\)</span>이면 <span class="math inline">\(n\ge2\)</span>에 대한 그런 확대가 없다. 따라서 이 문항을 곧바로 “일반 inverse Galois theory가 빠졌다”는 근거로 사용하지 않았다.</p>
+<p>2025-II Q2는 위키의 1 보존 관례에서는 0개다. 이차체가 삼차체로 단위원 보존 매장될 수 없다는 차수 논증으로 충분하다. 1 보존을 요구하지 않으면 CRT 분해에서 영사상과 두 비단위원 보존 사상으로 3개가 된다. 이는 관례에 따른 차이다.</p>
+<h3 id="위키의-기존-교정-노트도-함께-읽어야-하는-부분">6.4. 위키의 기존 교정 노트도 함께 읽어야 하는 부분</h3>
+<ul>
+<li><a href="../index.html#s05">s05</a>의 일반 대각행렬과 스칼라행렬의 혼동, <a href="../index.html#s13">s13</a>의 아벨화 사상·가해열 인덱스 오류는 현재 교정 노트에 설명되어 있다.</li>
+<li><a href="../index.html#s30">s30</a>의 PID 정의에는 원문에서 domain 조건이 빠져 있고, <a href="../index.html#s33">s33</a>의 원분다항식 기약성 논증에는 보완이 필요하다. 기존 교정 노트 또는 직접 Eisenstein 논증을 사용한다.</li>
+<li><a href="../index.html#a2s14">a2s14</a>의 dual exact sequence는 화살표 순서에 대한 기존 교정을 반영해야 한다.</li>
+<li><a href="../index.html#a2s29">a2s29</a>의 radical 교집합 명제는 원문 증명에 논리적 공백이 있지만, 기존 교정 노트에 국소화와 소 아이디얼을 사용하는 올바른 역방향 증명이 있다. 이 교정을 포함하면 R5에 필요한 개념과 증명은 충족된다.</li>
+<li><a href="../index.html#s10--b001">s10--b001</a>의 “order dividing <span class="math inline">\(p\)</span>”는 의도상 “order divisible by <span class="math inline">\(p\)</span>”여야 한다. 증명과 학습 가이드에는 올바른 Sylow 조건이 있으나, 해당 본문 오기는 별도 정정 대상으로 남아 있다.</li>
+<li><a href="../index.html#a2s22--b030">a2s22--b030</a>의 실제 내용은 lying-over다. 일반 사상에 대해서는 대상 소 아이디얼이 kernel을 포함해야 한다. R12처럼 실제 포함 <span class="math inline">\(R\subset S\)</span>인 경우에는 문제가 없다.</li>
+</ul>
+<p>이는 이번 보고서에서 위키를 수정했다는 뜻이 아니다. 정리의 잘못된 원문을 그대로 적용하여 충족도를 과대평가하지 않기 위한 주의사항이다.</p>
+<h2 id="이번-자료만으로-필수-추가라고-판단하지-않은-내용">7. 이번 자료만으로 필수 추가라고 판단하지 않은 내용</h2>
+<ul>
+<li>Maschke, Schur, 일반 기약표현의 character orthogonality와 character table: 현재 본격적인 전개는 없지만, 제공된 문제는 이를 요구하지 않는다. G9의 1차원 character 문제는 기존 아벨화·유한 아벨군 쌍대성으로 충분하다.</li>
+<li>Resultants: <a href="../index.html#a2s28">a2s28</a>이 source stub인 것은 사실이지만, 이 PDF들에는 resultant 정리가 반드시 필요한 문제가 없다.</li>
+<li>무한 Galois 이론의 Krull topology, 일반 Ext/Tor 이론, semisimple ring의 구조 분류: 이번 문항들은 더 짧은 기존 보편성·완전성·고정체 논증으로 처리할 수 있다.</li>
+<li>중간값정리·Rolle 정리·미분을 쓰는 실근 개수 판정: R9(c), F11의 선행 지식으로 표시하되, 이를 위해 대수 위키에 해석학 장 전체를 새로 만들 필요는 없다.</li>
+</ul>
+<h2 id="위키-보강-작업안">8. 위키 보강 작업안</h2>
+<ol type="1">
+<li>선형대수 보충 장을 먼저 만든다: 연산자 다항식과 분해 / 삼각화와 동시 대각화 / 실대칭 스펙트럼 정리 / 행렬의 다항식 함수와 제곱근.</li>
+<li>환·가군 장에 Noetherian 가군·Cohen / 일반형 Nakayama / 형식적 멱급수 기본 성질을 넣는다. 이미 있는 radical 정리와 보완 증명은 중복 추가하지 않고 찾아가기 쉽게 연결한다.</li>
+<li>자유 가군 장에 임의 rank 정리를 추가하고 유한 rank 버전과 적용 범위를 구별한다.</li>
+<li>기존 절 끝에 국소화의 보존 성질, 단순 가군, 멱등원, flatness와 torsion limit의 짧은 응용을 연결한다.</li>
+<li>문제의 가정·관례와 위키의 교정 사항을 먼저 정리한 뒤 해당 용어들을 정의 링크·concept index에 등록한다.</li>
+</ol>
+<p>이번 점검에서는 위키 본문이나 GitHub를 변경하지 않았다. 위 항목들은 향후 추가할 <strong>개념·정리와 설명의 목록</strong>이며, 삭제해 둔 Exercise/Solutions 절을 되살릴 필요는 없다.</p>
+  </main>
+</body>
+</html>

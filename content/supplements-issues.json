@@ -1,0 +1,142 @@
+[
+  {
+    "section": "supp01",
+    "original": "The supplementary Grothendieck-group subsection uses stable isomorphism after adding different free summands as its definition of $K_0$.",
+    "correction": "The group $K_0(A)$ has generators $[P]$ for finitely generated projectives and relations $[P\\oplus Q]=[P]+[Q]$. The map from the free abelian group on relations to the free abelian group on generators has image the relation subgroup and need not be injective. Allowing different finite free summands on the two sides kills $[A]$ and gives the quotient $K_0(A)/\\mathbb Z[A]$.",
+    "reason": "Over a field, ordinary $K_0$ records dimension, whereas the source's stable-free equivalence identifies all finite-dimensional vector spaces.",
+    "target": "supp01--original"
+  },
+  {
+    "section": "supp01",
+    "target": "supp01--b002",
+    "original": "The displayed Hom sequence ends in a surjection for every module $N$.",
+    "correction": "For every $N$, the sequence $0\\to\\mathrm{Hom}(N,M^{\\prime})\\to\\mathrm{Hom}(N,M)\\to\\mathrm{Hom}(N,M^{\\prime\\prime})$ is exact. Surjectivity of the last map for every short exact sequence characterizes projective $N$.",
+    "reason": "For $N=\\mathbb Z/2$, the identity of $N$ does not lift along $\\mathbb Z\\to N$."
+  },
+  {
+    "section": "supp01",
+    "target": "supp01--b013",
+    "original": "The factorization induction drops its last prime factor, and the last implication calls $R$ algebraically closed.",
+    "correction": "Choose the product of primes inside $(b)$ with minimal length, so that deleting its first factor leaves a product outside $(b)$. In the later induction, multiply the factorization of $IP_r^{-1}$ by $P_r$ to recover $I$. The closure property proved in the final implication is integral closedness in the fraction field.",
+    "reason": "If $x$ in the fraction field is integral, $J=R[x]$ is a nonzero fractional ideal and $J^2=J$. Multiplication by its fractional ideal inverse gives $J=R$."
+  },
+  {
+    "section": "supp01",
+    "target": "supp01--b021",
+    "original": "The upper lattice is constructed using a least common multiple in a Dedekind domain.",
+    "correction": "Expand each generator in the chosen basis of $K\\otimes_R M$ and let $b$ be the product of all nonzero denominators. Then $F\\subseteq M\\subseteq b^{-1}F$.",
+    "reason": "Clearing all the finitely many denominators requires only a common multiple. A Dedekind domain need not admit least common multiples of elements."
+  },
+  {
+    "section": "supp01",
+    "target": "supp01--b023",
+    "original": "The proof assumes that removing one generator lowers the rank by one and leaves a torsion-free quotient.",
+    "correction": "Embed $M$ in a finite free lattice as in the preceding theorem. If $M\\ne0$, some coordinate has nonzero image, an ideal $J$ of $R$. This ideal is projective, so the surjection $M\\to J$ splits. Its kernel is finitely generated and torsion-free of rank one less. Induction on rank gives the decomposition.",
+    "reason": "The kernel of this particular map has quotient $J\\subseteq R$. Arbitrary submodules of a torsion-free module can have torsion quotients."
+  },
+  {
+    "section": "supp01",
+    "target": "supp01--b025",
+    "original": "$K_0(R)\\simeq\\mathrm{Pic}(R)$.",
+    "correction": "For a Dedekind domain, rank and determinant give $K_0(R)\\simeq\\mathbb Z\\oplus\\mathrm{Pic}(R)$. The rank-zero subgroup is isomorphic to $\\mathrm{Pic}(R)$.",
+    "reason": "An ideal summand records the determinant class. The class of a free module also records its rank. Over $\\mathbb Z$ the Picard group is trivial but $[\\mathbb Z]$ generates $K_0(\\mathbb Z)$."
+  },
+  {
+    "section": "supp02",
+    "original": "The theorem writes $q\\circ\\tilde\\pi=\\pi$ and uses a module $I$ in the splitting criterion for $Q$.",
+    "correction": "For a monomorphism $q:M^\\prime\\to M$, every map $\\pi:M^\\prime\\to Q$ extends to a map $\\tilde\\pi:M\\to Q$ with $\\tilde\\pi\\circ q=\\pi$. Equivalently every short exact sequence beginning with $0\\to Q\\to M$ splits.",
+    "reason": "The inclusion is applied first, followed by the extension into the fixed module.",
+    "target": "supp02--b001"
+  },
+  {
+    "section": "supp02",
+    "target": "supp02--b005",
+    "original": "Every finite abelian group is said to fail divisibility.",
+    "correction": "The trivial group is divisible. In a nonzero finite abelian group $G$, multiplication by $|G|$ is zero and fails to be surjective.",
+    "reason": "Divisibility requires surjectivity for each positive integer."
+  },
+  {
+    "section": "supp02",
+    "target": "supp02--b007",
+    "original": "The extension step chooses an arbitrary multiple of $x$ in the subgroup and considers only countable chains.",
+    "correction": "Partially order all extensions of the given map by restriction. The union of any chain is an extension, so take a maximal one on $N$. For $x\\notin N$, let $\\{j\\in\\mathbb Z:jx\\in N\\}=k\\mathbb Z$ with $k\\ge0$. For $k>0$ choose $q$ with $kq=f(kx)$, and for $k=0$ use $q=0$. The formula $f(n+jx)=f(n)+jq$ extends the map, a contradiction.",
+    "reason": "All relations on the new generator are multiples of the least positive relation when one exists. Zorn’s lemma requires upper bounds for chains of arbitrary cardinality."
+  },
+  {
+    "section": "supp02",
+    "target": "supp02--b012",
+    "original": "The proof tests a surjection $X\\to Y$ in the first argument of Hom.",
+    "correction": "Test an inclusion $X\\hookrightarrow Y$. Restriction $\\mathrm{Hom}_{\\mathbb Z}(Y,T)\\to\\mathrm{Hom}_{\\mathbb Z}(X,T)$ is surjective because $T$ is divisible and hence injective. The preceding adjunction identifies this map with restriction into $\\mathrm{Hom}_{\\mathbb Z}(A,T)$ over $A$.",
+    "reason": "Injectivity is the extension of maps from submodules."
+  },
+  {
+    "section": "supp02",
+    "target": "supp02--b014",
+    "original": "The character group with values in the rational numbers modulo the integers is identified with the Pontryagin dual for arbitrary abelian groups.",
+    "correction": "Here $M^\\wedge=\\mathrm{Hom}_{\\mathbb Z}(M,\\mathbb Q/\\mathbb Z)$ is the algebraic character group. For a discrete group the Pontryagin dual uses circle-valued characters, with the compact-open topology.",
+    "reason": "For $M=\\mathbb Z$, the target of the algebraic character group is countable, while evaluation at $1$ identifies the Pontryagin dual with the whole circle."
+  },
+  {
+    "section": "supp02",
+    "target": "supp02--b017",
+    "original": "The proof takes a free module mapping onto $M^\\wedge$ and writes $A^\\wedge=\\mathrm{Hom}(A,\\mathbb Q/\\mathbb Q)$.",
+    "correction": "For a left $A$-module $M$, its character group is a right $A$-module via $(\\chi a)(m)=\\chi(am)$. Choose a free right module $F$ surjecting onto $M^\\wedge$. Dualizing embeds $M^{\\wedge\\wedge}$ in $F^\\wedge$, a product of copies of $\\mathrm{Hom}_{\\mathbb Z}(A,\\mathbb Q/\\mathbb Z)$.",
+    "reason": "Each factor is injective as a left module by the preceding adjunction. Extensions into a product are obtained coordinate by coordinate."
+  },
+  {
+    "section": "supp03",
+    "target": "supp03--b005",
+    "original": "The transitivity proof calls the integral closure $B$ algebraically closed.",
+    "correction": "Each $\\sigma(x)$ belongs to $B$ because $\\sigma(B)=B$. Their product belongs to $B$ and is fixed by $G$, so it belongs to $B\\cap K=A$.",
+    "reason": "The last equality uses the integral closedness of $A$ in $K$."
+  },
+  {
+    "section": "supp03",
+    "target": "supp03--b010",
+    "original": "The norm is indexed by a quotient drawn as a Galois group, and distinct contractions are assumed.",
+    "correction": "The left cosets of $D_{\\mathfrak P}$ index the embeddings of $L^{\\rm dec}$ over $K$. Primes of $B$ over $\\mathfrak P\\cap B^{\\rm dec}$ form one orbit under $D_{\\mathfrak P}$ by the transitivity proposition applied to $L/L^{\\rm dec}$. This orbit is the singleton $\\{\\mathfrak P\\}$.",
+    "reason": "This proves that the other contractions differ from $\\mathfrak P\\cap B^{\\rm dec}$, as required by the Chinese remainder argument. The stabilizer need not be normal in $G$."
+  },
+  {
+    "section": "supp03",
+    "target": "supp03--b011",
+    "original": "The reduction of an arbitrary automorphism is treated as an automorphism of the same residue field.",
+    "correction": "An element $\\sigma\\in G$ gives an isomorphism $B/\\mathfrak P\\to B/\\sigma\\mathfrak P$. It acts on $B/\\mathfrak P$ when $\\sigma\\in D_{\\mathfrak P}$.",
+    "reason": "Changing a representative by an element of the prime changes its image by an element of the conjugate prime."
+  },
+  {
+    "section": "supp03",
+    "target": "supp03--b013",
+    "original": "The reduced polynomial is written as a sum of linear factors, and the argument assumes the normal residue extension is separable.",
+    "correction": "Reduction gives $\\bar f(X)=\\prod_i(X-\\bar x_i)$. After passing to the decomposition field as in the proof, choose a primitive element of the maximal separable residue subextension. Lift it to $x\\in B$. Every conjugate of its residue is the reduction of a conjugate of $x$, by the displayed product. Thus every residue automorphism agrees with some element of $D_{\\mathfrak P}$ on that generator.",
+    "reason": "The separable subextension is finite (each of its finite simple subextensions has degree bounded by $|G|$). The remaining residue extension is purely inseparable, so agreement on the separable subextension determines the automorphism everywhere."
+  },
+  {
+    "section": "supp04",
+    "target": "supp04--b006",
+    "original": "The first line calls the integral closure $A$ algebraically closed.",
+    "correction": "The ring $A$ is integrally closed in $K$. If $x\\in K$ is integral over $A$, transitivity of integrality makes it integral over $R$, hence $x\\in A$.",
+    "reason": "Integral closedness in the fraction field is the property required in the definition of a Dedekind domain."
+  },
+  {
+    "section": "supp04",
+    "target": "supp04--b012",
+    "original": "The remark identifies $|I_{\\mathfrak P}|=e$ and $[D_{\\mathfrak P}:I_{\\mathfrak P}]=f$ for every residue extension.",
+    "correction": "Write $f=f_{\\rm sep}f_{\\rm insep}$ for the residue degree. Then $[D_{\\mathfrak P}:I_{\\mathfrak P}]=f_{\\rm sep}$ and $|I_{\\mathfrak P}|=e f_{\\rm insep}$. The displayed equalities in the lecture hold for separable residue extensions, including those of number fields.",
+    "reason": "The decomposition group acts through the full automorphism group of the normal residue extension, of order $f_{\\rm sep}$. The fundamental identity gives $|D_{\\mathfrak P}|=ef$."
+  },
+  {
+    "section": "supp04",
+    "original": "The quadratic-integer example assigns $\\mathbb Z[\\sqrt d]$ to $d\\equiv1\\pmod4$ and $\\mathbb Z[(1+\\sqrt d)/2]$ to $d\\equiv2,3\\pmod4$.",
+    "correction": "For a square-free integer $d\\ne 1$, the ring of integers of $\\mathbb Q(\\sqrt d)$ is $\\mathbb Z[(1+\\sqrt d)/2]$ when $d\\equiv1\\pmod4$, and $\\mathbb Z[\\sqrt d]$ when $d\\equiv2,3\\pmod4$.",
+    "reason": "The cases are reversed. The element $(1+\\sqrt d)/2$ has monic polynomial $T^2-T+(1-d)/4$, whose constant term is integral exactly in the first congruence case.",
+    "target": "supp04--b014"
+  },
+  {
+    "section": "supp04",
+    "original": "The proof of Fermat's sum-of-two-squares theorem calls $\\mathbb Q(i)$ a principal ideal domain before using prime-ideal factorization.",
+    "correction": "The relevant principal ideal domain is the Gaussian integer ring $\\mathbb Z[i]$, which is Euclidean for the norm $a+bi\\mapsto a^2+b^2$.",
+    "reason": "The ideals and their generators in the argument belong to the ring of integers $\\mathbb Z[i]$. The field $\\mathbb Q(i)$ has only the zero and unit ideals, so its ideal theory cannot provide the displayed factorization of $(p)$.",
+    "target": "supp04--b016"
+  }
+]

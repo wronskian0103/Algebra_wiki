@@ -1,122 +1,366 @@
 [
   {
+    "section": "s01",
+    "target": "s01--b003",
+    "original": "The generator map is called an identity map, and the homomorphism condition mentions only multiplication.",
+    "correction": "The map $i:X\\to\\mathrm{str}(X)$ sends a letter to its one-letter word. For any $f:X\\to M$, its unique monoid extension sends the empty word to $1_M$ and $x_1\\cdots x_n$ to $f(x_1)\\cdots f(x_n)$. The middle object labeled $A$ in the diagram is $\\mathrm{str}(X)$.",
+    "reason": "Concatenation forces the value on every nonempty word. Preservation of the identity fixes the remaining value, including when $X$ is empty."
+  },
+  {
     "section": "s02",
     "original": "If $n=1$, $GL(n,\\Z/p\\Z)$ is equivalent to $\\Z/p\\Z$",
     "correction": "$\\mathrm{GL}(1,\\mathbb F_p)=\\mathbb F_p^\\times$, which has $p-1$ elements.",
-    "reason": "A 1-by-1 matrix is invertible if and only if its entry is nonzero. Its order already differs from that of the additive group $\\mathbb Z/p\\mathbb Z$."
+    "reason": "A 1-by-1 matrix is invertible if and only if its entry is nonzero. Its order already differs from that of the additive group $\\mathbb Z/p\\mathbb Z$.",
+    "target": "s02--b008"
   },
   {
     "section": "s02",
     "original": "Concluding that $H$ is a subgroup from $x,y\\in H\\implies xy^{-1}\\in H$ alone",
     "correction": "The subgroup criterion must include the condition $H\\ne\\varnothing$.",
-    "reason": "The empty set satisfies the implication vacuously, but is not a group because it contains no identity."
+    "reason": "The empty set satisfies the implication vacuously, but is not a group because it contains no identity.",
+    "target": "s02--b010"
   },
   {
     "section": "s02",
     "original": "$\\mu_n(\\C)=\\{e^{i\\frac{2m}{n\\pi}}:m=0,1,\\dots,n-1\\}$",
     "correction": "$\\mu_n(\\mathbb C)=\\{e^{2\\pi im/n}:m=0,1,\\ldots,n-1\\}$, with generator $e^{2\\pi i/n}$.",
-    "reason": "The arguments of the nth roots of unity are $2\\pi m/n$. The $\\pi$ in the denominator of the original expression belongs in the numerator."
+    "reason": "The arguments of the nth roots of unity are $2\\pi m/n$. The $\\pi$ in the denominator of the original expression belongs in the numerator.",
+    "target": "s02--b015"
   },
   {
     "section": "s03",
     "original": "Therefore $\\ker(\\alpha)=1$ (the final sentence of the proof that the kernel is a subgroup)",
     "correction": "Therefore $\\ker(\\alpha)\\le G$.",
-    "reason": "Not every homomorphism has trivial kernel. The proof establishes closure under multiplication and inverses, together with the presence of the identity."
+    "reason": "Not every homomorphism has trivial kernel. The proof establishes closure under multiplication and inverses, together with the presence of the identity.",
+    "target": "s03--b011"
   },
   {
     "section": "s03",
     "original": "Taking $k$ to be an arbitrary field but writing the determinant homomorphism as $G\\to\\mathbb R^\\times$",
     "correction": "The codomain should be $k^\\times$. Moreover, the example of nonnormality using a diagonal entry of $2$ applies as written only over fields where $2\\ne0,1$.",
-    "reason": "The determinant takes values in the original field. Over $k=\\mathbb F_2$, the displayed matrix is not invertible, and the diagonal subgroup itself is trivial."
+    "reason": "The determinant takes values in the original field. Over $k=\\mathbb F_2$, the displayed matrix is not invertible, and the diagonal subgroup itself is trivial.",
+    "target": "s03--b015"
+  },
+  {
+    "section": "s04",
+    "target": "s04--b008",
+    "original": "Only one inclusion of cosets is justified in the forward implication.",
+    "correction": "Normality yields $ghg^{-1}\\in H$ for each $h\\in H$, so $gH\\subseteq Hg$. Apply normality with $g^{-1}$ to get $g^{-1}hg\\in H$ and $hg=g(g^{-1}hg)\\in gH$.",
+    "reason": "Conjugation by $g$ maps $H$ onto itself because conjugation by $g^{-1}$ is its inverse."
   },
   {
     "section": "s04",
     "original": "If $xH=yH$, then $xy^{-1}\\in H$",
     "correction": "The general criterion for $xH=yH$ is $x^{-1}y\\in H$, or equivalently $y^{-1}x\\in H$.",
-    "reason": "The inverse is on the wrong side in this criterion for left cosets. The condition $xy^{-1}\\in H$ is not valid without an additional hypothesis such as normality of $H$."
+    "reason": "The inverse is on the wrong side in this criterion for left cosets. The condition $xy^{-1}\\in H$ is not valid without an additional hypothesis such as normality of $H$.",
+    "target": "s04--b015"
+  },
+  {
+    "section": "s04",
+    "target": "s04--b016",
+    "original": "The index is described as the cardinality of the cosets of $H$.",
+    "correction": "The index $[G:H]$ is the cardinality of the set $G/H$ of left cosets. Each individual coset has cardinality $|H|$.",
+    "reason": "Left multiplication by $g$ gives a bijection $H\\to gH$. The number of such cosets is a separate quantity."
+  },
+  {
+    "section": "s04",
+    "target": "s04--b021",
+    "original": "The order of $g$ is defined only by a least positive $n$ with $g^n=1$.",
+    "correction": "When no positive power of $g$ is the identity, $g$ has infinite order.",
+    "reason": "The order equals the cardinality of $\\langle g\\rangle$ in both the finite and infinite cases."
+  },
+  {
+    "section": "s04",
+    "target": "s04--b031",
+    "original": "The quotient uniqueness proof applies $\\pi$ to $G/N$ and cancels $\\pi'$ using injectivity.",
+    "correction": "Both quotient maps have domain $G$ and kill $N$. The universal properties give maps $u:G/N\\to G'$ and $v:G'\\to G/N$ with $u\\pi=\\pi'$ and $v\\pi'=\\pi$. Then $vu$ and the identity both factor $\\pi$ through $\\pi$, so uniqueness gives $vu=1$. Applying the same argument to $\\pi'$ gives $uv=1$.",
+    "reason": "A quotient map can have a nontrivial kernel. Uniqueness of factorization proves both identities without any injectivity assumption."
+  },
+  {
+    "section": "s05",
+    "target": "s05--b004",
+    "original": "The proposed right conjugation action is $x\\cdot g=gxg^{-1}$.",
+    "correction": "Right conjugation is $x\\cdot g=g^{-1}xg$.",
+    "reason": "This gives $(x\\cdot g)\\cdot h=h^{-1}g^{-1}xgh=x\\cdot(gh)$."
   },
   {
     "section": "s05",
     "original": "$DMD^{-1}=M$ for every diagonal matrix $D$ and every $M\\in\\mathrm{GL}(2,\\mathbb C)$",
-    "correction": "This holds for every invertible scalar matrix $D=\\lambda I$.",
-    "reason": "A general diagonal matrix does not commute with every invertible matrix. For example, $\\operatorname{diag}(2,1)$ does not commute with a nonidentity upper unitriangular matrix."
+    "correction": "For conjugation on the elements of $G=\\mathrm{GL}(2,\\mathbb C)$ the action homomorphism has codomain $\\mathrm{Perm}(G)$. Its kernel consists of the invertible scalar matrices $\\lambda I$.",
+    "reason": "A general diagonal matrix does not commute with every invertible matrix. For example, $\\operatorname{diag}(2,1)$ does not commute with a nonidentity upper unitriangular matrix.",
+    "target": "s05--b007"
+  },
+  {
+    "section": "s06",
+    "target": "s06--b003",
+    "original": "The action of $\\mathrm{GL}(V)$ on $V$ always has two orbits.",
+    "correction": "For $V\\ne0$ the orbits are $\\{0\\}$ and $V\\setminus\\{0\\}$. For $V=0$ there is one orbit.",
+    "reason": "An orbit is nonempty. In a nonzero space, each nonzero vector extends to a basis, so an invertible linear map can carry it to any other nonzero vector."
+  },
+  {
+    "section": "s06",
+    "target": "s06--b004",
+    "original": "Transitivity is equivalent to the pairwise condition for any $G$-set $X$.",
+    "correction": "Assume $X$ is nonempty when using the definition of transitivity as having exactly one orbit.",
+    "reason": "If $X$ is empty, the condition on all pairs holds vacuously and there are no orbits."
   },
   {
     "section": "s06",
     "original": "Placing the nonidentity upper and lower unitriangular matrices and $\\left(\\begin{smallmatrix}0&1\\\\1&0\\end{smallmatrix}\\right)$ in separate conjugacy orbits in $\\mathrm{GL}(2,\\mathbb F_2)$",
     "correction": "These three matrices form a single conjugacy class, so the conjugacy class sizes are $1,3,2$.",
-    "reason": "All three are nonidentity matrices of order 2. Under $\\mathrm{GL}(2,\\mathbb F_2)\\simeq S_3$, they correspond to the conjugacy class of the three transpositions."
+    "reason": "All three are nonidentity matrices of order 2. Under $\\mathrm{GL}(2,\\mathbb F_2)\\simeq S_3$, they correspond to the conjugacy class of the three transpositions.",
+    "target": "s06--b015"
   },
   {
-    "section": "s12",
-    "original": "For $\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/6\\mathbb Z$, there are 24 conjugacy classes when $t=6$, 18 when $t=2,4$, and 6 when $t=3,5$",
-    "correction": "For $t=1,6,(2,4),(3,5)$, the numbers of conjugacy classes are respectively $42,15,10,7$.",
-    "reason": "If $d=\\operatorname{ord}_{\\mathbb F_7^\\times}(t)$, each of the $6/d$ layers with $t^h=1$ contributes $1+6/d$ conjugacy classes. Each of the remaining $6-6/d$ layers contributes one class. The total is therefore $6+(6/d)^2$."
+    "section": "s07",
+    "target": "s07--b002",
+    "original": "The example writes a disjoint union of cosets $xG$ and calls $1,3,3,1,2,2$ the orders of the representatives.",
+    "correction": "Use the conjugacy classes of the six displayed representatives. Their class sizes, in the displayed order, are $1,3,3,1,2,2$. Their element orders are $1,2,2,2,3,6$.",
+    "reason": "Conjugation preserves the diagonal. With unequal diagonal entries, the three possible upper-right entries form one class. With equal diagonal entries, the scalar matrix is central and the two nonzero upper-right entries are conjugate. Every coset $xG$ with $x\\in G$ is all of $G$."
   },
   {
-    "section": "s12",
-    "original": "In the classification of groups of order 8, the coordinate-swap action in $(\\mathbb Z/2\\mathbb Z)^2\\rtimes\\mathbb Z/2\\mathbb Z$ gives $\\mathrm{Dic}_2$",
-    "correction": "The semidirect product for the coordinate-swap action is the dihedral group of order 8. The group $\\mathrm{Dic}_2=Q_8$ is not this semidirect product. Moreover, this branch of the original argument assumes that every element has order 1 or 2, so the coordinate-swap action is excluded from that branch.",
-    "reason": "The coordinate-swap semidirect product has one element of order 1, five of order 2, and two of order 4. It is therefore dihedral and differs from $Q_8$, which has only one element of order 2. Its elements of order 4 also violate the assumption in this branch of the original argument."
+    "section": "s08",
+    "target": "s08--b005",
+    "original": "The induction for Cauchy's theorem treats a coset as a smaller subgroup of order divisible by $p$.",
+    "correction": "Choose $g\\ne1$ with order $m$. If $p\\mid m$, then $g^{m/p}$ has order $p$. Otherwise $p$ divides the order of $G/\\langle g\\rangle$, a smaller abelian group. By induction it contains an element of order $p$. A lift $h$ has order divisible by $p$, so $h^{|h|/p}$ has order $p$, where $|h|$ denotes its order.",
+    "reason": "The quotient exists because $G$ is abelian. The order of an image divides the order of its lift."
   },
   {
-    "section": "s12",
-    "original": "In the classification of groups of order 8, ruling out both the commutative case with $b^2=a^2$ and the case $ba=a^3b$",
-    "correction": "Under the original assumptions that $a$ has order 4 and $b\\notin\\langle a\\rangle$, neither case is contradictory. The relations $b^2=a^2$, $ab=ba$ give $\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$, while $b^2=a^2$, $ba=a^{-1}b$ give the quaternion group $Q_8$.",
-    "reason": "In the commutative case, take $b=ac$ with an independent element $c$ of order 2; the conditions are then satisfied. The second set of relations is the standard presentation of $Q_8$: $a^4=1$, $b^2=a^2$, $bab^{-1}=a^{-1}$."
+    "section": "s08",
+    "target": "s08--b008",
+    "original": "The last sentence says the order of the group divides $p$.",
+    "correction": "The theorem applies when $p$ divides the order of the finite group $G$. In the induction, if $G/H$ has order prime to $p$, take its trivial Sylow $p$-subgroup.",
+    "reason": "In a minimal counterexample every noncentral $x$ has $p\\mid[G:C_G(x)]$. Otherwise the proper centralizer has the same $p$-part as $G$, and one of its Sylow subgroups already has the required order in $G$. Thus the class equation forces $p\\mid |Z(G)|$. For a central subgroup $H$ of order $p$, the preimage of a Sylow subgroup of $G/H$ then has order equal to the full $p$-part of $|G|$."
   },
   {
-    "section": "s13",
-    "original": "Writing abelianization as $\\pi:G\\rightarrow[G,G]$",
-    "correction": "Abelianization is the natural quotient map $\\pi:G\\to G/[G,G]$.",
-    "reason": "The quotient by the commutator subgroup, rather than the commutator subgroup itself, has the universal property for homomorphisms to abelian groups."
-  },
-  {
-    "section": "s13",
-    "original": "In the subnormal series criterion for solvability, $G_{n+1}$ is normal in $G_i$",
-    "correction": "The condition should read $G_{i+1}\\trianglelefteq G_i$ for every $i$.",
-    "reason": "This condition makes each quotient of consecutive terms $G_i/G_{i+1}$ well-defined. The index $n+1$ is a typographical error."
-  },
-  {
-    "section": "s14",
-    "original": "Every subgroup of $\\mathbb Z$ can be expressed in the form $\\mathbb Z/n\\mathbb Z$",
-    "correction": "The subgroups of $\\mathbb Z$ are $n\\mathbb Z$ and must be distinguished from the quotients $\\mathbb Z/n\\mathbb Z$. For $n>0$, $\\mathbb Z/n\\mathbb Z$ is finite, and it is simple when $n$ is prime.",
-    "reason": "The original statement interchanges subgroups and quotients. The conclusion that $\\mathbb Z$ has no finite composition series is correct, but the argument must use the fact that the nontrivial subgroups reached after finitely many steps are still infinite cyclic."
-  },
-  {
-    "section": "s16",
-    "original": "For arbitrarily chosen basis vectors, $M=(v_1,v_2)(u_1,u_2)^{-1}\\in\\mathrm{SL}(2,\\mathbb F_p)$",
-    "correction": "The initial matrix $M$ generally belongs only to $\\mathrm{GL}(2,\\mathbb F_p)$. Rescale $v_1$ or $v_2$ by a suitable nonzero scalar so that the two basis matrices have the same determinant; then $M\\in\\mathrm{SL}(2,\\mathbb F_p)$.",
-    "reason": "Since $\\det M=\\det(v_1,v_2)/\\det(u_1,u_2)$, its determinant need not be 1 without this adjustment. Rescaling a basis vector does not change the corresponding projective point."
-  },
-  {
-    "section": "s16",
-    "original": "Jordan decomposition tells us that every $M\\in\\mathrm{GL}(2,\\mathbb F_p)$ is conjugate to an upper triangular matrix",
-    "correction": "Not every matrix is triangularizable over the base field $\\mathbb F_p$. The required generation statement can instead be proved using the fact that $\\mathrm{SL}_2(\\mathbb F_p)$ is generated by upper and lower elementary matrices.",
-    "reason": "Triangularizability requires the characteristic polynomial to split over the base field. For example, over $\\mathbb F_5$, the matrix $\\left(\\begin{smallmatrix}0&3\\\\1&0\\end{smallmatrix}\\right)$ has irreducible characteristic polynomial $X^2-3$ and is not triangularizable."
-  },
-  {
-    "section": "s17",
-    "original": "In the proof of the universal property of the direct product: It suffices to show that $\\phi$ is an isomorphism",
-    "correction": "It suffices to show that the map $\\phi$ obtained from the universal property of sets is a homomorphism.",
-    "reason": "A general map $Z\\to G_1\\times G_2$ need not be an isomorphism. The calculation that follows establishes precisely the homomorphism property."
-  },
-  {
-    "section": "s17",
-    "original": "In the universal property of the direct sum, taking $A_1,A_2$ to be arbitrary groups and describing $f_1,f_2$ as maps from an abelian group $Z$",
-    "correction": "The groups $A_1,A_2,Z$ should all be abelian, and the maps should have direction $f_i:A_i\\to Z$.",
-    "reason": "The direct sum here is the coproduct in the category of abelian groups. The arrows in the original diagram also point from $A_i$ to $Z$. The coproduct of general groups is the free product, treated in a later section."
-  },
-  {
-    "section": "s17",
-    "original": "In the universal property of the infinite direct sum, $\\phi=f_k\\circ i_k$",
-    "correction": "The correct identity is $f_k=\\phi\\circ i_k$.",
-    "reason": "Since $i_k:A_k\\to\\bigoplus_iA_i$, $\\phi:\\bigoplus_iA_i\\to Z$, and $f_k:A_k\\to Z$, only this composition order has compatible domains and codomains."
+    "section": "s09",
+    "target": "s09--b003",
+    "original": "The proof uses $p\\nmid |S|$ before establishing the number of conjugates of $P$.",
+    "correction": "For the set $S$ of conjugates of $P$, orbit-stabilizer gives $|S|=[G:N_G(P)]$. This divides $[G:P]$ since $P\\le N_G(P)$, so $p\\nmid |S|$.",
+    "reason": "This proves the coprimality used in the fixed-point argument directly, before the Sylow counting theorem."
   },
   {
     "section": "s10",
     "original": "The Sylow-counting proposition refers to a finite group whose order is dividing $p$.",
     "correction": "The hypothesis is that the group order is divisible by $p$, where $p$ is prime.",
-    "reason": "Sylow theory applies to a prime divisor of the group order. The phrase dividing p reverses the divisibility condition."
+    "reason": "Sylow theory applies to a prime divisor of the group order. The phrase dividing p reverses the divisibility condition.",
+    "target": "s10--b001"
+  },
+  {
+    "section": "s10",
+    "target": "s10--b002",
+    "original": "The orbit count uses $(S:G_H)$, with the set of Sylow subgroups in the position of a group.",
+    "correction": "Let $P$ act by conjugation on the set $S$ of Sylow $p$-subgroups. Choose one $Q$ from each $P$-orbit. Then $|S|=\\sum_Q[P:N_P(Q)]\\equiv1\\pmod p$.",
+    "reason": "The stabilizer in the acting group $P$ is $N_P(Q)$. The unique fixed point is $P$, and every other orbit has size divisible by $p$."
+  },
+  {
+    "section": "s12",
+    "target": "s12--b001",
+    "original": "The two subgroups in an internal semidirect product are described as disjoint.",
+    "correction": "The condition is $N\\cap H=\\{1\\}$. With $N$ normal and $G=NH$, it makes the expression $g=nh$ unique.",
+    "reason": "Every subgroup contains the identity. If $nh=n'h'$, then $(n')^{-1}n=h'h^{-1}$ lies in the intersection."
+  },
+  {
+    "section": "s12",
+    "target": "s12--b004",
+    "original": "The comparison of internal and external semidirect products proves only the multiplication formula in one direction.",
+    "correction": "Internally the action is $\\phi_h(n)=hnh^{-1}$, and $(n,h)\\mapsto nh$ gives an isomorphism. Conversely, in $N\\rtimes_\\phi H$ the subgroups $N\\times\\{1\\}$ and $\\{1\\}\\times H$ have trivial intersection, and each $(n,h)$ is their product $(n,1)(1,h)$.",
+    "reason": "The projection onto $H$ is a homomorphism with kernel $N\\times\\{1\\}$, which proves the required normality."
+  },
+  {
+    "section": "s12",
+    "original": "For $\\mathbb Z/7\\mathbb Z\\rtimes\\mathbb Z/6\\mathbb Z$, there are 24 conjugacy classes when $t=6$, 18 when $t=2,4$, and 6 when $t=3,5$",
+    "correction": "For $t=1,6,(2,4),(3,5)$, the numbers of conjugacy classes are respectively $42,15,10,7$.",
+    "reason": "If $d=\\operatorname{ord}_{\\mathbb F_7^\\times}(t)$, each of the $6/d$ layers with $t^h=1$ contributes $1+6/d$ conjugacy classes. Each of the remaining $6-6/d$ layers contributes one class. The total is therefore $6+(6/d)^2$.",
+    "target": "s12--b005"
+  },
+  {
+    "section": "s12",
+    "original": "In the classification of groups of order 8, the coordinate-swap action in $(\\mathbb Z/2\\mathbb Z)^2\\rtimes\\mathbb Z/2\\mathbb Z$ gives $\\mathrm{Dic}_2$",
+    "correction": "The semidirect product for the coordinate-swap action is the dihedral group of order 8. The group $\\mathrm{Dic}_2=Q_8$ is not this semidirect product. Moreover, this branch of the original argument assumes that every element has order 1 or 2, so the coordinate-swap action is excluded from that branch.",
+    "reason": "The coordinate-swap semidirect product has one element of order 1, five of order 2, and two of order 4. It is therefore dihedral and differs from $Q_8$, which has only one element of order 2. Its elements of order 4 also violate the assumption in this branch of the original argument.",
+    "target": "s12--b006"
+  },
+  {
+    "section": "s12",
+    "original": "In the classification of groups of order 8, ruling out both the commutative case with $b^2=a^2$ and the case $ba=a^3b$",
+    "correction": "Under the original assumptions that $a$ has order 4 and $b\\notin\\langle a\\rangle$, neither case is contradictory. The relations $b^2=a^2$, $ab=ba$ give $\\mathbb Z/4\\mathbb Z\\times\\mathbb Z/2\\mathbb Z$, while $b^2=a^2$, $ba=a^{-1}b$ give the quaternion group $Q_8$.",
+    "reason": "In the commutative case, take $b=ac$ with an independent element $c$ of order 2; the conditions are then satisfied. The second set of relations is the standard presentation of $Q_8$: $a^4=1$, $b^2=a^2$, $bab^{-1}=a^{-1}$.",
+    "target": "s12--b006"
+  },
+  {
+    "section": "s12",
+    "target": "s12--b006",
+    "original": "Normality of $N$ is taken to give a semidirect product with $G/N$ in the cases of orders $6$, $10$ and $12$.",
+    "correction": "In each of these cases choose a Sylow subgroup $H$ of order $[G:N]$. Its order is coprime to $|N|$, so $H\\cap N=1$ and $NH=G$. Restricting the quotient map to $H$ identifies $H$ with $G/N$.",
+    "reason": "The internal complement is a subgroup of $G$. A normal subgroup need not have a complement in general, as the order-two subgroup of a cyclic group of order four illustrates."
+  },
+  {
+    "section": "s12",
+    "target": "s12--b006",
+    "original": "The order-nine list repeats $ab^2$ and deduces a direct product without proving commutativity.",
+    "correction": "When $|G|=9$, the center has order $3$ or $9$. In either case $G/Z(G)$ is cyclic, so $G$ is abelian. If all nonidentity elements have order $3$, choose $a\\ne1$ and $b\\notin\\langle a\\rangle$. The nine elements are $a^ib^j$ for $0\\le i,j<3$.",
+    "reason": "The cyclic subgroups generated by $a$ and $b$ have trivial intersection and commute, so multiplication gives an isomorphism from their direct product."
+  },
+  {
+    "section": "s12",
+    "target": "s12--b006",
+    "original": "In the order-twelve case with four Sylow $3$-subgroups, the four remaining elements are described as having order different from $4$.",
+    "correction": "Exactly four elements have order different from $3$. They form the unique Sylow $2$-subgroup.",
+    "reason": "The four subgroups of order $3$ have disjoint pairs of nonidentity elements. A subgroup of order $4$ must consist of all four remaining elements."
+  },
+  {
+    "section": "s13",
+    "target": "s13--b006",
+    "original": "The abelianization theorem omits the equation determining $\\phi$ and mislabels the two arrows from $G$.",
+    "correction": "Write $q:G\\to G/[G,G]$ for the quotient and $f:G\\to A$ for the given homomorphism. There is a unique $\\phi:G/[G,G]\\to A$ satisfying $\\phi q=f$.",
+    "reason": "Every commutator lies in $\\ker f$, so $\\phi(g[G,G])=f(g)$ is well-defined. Surjectivity of $q$ gives uniqueness."
+  },
+  {
+    "section": "s13",
+    "original": "Writing abelianization as $\\pi:G\\rightarrow[G,G]$",
+    "correction": "Abelianization is the natural quotient map $\\pi:G\\to G/[G,G]$.",
+    "reason": "The quotient by the commutator subgroup, rather than the commutator subgroup itself, has the universal property for homomorphisms to abelian groups.",
+    "target": "s13--b007"
+  },
+  {
+    "section": "s13",
+    "original": "In the subnormal series criterion for solvability, $G_{n+1}$ is normal in $G_i$",
+    "correction": "The condition should read $G_{i+1}\\trianglelefteq G_i$ for every $i$.",
+    "reason": "This condition makes each quotient of consecutive terms $G_i/G_{i+1}$ well-defined. The index $n+1$ is a typographical error.",
+    "target": "s13--b012"
+  },
+  {
+    "section": "s13",
+    "target": "s13--b013",
+    "original": "The proof asserts $G/G_1\\le G/[G,G]$.",
+    "correction": "The quotient $G\\to G/G_1$ induces a surjection $G/[G,G]\\to G/G_1$. The inclusion needed in the proof is $[G,G]\\le G_1$.",
+    "reason": "Because $G/G_1$ is abelian, every commutator in $G$ belongs to $G_1$. A quotient group need not embed in its domain."
+  },
+  {
+    "section": "s13",
+    "target": "s13--b018",
+    "original": "The affine group $k\\rtimes k^\\times$ is said to be nonnilpotent over an arbitrary field.",
+    "correction": "If $k=\\mathbb F_2$, the group is cyclic of order $2$. For $|k|>2$ its lower central series has constant term $(k,+)$ from the second term onward.",
+    "reason": "For $a\\in k^\\times$ with $a\\ne1$, the commutator of dilation by $a$ with translation by $b$ is translation by $(a-1)b$. These translations exhaust $k$."
+  },
+  {
+    "section": "s13",
+    "target": "s13--b020",
+    "original": "The description of $[G,G^{(i)}]$ shifts the superdiagonal count by one.",
+    "correction": "For $G=\\mathrm{U}(n,k)$, the $i$th term $G^{(i)}$ has zeros on the first $i-1$ superdiagonals. Its commutator with $G$ has zeros on the first $i$ superdiagonals.",
+    "reason": "In the strictly upper triangular matrix algebra $J$, $[1+J,1+J^i]\\subseteq1+J^{i+1}$. Since $J^n=0$, the $n$th lower central term is trivial."
+  },
+  {
+    "section": "s13",
+    "target": "s13--b023",
+    "original": "The proof of the normalizer condition asserts $[G,K]\\ge H$ from $N_G(H)=H$ and $K\\ge H$.",
+    "correction": "For $H<G$, choose the last lower central term $\\gamma_i(G)$ not contained in $H$. Then $\\gamma_{i+1}(G)\\subseteq H$. Pick $x\\in\\gamma_i(G)\\setminus H$. For each $h\\in H$, both $[x,h]$ and $[x^{-1},h]$ lie in $\\gamma_{i+1}(G)$. Thus $xHx^{-1}=H$ and $H<N_G(H)$.",
+    "reason": "Nilpotence gives such a last term because the series starts at $G$ and ends at $1$. Applying the normalizer condition to the self-normalizing subgroup $N_G(P)$ in the rest of the proof gives $N_G(P)=G$."
+  },
+  {
+    "section": "s14",
+    "original": "Every subgroup of $\\mathbb Z$ can be expressed in the form $\\mathbb Z/n\\mathbb Z$",
+    "correction": "The subgroups of $\\mathbb Z$ are $n\\mathbb Z$ and must be distinguished from the quotients $\\mathbb Z/n\\mathbb Z$. For $n>0$, $\\mathbb Z/n\\mathbb Z$ is finite, and it is simple when $n$ is prime.",
+    "reason": "The original statement interchanges subgroups and quotients. The conclusion that $\\mathbb Z$ has no finite composition series is correct, but the argument must use the fact that the nontrivial subgroups reached after finitely many steps are still infinite cyclic.",
+    "target": "s14--b006"
+  },
+  {
+    "section": "s14",
+    "target": "s14--b009",
+    "original": "The refinement proof starts with two series of the same length and calls refinements subsequences.",
+    "correction": "Use independent lengths $m$ and $n$ for the two series. For each of the $m$ steps in the first series insert the $n$ intersection steps from the second, and vice versa.",
+    "reason": "The displayed factor isomorphism applies to each pair of indices in this rectangular array. Discard repeated subgroups and their trivial factors. A composition series then admits no further proper refinement, so its factors agree with those of the other series."
+  },
+  {
+    "section": "s15",
+    "target": "s15--b008",
+    "original": "For all odd $n$ the $n$-cycles have two orbits under $A_n$.",
+    "correction": "Assume $n\\ge2$. When $n=1$, the singleton set of cycles has one orbit.",
+    "reason": "For $n\\ge2$, the centralizer of an $n$-cycle is its cyclic subgroup. Its $S_n$-class splits under $A_n$ precisely when the centralizer contains no odd permutation, which happens for odd $n$."
+  },
+  {
+    "section": "s15",
+    "target": "s15--b009",
+    "original": "The conjugation formula uses $\\tau^{-1}\\sigma_1\\tau$ for a permutation satisfying $\\tau(a_i)=b_i$.",
+    "correction": "For this choice of $\\tau$, the formula is $\\tau\\sigma_1\\tau^{-1}=\\sigma_2$. The other conjugators are $\\tau\\sigma_1^j$ since the centralizer of $\\sigma_1$ is $\\langle\\sigma_1\\rangle$.",
+    "reason": "Conjugating a cycle applies $\\tau$ to its entries. When $n$ is odd, all powers of the cycle are even, so conjugators for a fixed pair of cycles all have the same parity."
+  },
+  {
+    "section": "s15",
+    "target": "s15--b011",
+    "original": "The induction applies a bound valid for degrees at least six to factors of smaller degree.",
+    "correction": "If a permutation has a cycle of length at least three, mark a triple $(x,\\sigma x,\\sigma^2x)$ of distinct letters. Conjugation realizes all $n(n-1)(n-2)$ such triples. Each conjugate supplies at most $n$ of them, so the class has at least $(n-1)(n-2)\\ge2n$ elements.",
+    "reason": "Otherwise the permutation is a product of $t\\ge1$ disjoint transpositions. If it fixes at least two letters, its support can be chosen in $\\binom n{2t}\\ge\\binom n2\\ge2n$ ways. With no fixed letters, there are $(n-1)(n-3)\\cdots1\\ge2n$ pairings for even $n\\ge6$. With one fixed letter, there are $n$ choices for that letter and at least three pairings of the rest."
+  },
+  {
+    "section": "s15",
+    "target": "s15--b015",
+    "original": "The proof applies the induction hypothesis at $n=5$ and reverses the order of multiplication in the stabilizer test.",
+    "correction": "For $A_5$, a normal subgroup has order $1$ plus a sum of a submultiset of $12,12,15,20$. Among these orders, only $1$ and $60$ divide $60$. For $n\\ge6$, simplicity of $A_{n-1}$ gives $N\\cap H_i=1$ or $H_i$.",
+    "reason": "If one $H_i$ lies in $N$, all the point stabilizers do by conjugacy. They contain every $3$-cycle and together generate $A_n$. Otherwise $\\sigma(1)=\\tau(1)$ gives $\\tau^{-1}\\sigma\\in N\\cap H_1=1$, so $|N|\\le n$. A nontrivial $N$ would contain the identity and a class of size at least $n$."
+  },
+  {
+    "section": "s16",
+    "target": "s16--b003",
+    "original": "The point stabilizer is asserted to be maximal proper without a size hypothesis.",
+    "correction": "Require $|X|\\ge2$ in this proposition and in the simplicity criterion that uses it.",
+    "reason": "The condition on ordered pairs is vacuous on a singleton, where the stabilizer is all of $G$."
+  },
+  {
+    "section": "s16",
+    "target": "s16--b004",
+    "original": "The proof of the double-coset decomposition sets $v=u^{-1}h^{-1}g$.",
+    "correction": "From $gx=uhx$, take $v=h^{-1}u^{-1}g$. Then $vx=x$ and $g=uhv$.",
+    "reason": "The inverse of $uh$ is $h^{-1}u^{-1}$."
+  },
+  {
+    "section": "s16",
+    "target": "s16--b006",
+    "original": "In the simplicity criterion the proof infers $g\\in NA$ from $G=NG_x$, then identifies $A$ with $G/N$.",
+    "correction": "Let $q:G\\to G/N$. Since $G=NG_x$, each $g$ has $q(g)=q(h)$ for some $h\\in G_x$. Thus $q(gAg^{-1})=q(hAh^{-1})=q(A)$. The conjugates generate $G$, so $G/N=q(A)$ is abelian.",
+    "reason": "Normality of $A$ in $G_x$ gives the equality of images. Since $G=[G,G]$, every abelian quotient is trivial, and $N=G$ in this case."
+  },
+  {
+    "section": "s16",
+    "original": "For arbitrarily chosen basis vectors, $M=(v_1,v_2)(u_1,u_2)^{-1}\\in\\mathrm{SL}(2,\\mathbb F_p)$",
+    "correction": "The initial matrix $M$ generally belongs only to $\\mathrm{GL}(2,\\mathbb F_p)$. Rescale $v_1$ or $v_2$ by a suitable nonzero scalar so that the two basis matrices have the same determinant; then $M\\in\\mathrm{SL}(2,\\mathbb F_p)$.",
+    "reason": "The determinant of the basis change is the ratio of the two basis determinants. Changing one vector rescales this ratio arbitrarily while preserving the projective points. In the faithfulness argument the scalar relating two matrices lies in $\\mathbb F_p^\\times$.",
+    "target": "s16--b008"
+  },
+  {
+    "section": "s16",
+    "original": "Jordan decomposition tells us that every $M\\in\\mathrm{GL}(2,\\mathbb F_p)$ is conjugate to an upper triangular matrix",
+    "correction": "Let $U(t)$ and $L(t)$ be the upper and lower elementary matrices with off-diagonal entry $t$. The determinant-one matrix $W=U(1)L(-1)U(1)$ interchanges the coordinate axes and conjugates the upper subgroup to the lower. Row addition clears the off-diagonal entries of any determinant-one matrix after a pivot swap by $W$ if needed. The remaining diagonal matrix is also elementary-generated, since $U(a)L(-a^{-1})U(a)W^{-1}=\\operatorname{diag}(a,a^{-1})$.",
+    "reason": "Triangularizability requires the characteristic polynomial to split over the base field. For example, over $\\mathbb F_5$, the matrix $\\left(\\begin{smallmatrix}0&3\\\\1&0\\end{smallmatrix}\\right)$ has irreducible characteristic polynomial $X^2-3$ and is not triangularizable. The upper unitriangular subgroup is abelian and is normal in the upper triangular stabilizer of the first coordinate line, as conjugation there rescales the upper-right entry.",
+    "target": "s16--b008"
+  },
+  {
+    "section": "s17",
+    "target": "s17--b002",
+    "original": "The diagram for a disjoint union labels the object receiving the two inclusions $X\\times Y$.",
+    "correction": "The object is $X\\sqcup Y$. Given maps $f_X:X\\to Z$ and $f_Y:Y\\to Z$, their common extension sends each element of the $X$-summand by $f_X$ and each element of the $Y$-summand by $f_Y$.",
+    "reason": "The two inclusions and this extension are the arrows of a coproduct in sets."
+  },
+  {
+    "section": "s17",
+    "original": "In the proof of the universal property of the direct product: It suffices to show that $\\phi$ is an isomorphism",
+    "correction": "It suffices to show that the map $\\phi$ obtained from the universal property of sets is a homomorphism.",
+    "reason": "A general map $Z\\to G_1\\times G_2$ need not be an isomorphism. The calculation that follows establishes precisely the homomorphism property.",
+    "target": "s17--b006"
+  },
+  {
+    "section": "s17",
+    "original": "In the universal property of the direct sum, taking $A_1,A_2$ to be arbitrary groups and describing $f_1,f_2$ as maps from an abelian group $Z$",
+    "correction": "For abelian groups $A_1,A_2,Z$, the input maps are $f_i:A_i\\to Z$. There is a unique $\\phi:A_1\\oplus A_2\\to Z$ with $\\phi i_j=f_j$. In the formal-sum description, $a_1+a_2=b_1+b_2$ exactly when $a_1=b_1$ and $a_2=b_2$.",
+    "reason": "The direct sum here is the coproduct in the category of abelian groups. The arrows in the original diagram also point from $A_i$ to $Z$. The coproduct of general groups is the free product, treated in a later section.",
+    "target": "s17--b007"
+  },
+  {
+    "section": "s17",
+    "original": "In the universal property of the infinite direct sum, $\\phi=f_k\\circ i_k$",
+    "correction": "The correct identity is $f_k=\\phi\\circ i_k$.",
+    "reason": "Since $i_k:A_k\\to\\bigoplus_iA_i$, $\\phi:\\bigoplus_iA_i\\to Z$, and $f_k:A_k\\to Z$, only this composition order has compatible domains and codomains.",
+    "target": "s17--b010"
   }
 ]
